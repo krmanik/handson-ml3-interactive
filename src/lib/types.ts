@@ -9,6 +9,8 @@ export interface ChapterMeta {
   notebook?: string;
   exercises?: string;
   challenges?: string;
+  /** Upstream .ipynb filename in ageron/handson-ml3, for external links (Colab/GitHub). */
+  notebookFile?: string;
 }
 
 // ---- Notebook (.ipynb minimal subset) ----

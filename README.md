@@ -1,10 +1,15 @@
 # ML Course — Interactive
 
 A fully client-side, offline-capable course reader for *Hands-On Machine
-Learning*. Read chapter PDFs, run and edit the accompanying Jupyter notebooks in
-the browser with **Pyodide**, complete exercises, solve LeetCode-style coding
-challenges with hidden tests, and keep Markdown notes. All progress is saved to
-**IndexedDB** — no backend, no accounts.
+Learning*. Read chapter PDFs (with selectable text), open the accompanying
+Jupyter notebook in Colab/GitHub/nbviewer, complete exercises, solve
+LeetCode-style coding challenges that run in the browser with **Pyodide**, and
+keep Markdown notes (with KaTeX math). All progress is saved to **IndexedDB** —
+no backend, no accounts.
+
+> The deep-learning notebooks need PyTorch/TensorFlow, which can't run in the
+> browser, so the Notebook tab links out to environments that can (Colab et al.).
+> Only the small, self-contained coding challenges execute locally via Pyodide.
 
 ## Stack
 
@@ -20,8 +25,8 @@ npm run build      # type-check + production bundle into dist/
 npm run preview
 ```
 
-Python (Pyodide ~10 MB) downloads from the jsDelivr CDN on first use of a
-Notebook or Challenge tab. Everything else runs offline.
+Python (Pyodide ~10 MB) downloads from the jsDelivr CDN on first use of the
+Challenges tab. Everything else runs offline.
 
 ## Adding a chapter
 

@@ -1,100 +1,116 @@
 <script lang="ts">
-  import NotebookCell from "./NotebookCell.svelte";
-  import PyStatus from "./PyStatus.svelte";
-  import { loadNotebook } from "../lib/content";
-  import { notebookStore } from "../lib/db";
   import { app } from "../lib/state.svelte";
-  import { debounce, joinSource } from "../lib/util";
-  import type { ChapterMeta, Notebook } from "../lib/types";
+  import type { ChapterMeta } from "../lib/types";
 
   interface Props {
     chapter: ChapterMeta;
   }
   let { chapter }: Props = $props();
 
-  let nb = $state<Notebook | null>(null);
-  let sources = $state<Record<number, string>>({});
-  let loading = $state(true);
-  let loadError = $state<string | null>(null);
+  const REPO = "ageron/handson-ml3";
+  const BRANCH = "main";
 
-  const persist = debounce((id: string, s: Record<number, string>) => {
-    notebookStore.set(id, { sources: s, updatedAt: Date.now() });
-  }, 600);
-
-  // Reload whenever the chapter changes.
-  $effect(() => {
-    const ch = chapter;
-    loading = true;
-    loadError = null;
-    nb = null;
-    (async () => {
-      try {
-        const [notebook, saved] = await Promise.all([
-          loadNotebook(ch),
-          notebookStore.get(ch.id),
-        ]);
-        if (chapter.id !== ch.id) return; // chapter switched mid-load
-        nb = notebook;
-        const init: Record<number, string> = {};
-        notebook?.cells.forEach((cell, i) => {
-          init[i] = saved?.sources[i] ?? joinSource(cell.source);
-        });
-        sources = init;
-      } catch (e) {
-        loadError = e instanceof Error ? e.message : String(e);
-      } finally {
-        loading = false;
-      }
-    })();
+  // External viewers for the original Jupyter notebook.
+  const links = $derived.by(() => {
+    const f = chapter.notebookFile;
+    if (!f) return null;
+    const path = `github/${REPO}/blob/${BRANCH}/${f}`;
+    return {
+      colab: `https://colab.research.google.com/${path}`,
+      github: `https://github.com/${REPO}/blob/${BRANCH}/${f}`,
+      nbviewer: `https://nbviewer.org/${path}`,
+      file: f,
+    };
   });
 
-  function onEdit(index: number, value: string) {
-    sources = { ...sources, [index]: value };
-    persist(chapter.id, sources);
-  }
-
-  function resetEdits() {
-    if (!nb) return;
-    const init: Record<number, string> = {};
-    nb.cells.forEach((cell, i) => (init[i] = joinSource(cell.source)));
-    sources = init;
-    notebookStore.set(chapter.id, { sources: init, updatedAt: Date.now() });
-  }
+  const localCopy = $derived(
+    chapter.notebook ? `${import.meta.env.BASE_URL}chapters/${chapter.id}/${chapter.notebook}` : null,
+  );
 
   const done = $derived(app.progress[chapter.id]?.notebookDone ?? false);
 </script>
 
-<div class="flex h-full flex-col">
-  <div class="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-2">
-    <PyStatus />
-    <div class="ml-auto flex items-center gap-2 text-sm">
-      <button class="rounded border border-slate-300 px-2 py-1 hover:bg-slate-50" onclick={resetEdits}>
-        Reset cells
-      </button>
-      <label class="flex items-center gap-1 text-slate-600">
-        <input
-          type="checkbox"
-          checked={done}
-          onchange={(e) => app.markDone(chapter.id, "notebookDone", e.currentTarget.checked)}
-        />
-        Mark complete
-      </label>
-    </div>
-  </div>
+<div class="h-full overflow-auto bg-slate-50 px-4 py-10">
+  {#if !links && !localCopy}
+    <p class="mx-auto max-w-xl text-center text-sm text-slate-500">
+      No notebook is available for this chapter.
+    </p>
+  {:else}
+    <div class="mx-auto max-w-xl">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-orange-50 text-2xl">
+            📓
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">Chapter {chapter.id} notebook</h2>
+            <p class="text-sm text-slate-500">{chapter.title}</p>
+          </div>
+        </div>
 
-  <div class="flex-1 overflow-auto bg-slate-50 px-4 py-4">
-    {#if loading}
-      <p class="text-sm text-slate-500">Loading notebook…</p>
-    {:else if loadError}
-      <p class="text-sm text-red-600">Failed to load notebook: {loadError}</p>
-    {:else if !nb}
-      <p class="text-sm text-slate-500">This chapter has no notebook.</p>
-    {:else}
-      <div class="mx-auto max-w-4xl space-y-3">
-        {#each nb.cells as cell, i (i)}
-          <NotebookCell {cell} index={i} bind:source={sources[i]} {onEdit} />
-        {/each}
+        <p class="mt-4 text-sm text-slate-600">
+          The original Jupyter notebook runs deep-learning code (PyTorch/TensorFlow) that
+          can't execute in the browser. Open it in one of these environments to run it with
+          full GPU/library support:
+        </p>
+
+        {#if links}
+          <div class="mt-5 space-y-2">
+            <a
+              href={links.colab}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 transition-colors hover:bg-amber-100"
+            >
+              <span>▶ Open in Google Colab</span>
+              <span class="text-xs text-amber-500">recommended ·  runs in the cloud ↗</span>
+            </a>
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+            >
+              <span>◆ View on GitHub</span>
+              <span class="text-xs text-slate-400">read-only ↗</span>
+            </a>
+            <a
+              href={links.nbviewer}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+            >
+              <span>👁 Open in nbviewer</span>
+              <span class="text-xs text-slate-400">rendered preview ↗</span>
+            </a>
+          </div>
+        {/if}
+
+        {#if localCopy}
+          <a
+            href={localCopy}
+            download={`chapter-${chapter.id}.ipynb`}
+            class="mt-2 flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+          >
+            <span>⬇ Download the .ipynb</span>
+            <span class="text-xs text-slate-400">bundled copy</span>
+          </a>
+        {/if}
+
+        <label class="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm text-slate-600">
+          <input
+            type="checkbox"
+            checked={done}
+            onchange={(e) => app.markDone(chapter.id, "notebookDone", e.currentTarget.checked)}
+          />
+          Mark this chapter's notebook as done
+        </label>
       </div>
-    {/if}
-  </div>
+
+      <p class="mt-3 text-center text-xs text-slate-400">
+        Want to run code in the browser? Use the <span class="font-medium">Challenges</span> tab —
+        small exercises run instantly with Pyodide.
+      </p>
+    </div>
+  {/if}
 </div>

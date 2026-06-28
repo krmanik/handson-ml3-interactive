@@ -1,18 +1,8 @@
-// Pyodide runtime — loaded once from the CDN and shared by every notebook cell
-// and coding challenge. The Pyodide JS loader attaches `loadPyodide` to window.
+// Pyodide runtime — loaded once from the CDN and shared by the coding
+// challenges. The Pyodide JS loader attaches `loadPyodide` to window.
 
 const PYODIDE_VERSION = "0.27.2";
 const CDN = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full`;
-
-export interface RunResult {
-  stdout: string;
-  stderr: string;
-  /** repr() of the last expression value, if any. */
-  result: string | null;
-  /** Base64 PNGs captured from matplotlib, if the cell drew figures. */
-  images: string[];
-  error: boolean;
-}
 
 // Minimal shape of the bits of Pyodide we touch.
 interface PyodideAPI {
@@ -71,17 +61,6 @@ export async function getPyodide(): Promise<PyodideAPI> {
       await loadScript(`${CDN}/pyodide.js`);
     }
     const py = await window.loadPyodide!({ indexURL: CDN });
-    // Helper that lets us pull matplotlib figures out as base64 PNGs.
-    await py.runPythonAsync(`
-import sys
-def __display_setup():
-    try:
-        import matplotlib
-        matplotlib.use("AGG")
-    except Exception:
-        pass
-__display_setup()
-`);
     pyodide = py;
     setStatus("ready");
     return py;
@@ -94,60 +73,6 @@ __display_setup()
     loading = null;
     throw e;
   }
-}
-
-const CAPTURE_IMAGES = `
-import base64, io
-__imgs = []
-try:
-    import matplotlib.pyplot as __plt
-    for __n in __plt.get_fignums():
-        __buf = io.BytesIO()
-        __plt.figure(__n).savefig(__buf, format="png", bbox_inches="tight")
-        __imgs.append(base64.b64encode(__buf.getvalue()).decode())
-    __plt.close("all")
-except Exception:
-    pass
-__imgs
-`;
-
-/**
- * Run a block of Python, capturing stdout/stderr, the last-expression repr,
- * and any matplotlib figures. Packages imported in the code are auto-loaded.
- */
-export async function runPython(code: string): Promise<RunResult> {
-  const py = await getPyodide();
-  let stdout = "";
-  let stderr = "";
-  py.setStdout({ batched: (s) => (stdout += s + "\n") });
-  py.setStderr({ batched: (s) => (stderr += s + "\n") });
-
-  const res: RunResult = { stdout: "", stderr: "", result: null, images: [], error: false };
-
-  try {
-    try {
-      await py.loadPackagesFromImports(code);
-    } catch {
-      // Missing wheels surface as a normal runtime ImportError below.
-    }
-    const value = await py.runPythonAsync(code);
-    if (value !== undefined && value !== null) {
-      res.result = String(value);
-    }
-    const imgs = (await py.runPythonAsync(CAPTURE_IMAGES)) as unknown;
-    if (imgs && typeof (imgs as { toJs?: unknown }).toJs === "function") {
-      res.images = (imgs as { toJs: () => string[] }).toJs();
-    } else if (Array.isArray(imgs)) {
-      res.images = imgs as string[];
-    }
-  } catch (e) {
-    res.error = true;
-    stderr += (e instanceof Error ? e.message : String(e)) + "\n";
-  }
-
-  res.stdout = stdout;
-  res.stderr = stderr;
-  return res;
 }
 
 export interface TestOutcome {
@@ -200,15 +125,21 @@ __setup_err
 
   const outcomes: TestOutcome[] = [];
   for (const t of tests) {
+    // NOTE: the final bare `__res` must be the last statement. A json.dumps(...)
+    // placed directly inside the try/except is a compound statement, so Pyodide
+    // returns `undefined` for the cell — assign to a var and end on it instead.
     const probe = `
+__res = "null"
 try:
     __ok = bool(eval(${JSON.stringify(t.call)}, __ns))
-    json.dumps({"passed": __ok})
+    __res = json.dumps({"passed": __ok})
 except Exception as __e:
-    json.dumps({"passed": False, "error": repr(__e)})
+    __res = json.dumps({"passed": False, "error": repr(__e)})
+__res
 `;
     const raw = (await py.runPythonAsync(probe)) as string;
-    outcomes.push(JSON.parse(raw) as TestOutcome);
+    const parsed = JSON.parse(raw ?? "null") as TestOutcome | null;
+    outcomes.push(parsed ?? { passed: false, error: "no result" });
   }
   return { setupError: null, outcomes };
 }

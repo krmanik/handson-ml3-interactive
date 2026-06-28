@@ -5,7 +5,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "challenges": "challenges.json"
+    "challenges": "challenges.json",
+    "notebookFile": "01_the_machine_learning_landscape.ipynb"
   },
   {
     "id": "02",
@@ -13,7 +14,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "challenges": "challenges.json"
+    "challenges": "challenges.json",
+    "notebookFile": "02_end_to_end_machine_learning_project.ipynb"
   },
   {
     "id": "03",
@@ -21,49 +23,56 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "challenges": "challenges.json",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "03_classification.ipynb"
   },
   {
     "id": "04",
     "title": "Training Models",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "04_training_linear_models.ipynb"
   },
   {
     "id": "05",
     "title": "Decision Trees",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "06_decision_trees.ipynb"
   },
   {
     "id": "06",
     "title": "Ensemble Learning and Random Forests",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "07_ensemble_learning_and_random_forests.ipynb"
   },
   {
     "id": "07",
     "title": "Dimensionality Reduction",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "08_dimensionality_reduction.ipynb"
   },
   {
     "id": "08",
     "title": "Unsupervised Learning Techniques",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "09_unsupervised_learning.ipynb"
   },
   {
     "id": "09",
     "title": "Introduction to Artificial Neural Networks",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "10_neural_nets_with_keras.ipynb"
   },
   {
     "id": "10",
@@ -76,28 +85,32 @@
     "title": "Training Deep Neural Networks",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "11_training_deep_neural_networks.ipynb"
   },
   {
     "id": "12",
     "title": "Deep Computer Vision Using CNNs",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "14_deep_computer_vision_with_cnns.ipynb"
   },
   {
     "id": "13",
     "title": "Processing Sequences Using RNNs and CNNs",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "15_processing_sequences_using_rnns_and_cnns.ipynb"
   },
   {
     "id": "14",
     "title": "NLP with RNNs and Attention",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "16_nlp_with_rnns_and_attention.ipynb"
   },
   {
     "id": "15",
@@ -121,13 +134,15 @@
     "title": "Autoencoders, GANs, and Diffusion Models",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "17_autoencoders_gans_and_diffusion_models.ipynb"
   },
   {
     "id": "19",
     "title": "Reinforcement Learning",
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "notebookFile": "18_reinforcement_learning.ipynb"
   }
 ]
