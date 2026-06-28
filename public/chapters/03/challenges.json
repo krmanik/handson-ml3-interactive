@@ -1,0 +1,75 @@
+[
+  {
+    "id": "ch3-c1",
+    "topic": "Confusion Matrix",
+    "title": "Confusion Matrix Counts",
+    "difficulty": "Easy",
+    "description": "Chapter 3 builds intuition with the **confusion matrix**. Given two equal-length lists of $0/1$ labels, implement `confusion(y_true, y_pred)` returning a dict with keys `tp`, `fp`, `tn`, `fn` (treating $1$ as the positive class).",
+    "examples": [
+      { "input": "y_true=[1,0,1,0], y_pred=[1,0,0,0]", "output": "{'tp':1,'fp':0,'tn':2,'fn':1}", "explanation": "One true positive, one missed positive (fn), two correct negatives." }
+    ],
+    "constraints": ["Labels are 0 or 1.", "Lists equal length."],
+    "entry": "confusion",
+    "starter": "def confusion(y_true, y_pred):\n    # your code here\n    pass\n",
+    "tests": [
+      { "call": "confusion([1,0,1,0],[1,0,0,0]) == {'tp':1,'fp':0,'tn':2,'fn':1}", "expected": "counts match" },
+      { "call": "confusion([1,1,1],[1,1,1]) == {'tp':3,'fp':0,'tn':0,'fn':0}", "expected": "all true positives" },
+      { "call": "confusion([0,0],[1,1]) == {'tp':0,'fp':2,'tn':0,'fn':0}", "expected": "all false positives", "hidden": true }
+    ]
+  },
+  {
+    "id": "ch3-c2",
+    "topic": "Precision and Recall",
+    "title": "Precision",
+    "difficulty": "Easy",
+    "description": "From **Equation 3-1** in the book — the accuracy of the positive predictions:\n\n$$\\text{precision} = \\frac{TP}{TP + FP}$$\n\nImplement `precision(tp, fp)`; return `0.0` when $TP + FP = 0$.",
+    "examples": [
+      { "input": "tp=3, fp=1", "output": "0.75" },
+      { "input": "tp=0, fp=0", "output": "0.0", "explanation": "No positive predictions made." }
+    ],
+    "constraints": ["$TP, FP \\ge 0$ integers."],
+    "entry": "precision",
+    "starter": "def precision(tp, fp):\n    # your code here\n    pass\n",
+    "tests": [
+      { "call": "abs(precision(3, 1) - 0.75) < 1e-9", "expected": "precision(3,1) == 0.75" },
+      { "call": "precision(0, 0) == 0.0", "expected": "no positives -> 0.0" }
+    ]
+  },
+  {
+    "id": "ch3-c3",
+    "topic": "Precision and Recall",
+    "title": "Recall",
+    "difficulty": "Easy",
+    "description": "The fraction of actual positives the classifier catches (**Equation 3-2**):\n\n$$\\text{recall} = \\frac{TP}{TP + FN}$$\n\nImplement `recall(tp, fn)`; return `0.0` when $TP + FN = 0$.",
+    "examples": [
+      { "input": "tp=3, fn=1", "output": "0.75" }
+    ],
+    "constraints": ["$TP, FN \\ge 0$ integers."],
+    "entry": "recall",
+    "starter": "def recall(tp, fn):\n    # your code here\n    pass\n",
+    "tests": [
+      { "call": "abs(recall(3, 1) - 0.75) < 1e-9", "expected": "recall(3,1) == 0.75" },
+      { "call": "recall(0, 0) == 0.0", "expected": "no actual positives -> 0.0", "hidden": true }
+    ]
+  },
+  {
+    "id": "ch3-c4",
+    "topic": "Precision and Recall",
+    "title": "F1 Score",
+    "difficulty": "Medium",
+    "description": "The **F1 score** is the *harmonic mean* of precision and recall, favouring balanced classifiers:\n\n$$F_1 = 2 \\cdot \\frac{\\text{precision} \\cdot \\text{recall}}{\\text{precision} + \\text{recall}}$$\n\nImplement `f1(precision, recall)`; return `0.0` when both are $0$.",
+    "examples": [
+      { "input": "precision=0.75, recall=0.75", "output": "0.75" },
+      { "input": "precision=1.0, recall=0.0", "output": "0.0", "explanation": "Harmonic mean punishes the zero." }
+    ],
+    "constraints": ["$0 \\le \\text{precision}, \\text{recall} \\le 1$"],
+    "hints": ["Guard the precision + recall == 0 case before dividing."],
+    "entry": "f1",
+    "starter": "def f1(precision, recall):\n    # your code here\n    pass\n",
+    "tests": [
+      { "call": "abs(f1(0.75, 0.75) - 0.75) < 1e-9", "expected": "equal p and r" },
+      { "call": "f1(1.0, 0.0) == 0.0", "expected": "one side zero" },
+      { "call": "abs(f1(1.0, 0.5) - (2/3)) < 1e-9", "expected": "harmonic mean", "hidden": true }
+    ]
+  }
+]
