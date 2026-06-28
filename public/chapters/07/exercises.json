@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ch7-q1",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are the main motivations for reducing a dataset’s dimensionality? What are the main drawbacks?",
+    "sample": "The main motivations for dimensionality reduction are: * To speed up a subsequent training algorithm (in some cases it may even remove noise and redundant features, making the training algorithm perform better) * To visualize the data and gain insights on the most important features * To save space (compression) The main drawbacks are: * Some information is lost, possibly degrading the performance of subsequent training algorithms. * It can be computationally intensive. * It adds some complexity to your Machine Learning pipelines. * Transformed features are often hard to interpret."
+  },
+  {
+    "id": "ch7-q2",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the curse of dimensionality?",
+    "sample": "The curse of dimensionality refers to the fact that many problems that do not exist in low-dimensional space arise in high-dimensional space. In Machine Learning, one common manifestation is the fact that randomly sampled high-dimensional vectors are generally far from one another, increasing the risk of overfitting and making it very difficult to identify patterns without having plenty of training data."
+  },
+  {
+    "id": "ch7-q3",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Once a dataset’s dimensionality has been reduced, is it possible to reverse the operation? If so, how? If not, why?",
+    "sample": "Once a dataset's dimensionality has been reduced using one of the algorithms we discussed, it is almost always impossible to perfectly reverse the operation, because some information gets lost during dimensionality reduction. Moreover, while some algorithms (such as PCA) have a simple reverse transformation procedure that can reconstruct a dataset relatively similar to the original, other algorithms (such as t-SNE) do not."
+  },
+  {
+    "id": "ch7-q4",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can PCA be used to reduce the dimensionality of a highly nonlinear dataset?",
+    "sample": "PCA can be used to significantly reduce the dimensionality of most datasets, even if they are highly nonlinear, because it can at least get rid of useless dimensions. However, if there are no useless dimensions—as in the Swiss roll dataset—then reducing dimensionality with PCA will lose too much information. You want to unroll the Swiss roll, not squash it."
+  },
+  {
+    "id": "ch7-q5",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Suppose you perform PCA on a 1,000-dimensional dataset, setting the explained variance ratio to 95%. How many dimensions will the resulting dataset have?",
+    "sample": "That's a trick question: it depends on the dataset. Let's look at two extreme examples. First, suppose the dataset is composed of points that are almost perfectly aligned. In this case, PCA can reduce the dataset down to just one dimension while still preserving 95% of the variance. Now imagine that the dataset is composed of perfectly random points, scattered all around the 1,000 dimensions. In this case roughly 950 dimensions are required to preserve 95% of the variance. So the answer is, it depends on the dataset, and it could be any number between 1 and 950. Plotting the explained variance as a function of the number of dimensions is one way to get a rough idea of the dataset's intrinsic dimensionality."
+  },
+  {
+    "id": "ch7-q6",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "In what cases would you use regular PCA, incremental PCA, randomized PCA, or random projection?",
+    "sample": "Regular PCA is the default, but it works only if the dataset fits in memory. Incremental PCA is useful for large datasets that don't fit in memory, but it is slower than regular PCA, so if the dataset fits in memory you should prefer regular PCA. Incremental PCA is also useful for online tasks, when you need to apply PCA on the fly, every time a new instance arrives. Randomized PCA is useful when you want to considerably reduce dimensionality and the dataset fits in memory; in this case, it is much faster than regular PCA. Finally, Random Projection is great for very high-dimensional datasets."
+  },
+  {
+    "id": "ch7-q7",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "How can you evaluate the performance of a dimensionality reduction algorithm on your dataset?",
+    "sample": "Intuitively, a dimensionality reduction algorithm performs well if it eliminates a lot of dimensions from the dataset without losing too much information. One way to measure this is to apply the reverse transformation and measure the reconstruction error. However, not all dimensionality reduction algorithms provide a reverse transformation. Alternatively, if you are using dimensionality reduction as a preprocessing step before another Machine Learning algorithm (e.g., a Random Forest classifier), then you can simply measure the performance of that second algorithm; if dimensionality reduction did not lose too much information, then the algorithm should perform just as well as when using the original dataset."
+  },
+  {
+    "id": "ch7-q8",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Does it make any sense to chain two different dimensionality reduction algorithms?",
+    "sample": "It can absolutely make sense to chain two different dimensionality reduction algorithms. A common example is using PCA or Random Projection to quickly get rid of a large number of useless dimensions, then applying another much slower dimensionality reduction algorithm, such as LLE. This two-step approach will likely yield roughly the same performance as using LLE only, but in a fraction of the time. ## 9. Exercise: _Load the MNIST dataset (introduced in chapter 3) and split it into a training set and a test set (take the first 60,000 instances for training, and the remaining 10,000 for testing)._ The MNIST dataset was loaded earlier. Exercise: _Train a Random Forest classifier on the dataset and time how long it takes, then evaluate the resulting model on the test set._ Exercise: _Next, use PCA to reduce the dataset's dimensionality, with an explained variance ratio of 95%._ Exercise: _Train a new Random Forest classifier on the reduced dataset and see how long it takes. Was training much faster?_ Oh no! Training is actually about twice slower now! How can that be? Well, as we saw in this chapter, dimensionality reduction does not always lead to faster training time: it depends on the dataset, the model and the training algorithm. See figure 8-6 (the `manifold_decision_boundary_plot*` plots above). If you try `SGDClassifier` instead of `RandomForestClassifier`, you will find that training time is reduced by a factor of 3 when using PCA. Actually, we will do this in a second, but first let's check the precision of the new random forest classifier. Exercise: _Next evaluate the classifier on the test set: how does it compare to the previous classifier?_ It is common for performance to drop slightly when reducing dimensionality, because we do lose some potentially useful signal in the process. However, the performance drop is rather severe in this case. So PCA really did not help: it slowed down training *and* reduced performance. 😭 Exercise: _Try again with an `SGDClassifier`. How much does PCA help now?_ Okay, so the `SGDClassifier` takes much longer to train on this dataset than the `RandomForestClassifier`, plus it performs worse on the test set. But that's not what we are interested in right now, we want to see how much PCA can help `SGDClassifier`. Let's train it using the reduced dataset: Nice! Reducing dimensionality led to roughly 5× speedup. :) Let's check the model's accuracy: Great! PCA not only gave us a 5× speed boost, it also improved performance slightly. So there you have it: PCA can give you a formidable speedup, and if you're lucky a performance boost... but it's really not guaranteed: it depends on the model and the dataset! ## 10. Exercise: _Use t-SNE to reduce the first 5,000 images of the MNIST dataset down to two dimensions and plot the result using Matplotlib. You can use a scatterplot using 10 different colors to represent each image's target class._ Let's limit ourselves to the first 5,000 images of the MNIST training set, to speed things up a lot. Let's use t-SNE to reduce dimensionality down to 2D so we can plot the dataset: Now let's use Matplotlib's `scatter()` function to plot a scatterplot, using a different color for each digit: Isn't this just beautiful? :) Most digits are nicely separated from the others, even though t-SNE wasn't given the targets: it just identified clusters of similar images. But there is still a bit of overlap. For example, the 3s and the 5s overlap a lot (on the right side of the plot), and so do the 4s and the 9s (in the top-right corner). Let's focus on just the digits 4 and 9: Let's see if we can produce a nicer image by running t-SNE on just these 2 digits: That's much better, although there's still a bit of overlap. Perhaps some 4s really do look like 9s, and vice versa. It would be nice if we could visualize a few digits from each region of this plot, to understand what's going on. In fact, let's do that now. Exercise: _Alternatively, you can replace each dot in the scatterplot with the corresponding instance’s class (a digit from 0 to 9), or even plot scaled-down versions of the digit images themselves (if you plot all digits, the visualization will be too cluttered, so you should either draw a random sample or plot an instance only if no other instance has already been plotted at a close distance). You should get a nice visualization with well-separated clusters of digits._ Let's create a `plot_digits()` function that will draw a scatterplot (similar to the above scatterplots) plus write colored digits, with a minimum distance guaranteed between these digits. If the digit images are provided, they are plotted instead. This implementation was inspired from one of Scikit-Learn's excellent examples ([plot_lle_digits](https://scikit-learn.org/stable/auto_examples/manifold/plot_lle_digits.html), based on a different digit dataset). Let's try it! First let's show colored digits (not images), for all 5,000 images: Well that's okay, but not that beautiful. Let's try with the digit images: That's nicer! Now let's focus on just the 3s and the 5s: Notice how similar-looking 4s are grouped together. For example, the 4s get more and more inclined as they approach the top of the figure. The inclined 9s are also closer to the top. Some 4s really do look like 9s, and vice versa. Exercise: _Try using other dimensionality reduction algorithms such as PCA, LLE, or MDS and compare the resulting visualizations._ Let's start with PCA. We will also time how long it takes: Wow, PCA is blazingly fast! But although we do see a few clusters, there's way too much overlap. Let's try LLE: That took more time, and yet the result does not look good at all. Let's see what happens if we apply PCA first, preserving 95% of the variance: The result is more or less as bad, but this time training was a bit faster. Let's try MDS: **Warning**, the following cell will take about 10-30 minutes to run, depending on your hardware: Meh. This does not look great, all clusters overlap too much. Let's try with PCA first, perhaps it will be faster? **Warning**, the following cell will take about 10-30 minutes to run, depending on your hardware: Same result, and not faster: PCA did not help in this case. Let's try LDA now: This one is very fast, and it looks nice at first, until you realize that several clusters overlap severely. Well, it's pretty clear that t-SNE won this little competition, wouldn't you agree? And that's all for today, I hope you enjoyed this chapter!"
+  },
+  {
+    "id": "ch7-q9",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Load the MNIST dataset (introduced in Chapter 3) and split it into a training set and a test set (take the first 60,000 instances for training, and the remaining 10,000 for testing). Train a random forest classifier on the dataset and time how long it takes, then evaluate the resulting model on the test set. Next, use PCA to reduce the dataset’s dimensionality, with an explained variance ratio of 95%. Train a new random forest classifier on the reduced dataset and see how long it takes. Was training much faster? Next, evaluate the classifier on the test set. How does it compare to the previous classifier? Try again with an SGDClassifier. How much does PCA help now?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch7-q10",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Use t-SNE to reduce the first 5,000 images of the MNIST dataset down to 2 dimensions and plot the result using Matplotlib. You can use a scatterplot using 10 different colors to represent each image’s target class. Alternatively, you can replace each dot in the scatterplot with the corresponding instance’s class (a digit from 0 to 9), or even plot scaled-down versions of the digit images themselves (if you plot all digits the visualization will be too cluttered, so you should either draw a random sample or plot an instance only if no other instance has already been plotted at a close distance). You should get a nice visualization with wellseparated clusters of digits. Try using other dimensionality reduction algorithms, such as PCA, LLE, or MDS, and compare the resulting visualizations.",
+    "sample": "See this chapter's notebook for the full solution."
+  }
+]
