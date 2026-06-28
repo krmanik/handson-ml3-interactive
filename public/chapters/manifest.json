@@ -85,7 +85,9 @@
     "title": "Building Neural Networks with PyTorch",
     "pdf": "chapter.pdf",
     "exercises": "exercises.json",
-    "challenges": "challenges.json"
+    "challenges": "challenges.json",
+    "notebook": "notebook.ipynb",
+    "notebookFile": "12_custom_models_and_training_with_tensorflow.ipynb"
   },
   {
     "id": "11",
@@ -128,20 +130,26 @@
     "title": "Transformers for NLP and Chatbots",
     "pdf": "chapter.pdf",
     "exercises": "exercises.json",
-    "challenges": "challenges.json"
+    "challenges": "challenges.json",
+    "notebook": "notebook.ipynb",
+    "notebookFile": "16_nlp_with_rnns_and_attention.ipynb"
   },
   {
     "id": "16",
     "title": "Vision and Multimodal Transformers",
     "pdf": "chapter.pdf",
     "exercises": "exercises.json",
-    "challenges": "challenges.json"
+    "challenges": "challenges.json",
+    "notebook": "notebook.ipynb",
+    "notebookFile": "14_deep_computer_vision_with_cnns.ipynb"
   },
   {
     "id": "17",
     "title": "Speeding Up Transformers",
     "pdf": "chapter.pdf",
-    "challenges": "challenges.json"
+    "challenges": "challenges.json",
+    "notebook": "notebook.ipynb",
+    "notebookFile": "19_training_and_deploying_at_scale.ipynb"
   },
   {
     "id": "18",

@@ -40,14 +40,17 @@ nb_map = {
     7: "08_dimensionality_reduction.ipynb",
     8: "09_unsupervised_learning.ipynb",
     9: "10_neural_nets_with_keras.ipynb",
-    10: None,
+    # The book is the PyTorch edition; the handson-ml3 notebooks are the
+    # Scikit/Keras edition, so chapters 10/15/16/17 have no 1:1 notebook —
+    # map them to the closest available one.
+    10: "12_custom_models_and_training_with_tensorflow.ipynb",
     11: "11_training_deep_neural_networks.ipynb",
     12: "14_deep_computer_vision_with_cnns.ipynb",
     13: "15_processing_sequences_using_rnns_and_cnns.ipynb",
     14: "16_nlp_with_rnns_and_attention.ipynb",
-    15: None,
-    16: None,
-    17: None,
+    15: "16_nlp_with_rnns_and_attention.ipynb",
+    16: "14_deep_computer_vision_with_cnns.ipynb",
+    17: "19_training_and_deploying_at_scale.ipynb",
     18: "17_autoencoders_gans_and_diffusion_models.ipynb",
     19: "18_reinforcement_learning.ipynb",
 }
