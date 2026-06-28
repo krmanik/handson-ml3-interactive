@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ch2-q1",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Try a support vector machine regressor (sklearn.svm.SVR) with various hyperparameters, such as kernel=\"linear\" (with various values for the C hyperparameter) or kernel=\"rbf\" (with various values for the C and gamma hyperparameters). Note that support vector machines don’t scale well to large datasets, so you should probably train your model on just the first 5,000 instances of the training set and use only 3-fold cross-validation, or else it will take hours. Don’t worry about what the hyperparameters mean for now; these are explained in the online chapter on SVMs at https://homl.info/. How does the best SVR predictor perform?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch2-q2",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Try replacing the GridSearchCV with a RandomizedSearchCV.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch2-q3",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Try adding a SelectFromModel transformer in the preparation pipeline to select only the most important attributes.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch2-q4",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Try creating a custom transformer that trains a k-nearest neighbors regressor (sklearn.neighbors.KNeighborsRegressor) in its fit() method, and outputs the model’s predictions in its transform() method. The KNN regressor should use only the latitude and longitude as input and predict the median income. Next, add this new transformer to the preprocessing pipeline. This will add a feature representing the smoothed median income over the nearby districts.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch2-q5",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Automatically explore some preparation options using RandomizedSearchCV.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch2-q6",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Try to implement the StandardScalerClone class again from scratch, then add support for the inverse_transform() method: executing scaler. inverse_transform(scaler.fit_transform(X)) should return an array very close to X. Then add support for feature names: set feature_names_in_ in the fit() method if the input is a DataFrame. This attribute should be a NumPy array of column names. Lastly, implement the get_feature_names_out() method: it should have one optional input_features=None argument. If passed, the method should check that its length matches n_features_in_, and it should match feature_names_in_ if it is defined; then input_features should be returned. If input_features is None, then the method should either return feature_names_in_ if it is defined or np.array([\"x0\", \"x1\", ...]) with length n_features_in_ otherwise.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch2-q7",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Tackle a regression task of your choice by following the process you learned in this chapter. For example, you can try tackling the Vehicle dataset, where the goal is to predict the selling price of a used car, based on its age, the number of kilometers it has driven, its make and model, and more. Another good dataset to try is the Bike Sharing dataset: the objective is to predict the number of bikes rented within a period of time (column cnt), based on the day of the week, the time, and the weather conditions.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch2-q8",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Launch, monitor, and maintain your system. Working with Real Data When you are learning about machine learning, it is best to experiment with realworld data, not artificial datasets. Fortunately, there are thousands of open datasets to choose from, ranging across all sorts of domains. Here are a few popular open data repositories you can use to get data: • Google Datasets Search • • Hugging Face Datasets • • OpenML.org • 41 1 The original dataset appeared in R. Kelley Pace and Ronald Barry, “Sparse Spatial Autoregressions”, Statistics & Probability Letters 33, no. 3 (1997): 291–297. • Kaggle.com • • UC Irvine Machine Learning Repository • • Stanford Large Network Dataset Collection • • Amazon’s AWS datasets • • U.S. Government’s Open Data • • DataPortals.org • • Wikipedia’s list of machine learning datasets • In this chapter we’ll use the California Housing Prices dataset from the StatLib repository1 (see Figure 2-1). This dataset is based on data from the 1990 California census. It is not exactly recent (a nice house in the Bay Area was still affordable at the time), but it has many qualities for learning, so we will pretend it is recent data. For teaching purposes I’ve added a categorical attribute and removed a few features. Figure 2-1. California housing prices",
+    "sample": "See this chapter's notebook for the full solution."
+  }
+]

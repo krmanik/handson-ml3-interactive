@@ -1,0 +1,61 @@
+[
+  {
+    "id": "ch2-c1",
+    "topic": "Select a Performance Measure",
+    "title": "Root Mean Square Error",
+    "difficulty": "Easy",
+    "description": "Chapter 2 selects **RMSE** as the performance measure for the housing regression task:\n\n$$\\text{RMSE}(X, h) = \\sqrt{\\frac{1}{m}\\sum_{i=1}^{m}\\left(h(x^{(i)}) - y^{(i)}\\right)^2}$$\n\nImplement `rmse(y_true, y_pred)`.",
+    "examples": [
+      { "input": "y_true=[2,2,2], y_pred=[2,2,2]", "output": "0.0" },
+      { "input": "y_true=[0,0], y_pred=[3,4]", "output": "3.5355...", "explanation": "sqrt((9+16)/2)" }
+    ],
+    "constraints": ["Lists equal length, non-empty.", "Standard library only ($math$)."],
+    "hints": ["Square the errors, average, then take the square root."],
+    "entry": "rmse",
+    "starter": "import math\n\ndef rmse(y_true, y_pred):\n    # your code here\n    pass\n",
+    "tests": [
+      { "call": "abs(rmse([2,2,2],[2,2,2]) - 0.0) < 1e-9", "expected": "0 for exact predictions" },
+      { "call": "abs(rmse([0,0],[3,4]) - math.sqrt(12.5)) < 1e-9", "expected": "sqrt((9+16)/2)" },
+      { "call": "abs(rmse([1,2,3,4],[1,2,3,5]) - 0.5) < 1e-9", "expected": "single unit error", "hidden": true }
+    ]
+  },
+  {
+    "id": "ch2-c2",
+    "topic": "Prepare the Data",
+    "title": "Min-Max Scaling",
+    "difficulty": "Medium",
+    "description": "Feature scaling matters. Implement `min_max_scale(xs)` rescaling a list to $[0, 1]$:\n\n$$x' = \\frac{x - \\min(X)}{\\max(X) - \\min(X)}$$\n\nIf all values are equal, return a list of `0.0` (avoid division by zero).",
+    "examples": [
+      { "input": "xs=[10, 20, 30]", "output": "[0.0, 0.5, 1.0]" },
+      { "input": "xs=[5, 5, 5]", "output": "[0.0, 0.0, 0.0]", "explanation": "max == min" }
+    ],
+    "constraints": ["$1 \\le \\text{len}(xs) \\le 10^4$"],
+    "hints": ["Handle the max == min case before dividing."],
+    "entry": "min_max_scale",
+    "starter": "def min_max_scale(xs):\n    # your code here\n    pass\n",
+    "tests": [
+      { "call": "min_max_scale([10,20,30]) == [0.0,0.5,1.0]", "expected": "scales to [0,1]" },
+      { "call": "min_max_scale([5,5,5]) == [0.0,0.0,0.0]", "expected": "constant feature -> zeros" },
+      { "call": "min_max_scale([-1,0,1]) == [0.0,0.5,1.0]", "expected": "handles negatives", "hidden": true }
+    ]
+  },
+  {
+    "id": "ch2-c3",
+    "topic": "Create a Test Set",
+    "title": "Stratified Counts",
+    "difficulty": "Medium",
+    "description": "Chapter 2 uses **stratified sampling** so the test set is representative. Given category labels and a `test_ratio`, implement `stratified_test_counts(labels, test_ratio)` returning a dict mapping each category to $\\lfloor \\text{count} \\cdot r \\rfloor$ — the number of test instances per stratum.",
+    "examples": [
+      { "input": "labels=['a','a','a','a','b','b'], test_ratio=0.5", "output": "{'a': 2, 'b': 1}" }
+    ],
+    "constraints": ["$0 \\le r \\le 1$"],
+    "hints": ["Count per category with collections.Counter, then apply floor."],
+    "entry": "stratified_test_counts",
+    "starter": "import math\nfrom collections import Counter\n\ndef stratified_test_counts(labels, test_ratio):\n    # your code here\n    pass\n",
+    "tests": [
+      { "call": "stratified_test_counts(['a','a','a','a','b','b'], 0.5) == {'a':2,'b':1}", "expected": "per-stratum floor" },
+      { "call": "stratified_test_counts(['x','x','x'], 0.33) == {'x':0}", "expected": "floor(3*0.33)=0" },
+      { "call": "stratified_test_counts(['a','b','a','b'], 1.0) == {'a':2,'b':2}", "expected": "ratio 1.0", "hidden": true }
+    ]
+  }
+]
