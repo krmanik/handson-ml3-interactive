@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ch10-q1",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "PyTorch is similar to NumPy is many ways, but it offers some extra features. Can you name the most important ones?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q2",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the difference between torch.exp() and torch.exp_(), or between torch.relu() and torch.relu_()?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q3",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are two ways to create a new tensor on the GPU?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q4",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are three ways to perform tensor computations without using autograd?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q5",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Will the following code cause a RuntimeError? What if you replace the second line with z = t.cos_().exp()? And what if you replace it with z = t.exp().cos_()? t = torch.tensor(2.0, requires_grad=True) z = t.cos().exp_() z.backward() How about the following code, will it cause an error? And what if you replace the third line with w = v.cos_() * v.sin()? Will w have the same value in both cases? u = torch.tensor(2.0, requires_grad=True) v = u + 1 w = v.cos() * v.sin_() w.backward()",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q6",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Suppose you create a Linear(100, 200) module. How many neurons does it have? What is the shape of is weight and bias parameters? What input shape does it expect? What output shape does it produce?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q7",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are the main steps of a PyTorch training loop?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q8",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Why is it recommended to create the optimizer after the model is moved to the GPU?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q9",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What DataLoader options should you generally set to speed up training when using a GPU?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q10",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are the main classification losses provided by PyTorch, and when should you use each of them?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q11",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Why is it important to call model.train() before training and model.eval() before evaluation?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q12",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the difference between torch.jit.trace() and torch.jit.script()?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q13",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Use autograd to find the gradient vector of f(x, y) = sin(x2 y) at the point (x, y) = (1.2, 3.4).",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q14",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Create a custom Dense module that replicates the functionality of an nn.Linear module followed by an nn.ReLU module. Try implementing it first using the nn.Linear and nn.ReLU modules, and then reimplement it using nn.Parameter and the relu() function.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch10-q15",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Build and train a classification MLP on the CoverType dataset: a. Load the dataset using sklearn.datasets.fetch_covtype() and create a a. custom PyTorch Dataset for this data. b. Create data loaders for training, validation, and testing. b. c. Build a custom MLP module to tackle this classification task. You can optionc. ally use the custom Dense module from the previous exercise. d. Train this model on the GPU, and try to reach 93% accuracy on the test set. d. For this, you will likely have to perform hyperparameter search to find the right number of layers and neurons per layer, a good learning rate and batch size, and so on. You can optionally use Optuna for this.",
+    "sample": "See this chapter's notebook for the full solution."
+  }
+]
