@@ -1,0 +1,133 @@
+[
+  {
+    "id": "01",
+    "title": "The Machine Learning Landscape",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json",
+    "challenges": "challenges.json"
+  },
+  {
+    "id": "02",
+    "title": "End-to-End Machine Learning Project",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json",
+    "challenges": "challenges.json"
+  },
+  {
+    "id": "03",
+    "title": "Classification",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "challenges": "challenges.json",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "04",
+    "title": "Training Models",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "05",
+    "title": "Decision Trees",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "06",
+    "title": "Ensemble Learning and Random Forests",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "07",
+    "title": "Dimensionality Reduction",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "08",
+    "title": "Unsupervised Learning Techniques",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "09",
+    "title": "Introduction to Artificial Neural Networks",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "10",
+    "title": "Building Neural Networks with PyTorch",
+    "pdf": "chapter.pdf",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "11",
+    "title": "Training Deep Neural Networks",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "12",
+    "title": "Deep Computer Vision Using CNNs",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "13",
+    "title": "Processing Sequences Using RNNs and CNNs",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "14",
+    "title": "NLP with RNNs and Attention",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "15",
+    "title": "Transformers for NLP and Chatbots",
+    "pdf": "chapter.pdf",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "16",
+    "title": "Vision and Multimodal Transformers",
+    "pdf": "chapter.pdf",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "17",
+    "title": "Speeding Up Transformers",
+    "pdf": "chapter.pdf"
+  },
+  {
+    "id": "18",
+    "title": "Autoencoders, GANs, and Diffusion Models",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  },
+  {
+    "id": "19",
+    "title": "Reinforcement Learning",
+    "pdf": "chapter.pdf",
+    "notebook": "notebook.ipynb",
+    "exercises": "exercises.json"
+  }
+]
