@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ch15-q1",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the most important layer in the Transformer architecture? What is its purpose?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q2",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Why does the Transformer architecture need positional encodings?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q3",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What tasks are encoder-only models best at? How about decoder-only models? And encoder-decoder models?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q4",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the most important technique used to pretrain BERT?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q5",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can you name four BERT variants and explain their main benefits?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q6",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the main task used to pretrain GPT and its successors?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q7",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "The generate() method has many arguments, including do_sample, top_k, top_p, temperature, and num_beams. What do these five arguments do?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q8",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is prompt engineering? Can you describe five prompt engineering techniques?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q9",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are the main steps to build a chatbot, starting from a pretrained decoderonly model?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q10",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "How can a chatbot use tools like a calculator or web search?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q11",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is MCP used for?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q12",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Fine-tune BERT for sentiment analysis on the IMDb dataset.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q13",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Fine-tune GPT-2 on the Shakespeare dataset (from Chapter 14), then generate Shakespeare-like text.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q14",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Download the Wikipedia Movie Plots dataset, and use SBERT to embed every movie description. Then write a function that takes a search query, embeds it, finds the most similar embeddings, and lists the corresponding movies.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch15-q15",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Use an instruction-tuned model such as Qwen-7B-Instruct to build a little chatbot which acts like a movie expert. Then try adding some RAG functionality, for example by automatically injecting the most relevant movie plot into the prompt (see the previous exercise).",
+    "sample": "See this chapter's notebook for the full solution."
+  }
+]
