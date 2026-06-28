@@ -38,7 +38,7 @@
     {#key chapter.id}
       {#if app.activeTab === "reader"}
         {#if pdf}
-          <PdfViewer url={pdf} />
+          <PdfViewer url={pdf} chapterId={chapter.id} />
         {:else}
           <div class="p-8 text-sm text-slate-500">No PDF supplied for this chapter.</div>
         {/if}

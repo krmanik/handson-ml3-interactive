@@ -8,6 +8,7 @@ import type {
   ChallengeState,
   NotesState,
   ChapterProgress,
+  ReadingState,
 } from "./types";
 
 interface CourseDB extends DBSchema {
@@ -16,22 +17,28 @@ interface CourseDB extends DBSchema {
   challenges: { key: string; value: ChallengeState };
   notes: { key: string; value: NotesState };
   progress: { key: string; value: ChapterProgress };
+  reading: { key: string; value: ReadingState };
 }
 
 const DB_NAME = "ml-course";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 let dbPromise: Promise<IDBPDatabase<CourseDB>> | null = null;
 
 function db() {
   if (!dbPromise) {
     dbPromise = openDB<CourseDB>(DB_NAME, DB_VERSION, {
-      upgrade(database) {
-        database.createObjectStore("notebooks");
-        database.createObjectStore("exercises");
-        database.createObjectStore("challenges");
-        database.createObjectStore("notes");
-        database.createObjectStore("progress");
+      upgrade(database, oldVersion) {
+        if (oldVersion < 1) {
+          database.createObjectStore("notebooks");
+          database.createObjectStore("exercises");
+          database.createObjectStore("challenges");
+          database.createObjectStore("notes");
+          database.createObjectStore("progress");
+        }
+        if (oldVersion < 2) {
+          database.createObjectStore("reading");
+        }
       },
     });
   }
@@ -77,6 +84,11 @@ export const notesStore = {
   set: (chapterId: string, v: NotesState) => put("notes", chapterId, v),
 };
 
+export const readingStore = {
+  get: (chapterId: string) => get("reading", chapterId),
+  set: (chapterId: string, v: ReadingState) => put("reading", chapterId, v),
+};
+
 export const progressStore = {
   get: (chapterId: string) => get("progress", chapterId),
   set: (chapterId: string, v: ChapterProgress) => put("progress", chapterId, v),
@@ -94,8 +106,8 @@ export const progressStore = {
 export async function clearAll(): Promise<void> {
   const d = await db();
   await Promise.all(
-    (["notebooks", "exercises", "challenges", "notes", "progress"] as StoreName[]).map((s) =>
-      d.clear(s as never),
+    (["notebooks", "exercises", "challenges", "notes", "progress", "reading"] as StoreName[]).map(
+      (s) => d.clear(s as never),
     ),
   );
 }

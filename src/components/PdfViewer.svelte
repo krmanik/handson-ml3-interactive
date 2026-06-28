@@ -1,10 +1,13 @@
 <script lang="ts">
   import { loadPdf, TextLayer, type PDFDocumentProxy } from "../lib/pdf";
+  import { readingStore } from "../lib/db";
+  import { debounce } from "../lib/util";
 
   interface Props {
     url: string;
+    chapterId: string;
   }
-  let { url }: Props = $props();
+  let { url, chapterId }: Props = $props();
 
   let scroller: HTMLDivElement;
   let doc = $state<PDFDocumentProxy | null>(null);
@@ -13,6 +16,11 @@
   let scale = $state(1.3);
   let error = $state<string | null>(null);
   let estHeight = $state(800); // placeholder height until a page renders
+  let restored = $state(false); // becomes true once the saved page is applied
+
+  const persistPage = debounce((id: string, page: number, s: number) => {
+    readingStore.set(id, { page, scale: s, updatedAt: Date.now() });
+  }, 400);
 
   const btnCls =
     "rounded border border-slate-300 bg-white px-2 py-1 text-slate-700 hover:bg-slate-50 disabled:opacity-40";
@@ -123,25 +131,47 @@
   // (Re)load whenever the URL changes.
   $effect(() => {
     const u = url;
+    const id = chapterId;
     error = null;
     doc = null;
     numPages = 0;
     current = 1;
+    restored = false;
     pageEls.length = 0;
     renderedAt.length = 0;
     observer?.disconnect();
     observer = undefined;
-    loadPdf(u)
-      .then(async (d) => {
+    (async () => {
+      try {
+        const [d, saved] = await Promise.all([loadPdf(u), readingStore.get(id)]);
+        if (chapterId !== id) return; // chapter switched mid-load
         doc = d;
         numPages = d.numPages;
         renderedAt.length = numPages;
         renderedAt.fill(0);
+        if (saved?.scale) scale = saved.scale;
         // Seed the placeholder height from page 1 so the scrollbar is sane.
         const first = await d.getPage(1);
         estHeight = first.getViewport({ scale }).height;
-      })
-      .catch((e) => (error = e instanceof Error ? e.message : String(e)));
+        // Jump to the last-read page once the placeholder divs have mounted.
+        const target = saved?.page ?? 1;
+        current = target;
+        setTimeout(() => {
+          if (chapterId !== id) return;
+          if (target > 1) pageEls[target - 1]?.scrollIntoView({ block: "start" });
+          restored = true;
+        }, 60);
+      } catch (e) {
+        error = e instanceof Error ? e.message : String(e);
+      }
+    })();
+  });
+
+  // Persist the current page (and zoom) once the saved position is restored.
+  $effect(() => {
+    const p = current;
+    const s = scale;
+    if (restored && numPages) persistPage(chapterId, p, s);
   });
 </script>
 

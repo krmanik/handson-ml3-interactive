@@ -148,6 +148,13 @@ export interface NotesState {
   updatedAt: number;
 }
 
+export interface ReadingState {
+  /** 1-based last-viewed page in the chapter PDF. */
+  page: number;
+  scale?: number;
+  updatedAt: number;
+}
+
 export interface ChapterProgress {
   notebookDone?: boolean;
   exercisesDone?: boolean;
