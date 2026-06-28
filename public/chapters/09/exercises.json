@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ch9-q1",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "This neural network playground is a great tool to build your intuitions without writing any code (it was built by the TensorFlow team, but there’s nothing TensorFlow-specific about it; in fact, it doesn’t even use TensorFlow). In this exercise, you will train several binary classifiers in just a few clicks, and tweak the model’s architecture and its hyperparameters to gain some intuition on how neural networks work and what their hyperparameters do. Take some time to explore the following: a. The patterns learned by a neural net. Try training the default neural network a. by clicking the Run button (top left). Notice how it quickly finds a good solution for the classification task. The neurons in the first hidden layer have learned simple patterns, while the neurons in the second hidden layer have learned to combine the simple patterns of the first hidden layer into more complex patterns. In general, the more layers there are, the more complex the patterns can be. b. Activation functions. Try replacing the tanh activation function with a ReLU b. activation function, and train the network again. Notice that it finds a solution even faster, but this time the boundaries are linear. This is due to the shape of the ReLU function. c. The risk of local minima. Modify the network architecture to have just one c. hidden layer with three neurons. Train it multiple times (to reset the network weights, click the Reset button next to the Play button). Notice that the training time varies a lot, and sometimes it even gets stuck in a local minimum. d. What happens when neural nets are too small. Remove one neuron to keep d. just two. Notice that the neural network is now incapable of finding a good solution, even if you try multiple times. The model has too few parameters and systematically underfits the training set. e. What happens when neural nets are large enough. Set the number of neurons e. to eight, and train the network several times. Notice that it is now consistently fast and never gets stuck. This highlights an important finding in neural network theory: large neural networks rarely get stuck in local minima, and even when they do, these local optima are often almost as good as the global optimum. However, they can still get stuck on long plateaus for a long time. f. The risk of vanishing gradients in deep networks. Select the spiral dataset (the f. bottom-right dataset under “DATA”), and change the network architecture to have four hidden layers with eight neurons each. Notice that training takes much longer and often gets stuck on plateaus for long periods of time. Also notice that the neurons in the highest layers (on the right) tend to evolve faster than the neurons in the lowest layers (on the left). This problem, called Exercises | 313 the vanishing gradients problem, can be alleviated with better weight initialization and other techniques, better optimizers (such as AdaGrad or Adam), or batch normalization (discussed in Chapter 11). g. Go further. Take an hour or so to play around with other parameters and g. get a feel for what they do to build an intuitive understanding about neural networks.",
+    "sample": "Visit the [TensorFlow Playground](https://playground.tensorflow.org/) and play around with it, as described in this exercise."
+  },
+  {
+    "id": "ch9-q2",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Draw an ANN using the original artificial neurons (like the ones in Figure 9-3) that computes A ⊕ B (where ⊕ represents the XOR operation). Hint: A ⊕ B = (A ∧ ¬ B) ∨ (¬ A ∧ B).",
+    "sample": "Here is a neural network based on the original artificial neurons that computes _A_ ⊕ _B_ (where ⊕ represents the exclusive OR), using the fact that _A_ ⊕ _B_ = (_A_ ∧ ¬ _B_) ∨ (¬ _A_ ∧ _B_). There are other solutions—for example, using the fact that _A_ ⊕ _B_ = (_A_ ∨ _B_) ∧ ¬(_A_ ∧ _B_), or the fact that _A_ ⊕ _B_ = (_A_ ∨ _B_) ∧ (¬ _A_ ∨ ¬ _B_), and so on.<br /><img width=\"70%\" src=\"images/ann/exercise2.png\" />"
+  },
+  {
+    "id": "ch9-q3",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Why is it generally preferable to use a logistic regression classifier rather than a classic perceptron (i.e., a single layer of threshold logic units trained using the perceptron training algorithm)? How can you tweak a perceptron to make it equivalent to a logistic regression classifier?",
+    "sample": "A classical Perceptron will converge only if the dataset is linearly separable, and it won't be able to estimate class probabilities. In contrast, a Logistic Regression classifier will generally converge to a reasonably good solution even if the dataset is not linearly separable, and it will output class probabilities. If you change the Perceptron's activation function to the sigmoid activation function (or the softmax activation function if there are multiple neurons), and if you train it using Gradient Descent (or some other optimization algorithm minimizing the cost function, typically cross entropy), then it becomes equivalent to a Logistic Regression classifier."
+  },
+  {
+    "id": "ch9-q4",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Why was the sigmoid activation function a key ingredient in training the first MLPs?",
+    "sample": "The sigmoid activation function was a key ingredient in training the first MLPs because its derivative is always nonzero, so Gradient Descent can always roll down the slope. When the activation function is a step function, Gradient Descent cannot move, as there is no slope at all."
+  },
+  {
+    "id": "ch9-q5",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Name three popular activation functions. Can you draw them?",
+    "sample": "Popular activation functions include the step function, the sigmoid function, the hyperbolic tangent (tanh) function, and the Rectified Linear Unit (ReLU) function (see Figure 10-8). See Chapter 11 for other examples, such as ELU and variants of the ReLU function."
+  },
+  {
+    "id": "ch9-q6",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Suppose you have an MLP composed of one input layer with 10 passthrough neurons, followed by one hidden layer with 50 artificial neurons, and finally one output layer with 3 artificial neurons. All artificial neurons use the ReLU activation function. a. What is the shape of the input matrix X? a. b. What are the shapes of the hidden layer’s weight matrix Wh and bias vector bh? b. c. What are the shapes of the output layer’s weight matrix Wo and bias vector bo? c. d. What is the shape of the network’s output matrix Y? d. e. Write the equation that computes the network’s output matrix Y as a function e. of X, Wh, bh, Wo, and bo.",
+    "sample": "Considering the MLP described in the question, composed of one input layer with 10 passthrough neurons, followed by one hidden layer with 50 artificial neurons, and finally one output layer with 3 artificial neurons, where all artificial neurons use the ReLU activation function: * The shape of the input matrix **X** is _m_ × 10, where _m_ represents the training batch size. * The shape of the hidden layer's weight matrix **W**<sub>_h_</sub> is 10 × 50, and the length of its bias vector **b**<sub>_h_</sub> is 50. * The shape of the output layer's weight matrix **W**<sub>_o_</sub> is 50 × 3, and the length of its bias vector **b**<sub>_o_</sub> is 3. * The shape of the network's output matrix **Y** is _m_ × 3. * **Y** = ReLU(ReLU(**X** **W**<sub>_h_</sub> + **b**<sub>_h_</sub>) **W**<sub>_o_</sub> + **b**<sub>_o_</sub>). Recall that the ReLU function just sets every negative number in the matrix to zero. Also note that when you are adding a bias vector to a matrix, it is added to every single row in the matrix, which is called _broadcasting_."
+  },
+  {
+    "id": "ch9-q7",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "How many neurons do you need in the output layer if you want to classify email into spam or ham? What activation function should you use in the output layer? If instead you want to tackle MNIST, how many neurons do you need in the output layer, and which activation function should you use? What about for getting your network to predict housing prices, as in Chapter 2?",
+    "sample": "To classify email into spam or ham, you just need one neuron in the output layer of a neural network—for example, indicating the probability that the email is spam. You would typically use the sigmoid activation function in the output layer when estimating a probability. If instead you want to tackle MNIST, you need 10 neurons in the output layer, and you must replace the sigmoid function with the softmax activation function, which can handle multiple classes, outputting one probability per class. If you want your neural network to predict housing prices like in Chapter 2, then you need one output neuron, using no activation function at all in the output layer. Note: when the values to predict can vary by many orders of magnitude, you may want to predict the logarithm of the target value rather than the target value directly. Simply computing the exponential of the neural network's output will give you the estimated value (since exp(log _v_) = _v_)."
+  },
+  {
+    "id": "ch9-q8",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is backpropagation and how does it work? What is the difference between backpropagation and reverse-mode autodiff?",
+    "sample": "Backpropagation is a technique used to train artificial neural networks. It first computes the gradients of the cost function with regard to every model parameter (all the weights and biases), then it performs a Gradient Descent step using these gradients. This backpropagation step is typically performed thousands or millions of times, using many training batches, until the model parameters converge to values that (hopefully) minimize the cost function. To compute the gradients, backpropagation uses reverse-mode autodiff (although it wasn't called that when backpropagation was invented, and it has been reinvented several times). Reverse-mode autodiff performs a forward pass through a computation graph, computing every node's value for the current training batch, and then it performs a reverse pass, computing all the gradients at once (see Appendix B for more details). So what's the difference? Well, backpropagation refers to the whole process of training an artificial neural network using multiple backpropagation steps, each of which computes gradients and uses them to perform a Gradient Descent step. In contrast, reverse-mode autodiff is just a technique to compute gradients efficiently, and it happens to be used by backpropagation."
+  },
+  {
+    "id": "ch9-q9",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can you list all the hyperparameters you can tweak in a basic MLP? If the MLP overfits the training data, how could you tweak these hyperparameters to try to solve the problem?",
+    "sample": "Here is a list of all the hyperparameters you can tweak in a basic MLP: the number of hidden layers, the number of neurons in each hidden layer, and the activation function used in each hidden layer and in the output layer. In general, the ReLU activation function (or one of its variants; see Chapter 11) is a good default for the hidden layers. For the output layer, in general you will want the sigmoid activation function for binary classification, the softmax activation function for multiclass classification, or no activation function for regression. If the MLP overfits the training data, you can try reducing the number of hidden layers and reducing the number of neurons per hidden layer. ## 10. *Exercise: Train a deep MLP on the MNIST dataset (you can load it using `tf.keras.datasets.mnist.load_data()`. See if you can get over 98% accuracy by manually tuning the hyperparameters. Try searching for the optimal learning rate by using the approach presented in this chapter (i.e., by growing the learning rate exponentially, plotting the loss, and finding the point where the loss shoots up). Next, try tuning the hyperparameters using Keras Tuner with all the bells and whistles—save checkpoints, use early stopping, and plot learning curves using TensorBoard.* **TODO**: update this solution to use Keras Tuner. Let's load the dataset: Just like for the Fashion MNIST dataset, the MNIST training set contains 60,000 grayscale images, each 28x28 pixels: Each pixel intensity is also represented as a byte (0 to 255): Let's split the full training set into a validation set and a (smaller) training set. We also scale the pixel intensities down to the 0-1 range and convert them to floats, by dividing by 255, just like we did for Fashion MNIST: Let's plot an image using Matplotlib's `imshow()` function, with a `'binary'` color map: The labels are the class IDs (represented as uint8), from 0 to 9. Conveniently, the class IDs correspond to the digits represented in the images, so we don't need a `class_names` array: The validation set contains 5,000 images, and the test set contains 10,000 images: Let's take a look at a sample of the images in the dataset: Let's build a simple dense network and find the optimal learning rate. We will need a callback to grow the learning rate at each iteration. It will also record the learning rate and the loss at each iteration: We will start with a small learning rate of 1e-3, and grow it by 0.5% at each iteration: Now let's train the model for just 1 epoch: We can now plot the loss as a functionof the learning rate: The loss starts shooting back up violently when the learning rate goes over 6e-1, so let's try using half of that, at 3e-1: We got over 98% accuracy. Finally, let's look at the learning curves using TensorBoard:"
+  },
+  {
+    "id": "ch9-q10",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Train a deep MLP on the CoverType dataset. You can load it using sklearn.data sets.fetch_covtype(). See if you can get over 93% accuracy on the test set by fine-tuning the hyperparameters manually and/or using RandomizedSearchCV.",
+    "sample": "See this chapter's notebook for the full solution."
+  }
+]
