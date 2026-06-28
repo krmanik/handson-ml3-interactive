@@ -31,7 +31,8 @@
         "expected": "gamma 1 -> sum"
       }
     ],
-    "id": "ch19-c1"
+    "id": "ch19-c1",
+    "solution": "def discounted_return(rewards, gamma):\n    return sum((gamma ** t) * r for t, r in enumerate(rewards))\n"
   },
   {
     "topic": "Q-Learning",
@@ -60,7 +61,8 @@
         "hidden": true
       }
     ],
-    "id": "ch19-c2"
+    "id": "ch19-c2",
+    "solution": "def q_update(q, reward, gamma, max_next, alpha):\n    return q + alpha * (reward + gamma * max_next - q)\n"
   },
   {
     "topic": "Policy",
@@ -89,7 +91,8 @@
         "hidden": true
       }
     ],
-    "id": "ch19-c3"
+    "id": "ch19-c3",
+    "solution": "def greedy_action(values):\n    return values.index(max(values))\n"
   },
   {
     "topic": "Temporal Difference",
@@ -118,6 +121,7 @@
         "hidden": true
       }
     ],
-    "id": "ch19-c4"
+    "id": "ch19-c4",
+    "solution": "def td_error(reward, gamma, max_next, q):\n    return reward + gamma * max_next - q\n"
   }
 ]

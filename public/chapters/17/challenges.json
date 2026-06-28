@@ -33,7 +33,8 @@
         "hidden": true
       }
     ],
-    "id": "ch17-c1"
+    "id": "ch17-c1",
+    "solution": "def quantize(x, scale, zero_point):\n    return max(-128, min(127, round(x / scale) + zero_point))\n"
   },
   {
     "topic": "Quantization",
@@ -60,7 +61,8 @@
         "hidden": true
       }
     ],
-    "id": "ch17-c2"
+    "id": "ch17-c2",
+    "solution": "def dequantize(q, scale, zero_point):\n    return (q - zero_point) * scale\n"
   },
   {
     "topic": "Compression",
@@ -89,7 +91,8 @@
         "hidden": true
       }
     ],
-    "id": "ch17-c3"
+    "id": "ch17-c3",
+    "solution": "def compression_ratio(orig_bits, quant_bits):\n    return orig_bits / quant_bits\n"
   },
   {
     "topic": "Compression",
@@ -118,6 +121,7 @@
         "hidden": true
       }
     ],
-    "id": "ch17-c4"
+    "id": "ch17-c4",
+    "solution": "def memory_saving(orig_bits, quant_bits):\n    return 100 * (1 - quant_bits / orig_bits)\n"
   }
 ]

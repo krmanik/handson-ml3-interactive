@@ -34,7 +34,8 @@
         "hidden": true
       }
     ],
-    "id": "ch4-c1"
+    "id": "ch4-c1",
+    "solution": "def mse(y_true, y_pred):\n    n = len(y_true)\n    return sum((a - b) ** 2 for a, b in zip(y_true, y_pred)) / n\n"
   },
   {
     "topic": "Logistic Regression",
@@ -67,7 +68,8 @@
         "hidden": true
       }
     ],
-    "id": "ch4-c2"
+    "id": "ch4-c2",
+    "solution": "import math\n\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\n"
   },
   {
     "topic": "Gradient Descent",
@@ -99,7 +101,8 @@
         "hidden": true
       }
     ],
-    "id": "ch4-c3"
+    "id": "ch4-c3",
+    "solution": "def gd_step(theta, grad, lr):\n    return [t - lr * g for t, g in zip(theta, grad)]\n"
   },
   {
     "topic": "Evaluation",
@@ -137,7 +140,8 @@
         "hidden": true
       }
     ],
-    "id": "ch4-c4"
+    "id": "ch4-c4",
+    "solution": "def r2_score(y_true, y_pred):\n    m = sum(y_true) / len(y_true)\n    ss_res = sum((a - b) ** 2 for a, b in zip(y_true, y_pred))\n    ss_tot = sum((a - m) ** 2 for a in y_true)\n    return 1 - ss_res / ss_tot\n"
   },
   {
     "topic": "Regularization",
@@ -166,7 +170,8 @@
         "hidden": true
       }
     ],
-    "id": "ch4-c5"
+    "id": "ch4-c5",
+    "solution": "def ridge_penalty(weights, alpha):\n    return alpha * sum(w * w for w in weights)\n"
   },
   {
     "topic": "Linear Regression",
@@ -196,7 +201,8 @@
         "hidden": true
       }
     ],
-    "id": "ch4-c6"
+    "id": "ch4-c6",
+    "solution": "def predict(theta, x):\n    return theta[0] + sum(t * xi for t, xi in zip(theta[1:], x))\n"
   },
   {
     "topic": "Regularization",
@@ -225,6 +231,7 @@
         "hidden": true
       }
     ],
-    "id": "ch4-c7"
+    "id": "ch4-c7",
+    "solution": "def lasso_penalty(weights, alpha):\n    return alpha * sum(abs(w) for w in weights)\n"
   }
 ]

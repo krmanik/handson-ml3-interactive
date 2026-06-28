@@ -26,7 +26,8 @@
         "hidden": true
       }
     ],
-    "id": "ch14-c1"
+    "id": "ch14-c1",
+    "solution": "def char_vocab(text):\n    return {c: i for i, c in enumerate(sorted(set(text)))}\n"
   },
   {
     "topic": "Text Vectorization",
@@ -53,7 +54,8 @@
         "hidden": true
       }
     ],
-    "id": "ch14-c2"
+    "id": "ch14-c2",
+    "solution": "def bag_of_words(tokens, vocab):\n    return [tokens.count(w) for w in vocab]\n"
   },
   {
     "topic": "Encoding",
@@ -80,7 +82,8 @@
         "hidden": true
       }
     ],
-    "id": "ch14-c3"
+    "id": "ch14-c3",
+    "solution": "def encode(tokens, vocab):\n    return [vocab.get(t, -1) for t in tokens]\n"
   },
   {
     "topic": "Encoding",
@@ -117,6 +120,7 @@
         "hidden": true
       }
     ],
-    "id": "ch14-c4"
+    "id": "ch14-c4",
+    "solution": "def pad_sequence(seq, length, pad=0):\n    if len(seq) >= length:\n        return seq[:length]\n    return seq + [pad] * (length - len(seq))\n"
   }
 ]

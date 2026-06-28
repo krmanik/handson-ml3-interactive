@@ -32,7 +32,8 @@
         "hidden": true
       }
     ],
-    "id": "ch9-c1"
+    "id": "ch9-c1",
+    "solution": "def step(z):\n    return 1 if z >= 0 else 0\n"
   },
   {
     "topic": "Perceptron",
@@ -69,7 +70,8 @@
         "hidden": true
       }
     ],
-    "id": "ch9-c2"
+    "id": "ch9-c2",
+    "solution": "def perceptron(weights, bias, x):\n    z = sum(w * xi for w, xi in zip(weights, x)) + bias\n    return 1 if z >= 0 else 0\n"
   },
   {
     "topic": "Forward Pass",
@@ -98,7 +100,8 @@
         "hidden": true
       }
     ],
-    "id": "ch9-c3"
+    "id": "ch9-c3",
+    "solution": "def dense(W, b, x):\n    return [sum(w * xi for w, xi in zip(row, x)) + bias for row, bias in zip(W, b)]\n"
   },
   {
     "topic": "Learning Rule",
@@ -127,6 +130,7 @@
         "hidden": true
       }
     ],
-    "id": "ch9-c4"
+    "id": "ch9-c4",
+    "solution": "def perceptron_update(weights, x, y_true, y_pred, lr):\n    return [w + lr * (y_true - y_pred) * xi for w, xi in zip(weights, x)]\n"
   }
 ]

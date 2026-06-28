@@ -6,18 +6,42 @@
     "difficulty": "Easy",
     "description": "Chapter 1 introduces *performance measures*. Implement `mae(y_true, y_pred)` returning the **Mean Absolute Error** between two equal-length lists of numbers:\n\n$$\\text{MAE} = \\frac{1}{n}\\sum_{i=1}^{n} \\left| \\hat{y}_i - y_i \\right|$$",
     "examples": [
-      { "input": "y_true=[1,2,3], y_pred=[1,2,3]", "output": "0.0", "explanation": "Predictions are exact." },
-      { "input": "y_true=[1,2,3], y_pred=[2,2,2]", "output": "0.666...", "explanation": "(|1|+|0|+|1|)/3" }
+      {
+        "input": "y_true=[1,2,3], y_pred=[1,2,3]",
+        "output": "0.0",
+        "explanation": "Predictions are exact."
+      },
+      {
+        "input": "y_true=[1,2,3], y_pred=[2,2,2]",
+        "output": "0.666...",
+        "explanation": "(|1|+|0|+|1|)/3"
+      }
     ],
-    "constraints": ["$1 \\le n \\le 10^4$", "Use only the standard library."],
-    "hints": ["Sum the absolute differences, then divide by n."],
+    "constraints": [
+      "$1 \\le n \\le 10^4$",
+      "Use only the standard library."
+    ],
+    "hints": [
+      "Sum the absolute differences, then divide by n."
+    ],
     "entry": "mae",
     "starter": "def mae(y_true, y_pred):\n    # your code here\n    pass\n",
     "tests": [
-      { "call": "abs(mae([1,2,3],[1,2,3]) - 0.0) < 1e-9", "expected": "mae of identical lists is 0" },
-      { "call": "abs(mae([1,2,3],[2,2,2]) - (2/3)) < 1e-9", "expected": "mae([1,2,3],[2,2,2]) == 0.666..." },
-      { "call": "abs(mae([0,10],[10,0]) - 10.0) < 1e-9", "expected": "edge case", "hidden": true }
-    ]
+      {
+        "call": "abs(mae([1,2,3],[1,2,3]) - 0.0) < 1e-9",
+        "expected": "mae of identical lists is 0"
+      },
+      {
+        "call": "abs(mae([1,2,3],[2,2,2]) - (2/3)) < 1e-9",
+        "expected": "mae([1,2,3],[2,2,2]) == 0.666..."
+      },
+      {
+        "call": "abs(mae([0,10],[10,0]) - 10.0) < 1e-9",
+        "expected": "edge case",
+        "hidden": true
+      }
+    ],
+    "solution": "def mae(y_true, y_pred):\n    n = len(y_true)\n    return sum(abs(a - b) for a, b in zip(y_true, y_pred)) / n\n"
   },
   {
     "id": "ch1-c2",
@@ -26,16 +50,33 @@
     "difficulty": "Easy",
     "description": "A common measure for classifiers is **accuracy**: the fraction of predictions matching the true labels.\n\n$$\\text{accuracy} = \\frac{1}{n}\\sum_{i=1}^{n} \\mathbb{1}\\left[\\hat{y}_i = y_i\\right]$$\n\nImplement `accuracy(y_true, y_pred)` returning that fraction as a float in $[0, 1]$.",
     "examples": [
-      { "input": "y_true=[1,0,1,1], y_pred=[1,1,1,0]", "output": "0.5", "explanation": "2 of 4 match." }
+      {
+        "input": "y_true=[1,0,1,1], y_pred=[1,1,1,0]",
+        "output": "0.5",
+        "explanation": "2 of 4 match."
+      }
     ],
-    "constraints": ["Lists are equal length and non-empty."],
+    "constraints": [
+      "Lists are equal length and non-empty."
+    ],
     "entry": "accuracy",
     "starter": "def accuracy(y_true, y_pred):\n    # your code here\n    pass\n",
     "tests": [
-      { "call": "accuracy([1,0,1,1],[1,1,1,0]) == 0.5", "expected": "2/4 correct" },
-      { "call": "accuracy([1,1,1],[1,1,1]) == 1.0", "expected": "all correct" },
-      { "call": "accuracy([0,0],[1,1]) == 0.0", "expected": "none correct", "hidden": true }
-    ]
+      {
+        "call": "accuracy([1,0,1,1],[1,1,1,0]) == 0.5",
+        "expected": "2/4 correct"
+      },
+      {
+        "call": "accuracy([1,1,1],[1,1,1]) == 1.0",
+        "expected": "all correct"
+      },
+      {
+        "call": "accuracy([0,0],[1,1]) == 0.0",
+        "expected": "none correct",
+        "hidden": true
+      }
+    ],
+    "solution": "def accuracy(y_true, y_pred):\n    n = len(y_true)\n    return sum(1 for a, b in zip(y_true, y_pred) if a == b) / n\n"
   },
   {
     "id": "ch1-c3",
@@ -44,16 +85,37 @@
     "difficulty": "Easy",
     "description": "Before training you set aside a **test set**. Implement `split_sizes(n, test_ratio)` returning a tuple `(train_count, test_count)` where:\n\n$$\\text{test\\_count} = \\lfloor n \\cdot r \\rfloor, \\quad \\text{train\\_count} = n - \\text{test\\_count}$$",
     "examples": [
-      { "input": "n=100, test_ratio=0.2", "output": "(80, 20)" },
-      { "input": "n=10, test_ratio=0.33", "output": "(7, 3)", "explanation": "floor(10*0.33)=3" }
+      {
+        "input": "n=100, test_ratio=0.2",
+        "output": "(80, 20)"
+      },
+      {
+        "input": "n=10, test_ratio=0.33",
+        "output": "(7, 3)",
+        "explanation": "floor(10*0.33)=3"
+      }
     ],
-    "constraints": ["$0 \\le r \\le 1$", "$n \\ge 1$"],
+    "constraints": [
+      "$0 \\le r \\le 1$",
+      "$n \\ge 1$"
+    ],
     "entry": "split_sizes",
     "starter": "import math\n\ndef split_sizes(n, test_ratio):\n    # your code here\n    pass\n",
     "tests": [
-      { "call": "split_sizes(100, 0.2) == (80, 20)", "expected": "(100, 0.2) -> (80, 20)" },
-      { "call": "split_sizes(10, 0.33) == (7, 3)", "expected": "(10, 0.33) -> (7, 3)" },
-      { "call": "split_sizes(1, 0.5) == (1, 0)", "expected": "edge case", "hidden": true }
-    ]
+      {
+        "call": "split_sizes(100, 0.2) == (80, 20)",
+        "expected": "(100, 0.2) -> (80, 20)"
+      },
+      {
+        "call": "split_sizes(10, 0.33) == (7, 3)",
+        "expected": "(10, 0.33) -> (7, 3)"
+      },
+      {
+        "call": "split_sizes(1, 0.5) == (1, 0)",
+        "expected": "edge case",
+        "hidden": true
+      }
+    ],
+    "solution": "import math\n\ndef split_sizes(n, test_ratio):\n    test = math.floor(n * test_ratio)\n    return (n - test, test)\n"
   }
 ]

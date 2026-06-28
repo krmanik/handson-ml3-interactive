@@ -24,7 +24,8 @@
         "hidden": true
       }
     ],
-    "id": "ch10-c1"
+    "id": "ch10-c1",
+    "solution": "def relu(xs):\n    return [x if x > 0 else 0 for x in xs]\n"
   },
   {
     "topic": "Activations",
@@ -60,7 +61,8 @@
         "hidden": true
       }
     ],
-    "id": "ch10-c2"
+    "id": "ch10-c2",
+    "solution": "import math\n\ndef softmax(xs):\n    m = max(xs)\n    exps = [math.exp(x - m) for x in xs]\n    s = sum(exps)\n    return [e / s for e in exps]\n"
   },
   {
     "topic": "Activations",
@@ -87,7 +89,8 @@
         "hidden": true
       }
     ],
-    "id": "ch10-c3"
+    "id": "ch10-c3",
+    "solution": "def leaky_relu(xs, alpha=0.01):\n    return [x if x > 0 else alpha * x for x in xs]\n"
   },
   {
     "topic": "Losses",
@@ -116,6 +119,7 @@
         "hidden": true
       }
     ],
-    "id": "ch10-c4"
+    "id": "ch10-c4",
+    "solution": "import math\n\ndef bce(y, p):\n    return -(y * math.log(p) + (1 - y) * math.log(1 - p))\n"
   }
 ]

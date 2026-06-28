@@ -1018,6 +1018,112 @@ EXTRA2 = {
 }
 
 
+# Reference solutions, keyed by entry function name. Used as the "Show solution"
+# answer in the UI; verified by the test-suite in this repo. Covers ch1-3 (hand
+# authored elsewhere) too, so it is the single source of truth for solutions.
+SOLUTIONS = {
+    # ch1-3
+    "mae": "def mae(y_true, y_pred):\n    n = len(y_true)\n    return sum(abs(a - b) for a, b in zip(y_true, y_pred)) / n\n",
+    "accuracy": "def accuracy(y_true, y_pred):\n    n = len(y_true)\n    return sum(1 for a, b in zip(y_true, y_pred) if a == b) / n\n",
+    "split_sizes": "import math\n\ndef split_sizes(n, test_ratio):\n    test = math.floor(n * test_ratio)\n    return (n - test, test)\n",
+    "rmse": "import math\n\ndef rmse(y_true, y_pred):\n    n = len(y_true)\n    return math.sqrt(sum((a - b) ** 2 for a, b in zip(y_true, y_pred)) / n)\n",
+    "min_max_scale": "def min_max_scale(xs):\n    lo, hi = min(xs), max(xs)\n    if hi == lo:\n        return [0.0 for _ in xs]\n    return [(x - lo) / (hi - lo) for x in xs]\n",
+    "stratified_test_counts": "import math\nfrom collections import Counter\n\ndef stratified_test_counts(labels, test_ratio):\n    return {k: math.floor(c * test_ratio) for k, c in Counter(labels).items()}\n",
+    "confusion": "def confusion(y_true, y_pred):\n    tp = fp = tn = fn = 0\n    for t, p in zip(y_true, y_pred):\n        if t == 1 and p == 1: tp += 1\n        elif t == 0 and p == 1: fp += 1\n        elif t == 0 and p == 0: tn += 1\n        else: fn += 1\n    return {'tp': tp, 'fp': fp, 'tn': tn, 'fn': fn}\n",
+    "precision": "def precision(tp, fp):\n    return tp / (tp + fp) if (tp + fp) else 0.0\n",
+    "recall": "def recall(tp, fn):\n    return tp / (tp + fn) if (tp + fn) else 0.0\n",
+    "f1": "def f1(precision, recall):\n    if precision + recall == 0:\n        return 0.0\n    return 2 * precision * recall / (precision + recall)\n",
+    # ch4
+    "mse": "def mse(y_true, y_pred):\n    n = len(y_true)\n    return sum((a - b) ** 2 for a, b in zip(y_true, y_pred)) / n\n",
+    "sigmoid": "import math\n\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\n",
+    "gd_step": "def gd_step(theta, grad, lr):\n    return [t - lr * g for t, g in zip(theta, grad)]\n",
+    "r2_score": "def r2_score(y_true, y_pred):\n    m = sum(y_true) / len(y_true)\n    ss_res = sum((a - b) ** 2 for a, b in zip(y_true, y_pred))\n    ss_tot = sum((a - m) ** 2 for a in y_true)\n    return 1 - ss_res / ss_tot\n",
+    "ridge_penalty": "def ridge_penalty(weights, alpha):\n    return alpha * sum(w * w for w in weights)\n",
+    "predict": "def predict(theta, x):\n    return theta[0] + sum(t * xi for t, xi in zip(theta[1:], x))\n",
+    "lasso_penalty": "def lasso_penalty(weights, alpha):\n    return alpha * sum(abs(w) for w in weights)\n",
+    # ch5
+    "gini": "def gini(counts):\n    total = sum(counts)\n    return 1 - sum((c / total) ** 2 for c in counts)\n",
+    "entropy": "import math\n\ndef entropy(counts):\n    total = sum(counts)\n    return -sum((c / total) * math.log2(c / total) for c in counts if c > 0)\n",
+    "weighted_gini": "def weighted_gini(left, right):\n    def g(c):\n        t = sum(c)\n        return 1 - sum((x / t) ** 2 for x in c)\n    nl, nr = sum(left), sum(right)\n    n = nl + nr\n    return nl / n * g(left) + nr / n * g(right)\n",
+    "information_gain": "import math\n\ndef information_gain(parent, children):\n    def h(c):\n        t = sum(c)\n        return -sum((x / t) * math.log2(x / t) for x in c if x > 0)\n    n = sum(parent)\n    return h(parent) - sum(sum(c) / n * h(c) for c in children)\n",
+    # ch6
+    "majority_vote": "from collections import Counter\n\ndef majority_vote(votes):\n    cnt = Counter(votes)\n    top = max(cnt.values())\n    return min(k for k, v in cnt.items() if v == top)\n",
+    "soft_vote": "def soft_vote(probas):\n    n = len(probas[0])\n    avg = [sum(row[i] for row in probas) / len(probas) for i in range(n)]\n    return avg.index(max(avg))\n",
+    "weighted_vote": "def weighted_vote(votes, weights):\n    totals = {}\n    for v, w in zip(votes, weights):\n        totals[v] = totals.get(v, 0) + w\n    top = max(totals.values())\n    return min(k for k, t in totals.items() if abs(t - top) < 1e-12)\n",
+    "weighted_error": "def weighted_error(weights, correct):\n    return sum(w for w, c in zip(weights, correct) if not c) / sum(weights)\n",
+    "predictor_weight": "import math\n\ndef predictor_weight(error, lr=1.0):\n    return lr * math.log((1 - error) / error)\n",
+    # ch7
+    "mean_center": "def mean_center(xs):\n    m = sum(xs) / len(xs)\n    return [x - m for x in xs]\n",
+    "explained_variance_ratio": "def explained_variance_ratio(variances):\n    total = sum(variances)\n    return [v / total for v in variances]\n",
+    "variance": "def variance(xs):\n    m = sum(xs) / len(xs)\n    return sum((x - m) ** 2 for x in xs) / len(xs)\n",
+    "n_components": "def n_components(ratios, threshold):\n    cum = 0\n    for i, r in enumerate(ratios, 1):\n        cum += r\n        if cum >= threshold - 1e-12:\n            return i\n    return len(ratios)\n",
+    "project": "def project(point, components):\n    return [sum(p * c for p, c in zip(point, comp)) for comp in components]\n",
+    # ch8
+    "euclidean": "import math\n\ndef euclidean(a, b):\n    return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))\n",
+    "nearest_centroid": "import math\n\ndef nearest_centroid(point, centroids):\n    def d(c):\n        return math.sqrt(sum((x - y) ** 2 for x, y in zip(point, c)))\n    dists = [d(c) for c in centroids]\n    return dists.index(min(dists))\n",
+    "assign_clusters": "import math\n\ndef assign_clusters(points, centroids):\n    def nearest(p):\n        ds = [math.sqrt(sum((x - y) ** 2 for x, y in zip(p, c))) for c in centroids]\n        return ds.index(min(ds))\n    return [nearest(p) for p in points]\n",
+    "centroid": "def centroid(points):\n    n = len(points[0])\n    return [sum(p[i] for p in points) / len(points) for i in range(n)]\n",
+    "inertia": "def inertia(points, centroids):\n    total = 0\n    for p in points:\n        total += min(sum((a - b) ** 2 for a, b in zip(p, c)) for c in centroids)\n    return total\n",
+    # ch9
+    "step": "def step(z):\n    return 1 if z >= 0 else 0\n",
+    "perceptron": "def perceptron(weights, bias, x):\n    z = sum(w * xi for w, xi in zip(weights, x)) + bias\n    return 1 if z >= 0 else 0\n",
+    "dense": "def dense(W, b, x):\n    return [sum(w * xi for w, xi in zip(row, x)) + bias for row, bias in zip(W, b)]\n",
+    "perceptron_update": "def perceptron_update(weights, x, y_true, y_pred, lr):\n    return [w + lr * (y_true - y_pred) * xi for w, xi in zip(weights, x)]\n",
+    # ch10
+    "relu": "def relu(xs):\n    return [x if x > 0 else 0 for x in xs]\n",
+    "softmax": "import math\n\ndef softmax(xs):\n    m = max(xs)\n    exps = [math.exp(x - m) for x in xs]\n    s = sum(exps)\n    return [e / s for e in exps]\n",
+    "leaky_relu": "def leaky_relu(xs, alpha=0.01):\n    return [x if x > 0 else alpha * x for x in xs]\n",
+    "bce": "import math\n\ndef bce(y, p):\n    return -(y * math.log(p) + (1 - y) * math.log(1 - p))\n",
+    # ch11
+    "standardize": "import math\n\ndef standardize(xs, eps=1e-5):\n    m = sum(xs) / len(xs)\n    var = sum((x - m) ** 2 for x in xs) / len(xs)\n    return [(x - m) / math.sqrt(var + eps) for x in xs]\n",
+    "decay_lr": "import math\n\ndef decay_lr(lr0, k, t):\n    return lr0 * math.exp(-k * t)\n",
+    "clip_by_norm": "import math\n\ndef clip_by_norm(vec, max_norm):\n    norm = math.sqrt(sum(v * v for v in vec))\n    if norm <= max_norm:\n        return vec\n    return [v * max_norm / norm for v in vec]\n",
+    "he_std": "import math\n\ndef he_std(fan_in):\n    return math.sqrt(2 / fan_in)\n",
+    "glorot_std": "import math\n\ndef glorot_std(fan_in, fan_out):\n    return math.sqrt(2 / (fan_in + fan_out))\n",
+    "momentum": "def momentum(velocity, grad, beta):\n    return beta * velocity + grad\n",
+    # ch12
+    "conv1d": "def conv1d(signal, kernel):\n    k = len(kernel)\n    return [sum(signal[i + j] * kernel[j] for j in range(k))\n            for i in range(len(signal) - k + 1)]\n",
+    "out_size": "def out_size(n, k, s, p):\n    return (n - k + 2 * p) // s + 1\n",
+    "max_pool1d": "def max_pool1d(xs, size):\n    return [max(xs[i:i + size]) for i in range(0, len(xs), size)]\n",
+    "avg_pool1d": "def avg_pool1d(xs, size):\n    return [sum(xs[i:i + size]) / size for i in range(0, len(xs), size)]\n",
+    "conv_params": "def conv_params(filters, k, channels):\n    return filters * (k * channels + 1)\n",
+    # ch13
+    "naive_forecast": "def naive_forecast(series):\n    return series[-1]\n",
+    "windows": "def windows(series, size):\n    return [series[i:i + size] for i in range(len(series) - size + 1)]\n",
+    "moving_average": "def moving_average(xs, w):\n    return [sum(xs[i:i + w]) / w for i in range(len(xs) - w + 1)]\n",
+    "seasonal_naive": "def seasonal_naive(series, period):\n    return series[-period]\n",
+    "rnn_step": "import math\n\ndef rnn_step(wx, x, wh, h_prev, b):\n    z = sum(a * c for a, c in zip(wx, x)) + wh * h_prev + b\n    return math.tanh(z)\n",
+    # ch14
+    "char_vocab": "def char_vocab(text):\n    return {c: i for i, c in enumerate(sorted(set(text)))}\n",
+    "bag_of_words": "def bag_of_words(tokens, vocab):\n    return [tokens.count(w) for w in vocab]\n",
+    "encode": "def encode(tokens, vocab):\n    return [vocab.get(t, -1) for t in tokens]\n",
+    "pad_sequence": "def pad_sequence(seq, length, pad=0):\n    if len(seq) >= length:\n        return seq[:length]\n    return seq + [pad] * (length - len(seq))\n",
+    # ch15
+    "attention_scores": "import math\n\ndef attention_scores(q, keys):\n    d = len(q)\n    return [sum(qi * ki for qi, ki in zip(q, k)) / math.sqrt(d) for k in keys]\n",
+    "attention_output": "def attention_output(weights, values):\n    n = len(values[0])\n    return [sum(w * v[i] for w, v in zip(weights, values)) for i in range(n)]\n",
+    # ch16
+    "num_patches": "def num_patches(img, patch):\n    return (img // patch) ** 2\n",
+    "patchify": "def patchify(seq, patch):\n    return [seq[i:i + patch] for i in range(0, len(seq), patch)]\n",
+    "seq_len": "def seq_len(img, patch):\n    return (img // patch) ** 2 + 1\n",
+    "flatten_patches": "def flatten_patches(patches):\n    return [v for patch in patches for v in patch]\n",
+    # ch17
+    "quantize": "def quantize(x, scale, zero_point):\n    return max(-128, min(127, round(x / scale) + zero_point))\n",
+    "dequantize": "def dequantize(q, scale, zero_point):\n    return (q - zero_point) * scale\n",
+    "compression_ratio": "def compression_ratio(orig_bits, quant_bits):\n    return orig_bits / quant_bits\n",
+    "memory_saving": "def memory_saving(orig_bits, quant_bits):\n    return 100 * (1 - quant_bits / orig_bits)\n",
+    # ch18
+    "recon_error": "def recon_error(x, x_hat):\n    n = len(x)\n    return sum((a - b) ** 2 for a, b in zip(x, x_hat)) / n\n",
+    "interpolate": "def interpolate(a, b, t):\n    return [(1 - t) * ai + t * bi for ai, bi in zip(a, b)]\n",
+    "l1_recon": "def l1_recon(x, x_hat):\n    n = len(x)\n    return sum(abs(a - b) for a, b in zip(x, x_hat)) / n\n",
+    "kl_divergence": "import math\n\ndef kl_divergence(p, q):\n    return p * math.log(p / q) + (1 - p) * math.log((1 - p) / (1 - q))\n",
+    # ch19
+    "discounted_return": "def discounted_return(rewards, gamma):\n    return sum((gamma ** t) * r for t, r in enumerate(rewards))\n",
+    "q_update": "def q_update(q, reward, gamma, max_next, alpha):\n    return q + alpha * (reward + gamma * max_next - q)\n",
+    "greedy_action": "def greedy_action(values):\n    return values.index(max(values))\n",
+    "td_error": "def td_error(reward, gamma, max_next, q):\n    return reward + gamma * max_next - q\n",
+}
+
+
 def main():
     for cid, extra in EXTRA.items():
         CH.setdefault(cid, [])
@@ -1025,15 +1131,30 @@ def main():
     for cid, extra in EXTRA2.items():
         CH.setdefault(cid, [])
         CH[cid] = CH[cid] + extra
+    # Patch hand-authored ch1-3 files with their reference solutions too.
+    for cid in ("01", "02", "03"):
+        path = os.path.join(OUT, cid, "challenges.json")
+        if not os.path.exists(path):
+            continue
+        problems = json.load(open(path))
+        for prob in problems:
+            sol = SOLUTIONS.get(prob["entry"])
+            if sol:
+                prob["solution"] = sol
+        json.dump(problems, open(path, "w"), indent=2, ensure_ascii=False)
+        print(f"{cid}: solutions added to {len(problems)} hand-authored problems")
     manifest_path = os.path.join(OUT, "manifest.json")
     manifest = json.load(open(manifest_path))
     by_id = {c["id"]: c for c in manifest}
     for cid, problems in CH.items():
         folder = os.path.join(OUT, cid)
         os.makedirs(folder, exist_ok=True)
-        # assign a stable unique id used as the IndexedDB key + each-block key
+        # assign a stable unique id + attach the reference solution
         for idx, prob in enumerate(problems, 1):
             prob.setdefault("id", f"ch{int(cid)}-c{idx}")
+            sol = SOLUTIONS.get(prob["entry"])
+            if sol:
+                prob["solution"] = sol
         with open(os.path.join(folder, "challenges.json"), "w") as f:
             json.dump(problems, f, indent=2, ensure_ascii=False)
         if cid in by_id:

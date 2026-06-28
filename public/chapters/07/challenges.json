@@ -26,7 +26,8 @@
         "hidden": true
       }
     ],
-    "id": "ch7-c1"
+    "id": "ch7-c1",
+    "solution": "def mean_center(xs):\n    m = sum(xs) / len(xs)\n    return [x - m for x in xs]\n"
   },
   {
     "topic": "Explained Variance",
@@ -55,7 +56,8 @@
         "hidden": true
       }
     ],
-    "id": "ch7-c2"
+    "id": "ch7-c2",
+    "solution": "def explained_variance_ratio(variances):\n    total = sum(variances)\n    return [v / total for v in variances]\n"
   },
   {
     "topic": "Variance",
@@ -84,7 +86,8 @@
         "hidden": true
       }
     ],
-    "id": "ch7-c3"
+    "id": "ch7-c3",
+    "solution": "def variance(xs):\n    m = sum(xs) / len(xs)\n    return sum((x - m) ** 2 for x in xs) / len(xs)\n"
   },
   {
     "topic": "Choosing Dimensions",
@@ -118,7 +121,8 @@
         "hidden": true
       }
     ],
-    "id": "ch7-c4"
+    "id": "ch7-c4",
+    "solution": "def n_components(ratios, threshold):\n    cum = 0\n    for i, r in enumerate(ratios, 1):\n        cum += r\n        if cum >= threshold - 1e-12:\n            return i\n    return len(ratios)\n"
   },
   {
     "topic": "Projection",
@@ -147,6 +151,7 @@
         "hidden": true
       }
     ],
-    "id": "ch7-c5"
+    "id": "ch7-c5",
+    "solution": "def project(point, components):\n    return [sum(p * c for p, c in zip(point, comp)) for comp in components]\n"
   }
 ]

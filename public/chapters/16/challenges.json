@@ -26,7 +26,8 @@
         "hidden": true
       }
     ],
-    "id": "ch16-c1"
+    "id": "ch16-c1",
+    "solution": "def num_patches(img, patch):\n    return (img // patch) ** 2\n"
   },
   {
     "topic": "Patch Embedding",
@@ -55,7 +56,8 @@
         "hidden": true
       }
     ],
-    "id": "ch16-c2"
+    "id": "ch16-c2",
+    "solution": "def patchify(seq, patch):\n    return [seq[i:i + patch] for i in range(0, len(seq), patch)]\n"
   },
   {
     "topic": "Patch Embedding",
@@ -85,7 +87,8 @@
         "hidden": true
       }
     ],
-    "id": "ch16-c3"
+    "id": "ch16-c3",
+    "solution": "def seq_len(img, patch):\n    return (img // patch) ** 2 + 1\n"
   },
   {
     "topic": "Patch Embedding",
@@ -112,6 +115,7 @@
         "hidden": true
       }
     ],
-    "id": "ch16-c4"
+    "id": "ch16-c4",
+    "solution": "def flatten_patches(patches):\n    return [v for patch in patches for v in patch]\n"
   }
 ]

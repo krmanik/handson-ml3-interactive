@@ -35,7 +35,8 @@
         "hidden": true
       }
     ],
-    "id": "ch5-c1"
+    "id": "ch5-c1",
+    "solution": "def gini(counts):\n    total = sum(counts)\n    return 1 - sum((c / total) ** 2 for c in counts)\n"
   },
   {
     "topic": "Impurity Measures",
@@ -75,7 +76,8 @@
         "hidden": true
       }
     ],
-    "id": "ch5-c2"
+    "id": "ch5-c2",
+    "solution": "import math\n\ndef entropy(counts):\n    total = sum(counts)\n    return -sum((c / total) * math.log2(c / total) for c in counts if c > 0)\n"
   },
   {
     "topic": "Choosing a Split",
@@ -108,7 +110,8 @@
         "hidden": true
       }
     ],
-    "id": "ch5-c3"
+    "id": "ch5-c3",
+    "solution": "def weighted_gini(left, right):\n    def g(c):\n        t = sum(c)\n        return 1 - sum((x / t) ** 2 for x in c)\n    nl, nr = sum(left), sum(right)\n    n = nl + nr\n    return nl / n * g(left) + nr / n * g(right)\n"
   },
   {
     "topic": "Choosing a Split",
@@ -138,6 +141,7 @@
         "hidden": true
       }
     ],
-    "id": "ch5-c4"
+    "id": "ch5-c4",
+    "solution": "import math\n\ndef information_gain(parent, children):\n    def h(c):\n        t = sum(c)\n        return -sum((x / t) * math.log2(x / t) for x in c if x > 0)\n    n = sum(parent)\n    return h(parent) - sum(sum(c) / n * h(c) for c in children)\n"
   }
 ]

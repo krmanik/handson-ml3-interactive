@@ -106,6 +106,8 @@ export interface Challenge {
   hints?: string[];
   /** Starter code inserted into the editor. */
   starter: string;
+  /** Reference solution, revealed on demand. */
+  solution?: string;
   /** Function name the solution must define (used in error messages). */
   entry: string;
   tests: ChallengeTest[];

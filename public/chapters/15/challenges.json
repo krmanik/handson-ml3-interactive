@@ -29,7 +29,8 @@
         "hidden": true
       }
     ],
-    "id": "ch15-c1"
+    "id": "ch15-c1",
+    "solution": "import math\n\ndef attention_scores(q, keys):\n    d = len(q)\n    return [sum(qi * ki for qi, ki in zip(q, k)) / math.sqrt(d) for k in keys]\n"
   },
   {
     "topic": "Attention",
@@ -58,7 +59,8 @@
         "hidden": true
       }
     ],
-    "id": "ch15-c2"
+    "id": "ch15-c2",
+    "solution": "import math\n\ndef softmax(xs):\n    m = max(xs)\n    exps = [math.exp(x - m) for x in xs]\n    s = sum(exps)\n    return [e / s for e in exps]\n"
   },
   {
     "topic": "Attention",
@@ -87,6 +89,7 @@
         "hidden": true
       }
     ],
-    "id": "ch15-c3"
+    "id": "ch15-c3",
+    "solution": "def attention_output(weights, values):\n    n = len(values[0])\n    return [sum(w * v[i] for w, v in zip(weights, values)) for i in range(n)]\n"
   }
 ]

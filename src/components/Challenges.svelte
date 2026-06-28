@@ -21,6 +21,7 @@
   let busy = $state<Record<string, boolean>>({});
   let loading = $state(true);
   let selected = $state(0);
+  let showSolution = $state<Record<string, boolean>>({});
 
   const persist = debounce((id: string, s: ChallengeState) => challengeStore.set(id, s), 600);
 
@@ -45,6 +46,7 @@
     loading = true;
     runs = {};
     selected = 0;
+    showSolution = {};
     (async () => {
       const [list, saved] = await Promise.all([
         loadChallenges(ch),
@@ -250,6 +252,15 @@
             >
               Reset
             </button>
+            {#if current.solution}
+              <button
+                class="ml-auto rounded border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50"
+                onclick={() =>
+                  (showSolution = { ...showSolution, [current.id]: !showSolution[current.id] })}
+              >
+                {showSolution[current.id] ? "Hide solution" : "Show solution"}
+              </button>
+            {/if}
           </div>
 
           <!-- Test console -->
@@ -288,6 +299,24 @@
               {/if}
             </div>
           </div>
+
+          <!-- Reference solution (revealed on demand) -->
+          {#if current.solution && showSolution[current.id]}
+            <div class="mt-3 rounded-md border border-slate-200 bg-white">
+              <div class="flex items-center border-b border-slate-100 px-3 py-1.5">
+                <span class="text-xs font-semibold text-slate-500">Reference Solution</span>
+                <button
+                  class="ml-auto rounded border border-slate-300 px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-50"
+                  onclick={() => onEdit(current.id, current.solution!)}
+                >
+                  Load into editor
+                </button>
+              </div>
+              <pre class="overflow-x-auto p-3 text-xs leading-relaxed text-slate-800"><code
+                  >{current.solution}</code
+                ></pre>
+            </div>
+          {/if}
         </div>
       </div>
     {/if}

@@ -30,7 +30,8 @@
         "hidden": true
       }
     ],
-    "id": "ch18-c1"
+    "id": "ch18-c1",
+    "solution": "def recon_error(x, x_hat):\n    n = len(x)\n    return sum((a - b) ** 2 for a, b in zip(x, x_hat)) / n\n"
   },
   {
     "topic": "Latent Space",
@@ -63,7 +64,8 @@
         "hidden": true
       }
     ],
-    "id": "ch18-c2"
+    "id": "ch18-c2",
+    "solution": "def interpolate(a, b, t):\n    return [(1 - t) * ai + t * bi for ai, bi in zip(a, b)]\n"
   },
   {
     "topic": "Reconstruction",
@@ -92,7 +94,8 @@
         "hidden": true
       }
     ],
-    "id": "ch18-c3"
+    "id": "ch18-c3",
+    "solution": "def l1_recon(x, x_hat):\n    n = len(x)\n    return sum(abs(a - b) for a, b in zip(x, x_hat)) / n\n"
   },
   {
     "topic": "Sparsity",
@@ -121,6 +124,7 @@
         "hidden": true
       }
     ],
-    "id": "ch18-c4"
+    "id": "ch18-c4",
+    "solution": "import math\n\ndef kl_divergence(p, q):\n    return p * math.log(p / q) + (1 - p) * math.log((1 - p) / (1 - q))\n"
   }
 ]

@@ -29,7 +29,8 @@
         "hidden": true
       }
     ],
-    "id": "ch11-c1"
+    "id": "ch11-c1",
+    "solution": "import math\n\ndef standardize(xs, eps=1e-5):\n    m = sum(xs) / len(xs)\n    var = sum((x - m) ** 2 for x in xs) / len(xs)\n    return [(x - m) / math.sqrt(var + eps) for x in xs]\n"
   },
   {
     "topic": "Learning Rate",
@@ -61,7 +62,8 @@
         "hidden": true
       }
     ],
-    "id": "ch11-c2"
+    "id": "ch11-c2",
+    "solution": "import math\n\ndef decay_lr(lr0, k, t):\n    return lr0 * math.exp(-k * t)\n"
   },
   {
     "topic": "Gradient Clipping",
@@ -94,7 +96,8 @@
         "hidden": true
       }
     ],
-    "id": "ch11-c3"
+    "id": "ch11-c3",
+    "solution": "import math\n\ndef clip_by_norm(vec, max_norm):\n    norm = math.sqrt(sum(v * v for v in vec))\n    if norm <= max_norm:\n        return vec\n    return [v * max_norm / norm for v in vec]\n"
   },
   {
     "topic": "Initialization",
@@ -123,7 +126,8 @@
         "hidden": true
       }
     ],
-    "id": "ch11-c4"
+    "id": "ch11-c4",
+    "solution": "import math\n\ndef he_std(fan_in):\n    return math.sqrt(2 / fan_in)\n"
   },
   {
     "topic": "Initialization",
@@ -152,7 +156,8 @@
         "hidden": true
       }
     ],
-    "id": "ch11-c5"
+    "id": "ch11-c5",
+    "solution": "import math\n\ndef glorot_std(fan_in, fan_out):\n    return math.sqrt(2 / (fan_in + fan_out))\n"
   },
   {
     "topic": "Optimizers",
@@ -181,6 +186,7 @@
         "hidden": true
       }
     ],
-    "id": "ch11-c6"
+    "id": "ch11-c6",
+    "solution": "def momentum(velocity, grad, beta):\n    return beta * velocity + grad\n"
   }
 ]

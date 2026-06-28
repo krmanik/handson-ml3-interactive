@@ -30,7 +30,8 @@
         "hidden": true
       }
     ],
-    "id": "ch12-c1"
+    "id": "ch12-c1",
+    "solution": "def conv1d(signal, kernel):\n    k = len(kernel)\n    return [sum(signal[i + j] * kernel[j] for j in range(k))\n            for i in range(len(signal) - k + 1)]\n"
   },
   {
     "topic": "Pooling",
@@ -67,7 +68,8 @@
         "hidden": true
       }
     ],
-    "id": "ch12-c2"
+    "id": "ch12-c2",
+    "solution": "def out_size(n, k, s, p):\n    return (n - k + 2 * p) // s + 1\n"
   },
   {
     "topic": "Pooling",
@@ -96,7 +98,8 @@
         "hidden": true
       }
     ],
-    "id": "ch12-c3"
+    "id": "ch12-c3",
+    "solution": "def max_pool1d(xs, size):\n    return [max(xs[i:i + size]) for i in range(0, len(xs), size)]\n"
   },
   {
     "topic": "Architecture",
@@ -124,7 +127,8 @@
         "hidden": true
       }
     ],
-    "id": "ch12-c4"
+    "id": "ch12-c4",
+    "solution": "def conv_params(filters, k, channels):\n    return filters * (k * channels + 1)\n"
   },
   {
     "topic": "Pooling",
@@ -153,6 +157,7 @@
         "hidden": true
       }
     ],
-    "id": "ch12-c5"
+    "id": "ch12-c5",
+    "solution": "def avg_pool1d(xs, size):\n    return [sum(xs[i:i + size]) / size for i in range(0, len(xs), size)]\n"
   }
 ]

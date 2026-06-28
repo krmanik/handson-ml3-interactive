@@ -26,7 +26,8 @@
         "hidden": true
       }
     ],
-    "id": "ch13-c1"
+    "id": "ch13-c1",
+    "solution": "def naive_forecast(series):\n    return series[-1]\n"
   },
   {
     "topic": "Windowing",
@@ -55,7 +56,8 @@
         "hidden": true
       }
     ],
-    "id": "ch13-c2"
+    "id": "ch13-c2",
+    "solution": "def windows(series, size):\n    return [series[i:i + size] for i in range(len(series) - size + 1)]\n"
   },
   {
     "topic": "Smoothing",
@@ -84,7 +86,8 @@
         "hidden": true
       }
     ],
-    "id": "ch13-c3"
+    "id": "ch13-c3",
+    "solution": "def moving_average(xs, w):\n    return [sum(xs[i:i + w]) / w for i in range(len(xs) - w + 1)]\n"
   },
   {
     "topic": "Forecasting",
@@ -113,7 +116,8 @@
         "hidden": true
       }
     ],
-    "id": "ch13-c4"
+    "id": "ch13-c4",
+    "solution": "def seasonal_naive(series, period):\n    return series[-period]\n"
   },
   {
     "topic": "Recurrent Cell",
@@ -146,6 +150,7 @@
         "hidden": true
       }
     ],
-    "id": "ch13-c5"
+    "id": "ch13-c5",
+    "solution": "import math\n\ndef rnn_step(wx, x, wh, h_prev, b):\n    z = sum(a * c for a, c in zip(wx, x)) + wh * h_prev + b\n    return math.tanh(z)\n"
   }
 ]
