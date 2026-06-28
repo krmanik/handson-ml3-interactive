@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Upstream source material (redundant with per-chapter assets under public/chapters)
+/handson-ml3/
+/Hands-On Machine Learning with Scikit-Learn and PyTorch - Aurélien Geron.pdf
