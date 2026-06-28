@@ -5,6 +5,7 @@ import PdfWorker from "pdfjs-dist/build/pdf.worker.mjs?worker";
 pdfjs.GlobalWorkerOptions.workerPort = new PdfWorker();
 
 export type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
+export const { TextLayer } = pdfjs;
 
 export async function loadPdf(url: string) {
   return pdfjs.getDocument({ url }).promise;

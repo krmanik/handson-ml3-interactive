@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { loadPdf, type PDFDocumentProxy } from "../lib/pdf";
+  import { loadPdf, TextLayer, type PDFDocumentProxy } from "../lib/pdf";
 
   interface Props {
     url: string;
@@ -39,13 +39,35 @@
     canvas.height = viewport.height * ratio;
     canvas.style.width = `${viewport.width}px`;
     canvas.style.height = `${viewport.height}px`;
-    canvas.className = "mx-auto bg-white shadow-md";
+    canvas.className = "block bg-white shadow-md";
     const ctx = canvas.getContext("2d")!;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    el.style.height = `${viewport.height}px`;
+
+    // Wrapper sized to the page; holds the canvas plus a selectable text layer.
+    const wrap = document.createElement("div");
+    wrap.className = "relative";
+    wrap.style.width = `${viewport.width}px`;
+    wrap.style.height = `${viewport.height}px`;
+    wrap.style.setProperty("--scale-factor", String(scale));
+    wrap.appendChild(canvas);
+
     await page.render({ canvasContext: ctx, viewport }).promise;
     if (epoch !== renderEpoch) return;
-    el.replaceChildren(canvas);
+
+    // Build the transparent, selectable text layer over the rendered canvas.
+    const textDiv = document.createElement("div");
+    textDiv.className = "textLayer";
+    const textLayer = new TextLayer({
+      textContentSource: page.streamTextContent(),
+      container: textDiv,
+      viewport,
+    });
+    await textLayer.render();
+    if (epoch !== renderEpoch) return;
+    wrap.appendChild(textDiv);
+
+    el.style.height = `${viewport.height}px`;
+    el.replaceChildren(wrap);
     renderedAt[i] = scale;
   }
 
