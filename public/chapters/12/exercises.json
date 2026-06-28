@@ -10,7 +10,7 @@
     "id": "ch12-q2",
     "topic": "Review Questions",
     "kind": "short",
-    "prompt": "Consider a CNN composed of three convolutional layers, each with 3 × 3 kernels, a stride of 2, and \"same\" padding. The lowest layer outputs 100 feature maps, the middle one outputs 200, and the top one outputs 400. The input images are RGB images of 200 × 300 pixels: a. What is the total number of parameters in the CNN? a. b. If we are using 32-bit floats, at least how much RAM will this network require b. when making a prediction for a single instance? c. What about when training on a mini-batch of 50 images? c.",
+    "prompt": "Consider a CNN composed of three convolutional layers, each with 3 × 3 kernels, a stride of 2, and \"same\" padding. The lowest layer outputs 100 feature maps, the middle one outputs 200, and the top one outputs 400. The input images are RGB images of 200 × 300 pixels:\n- **a.** What is the total number of parameters in the CNN?\n- **b.** If we are using 32-bit floats, at least how much RAM will this network require when making a prediction for a single instance?\n- **c.** What about when training on a mini-batch of 50 images?",
     "sample": "See this chapter's notebook for the full solution."
   },
   {
@@ -59,7 +59,7 @@
     "id": "ch12-q9",
     "topic": "Review Questions",
     "kind": "short",
-    "prompt": "Use transfer learning for large image classification, going through these steps: a. Create a training set containing at least 100 images per class. For example, you a. could classify your own pictures based on the location (beach, mountain, city, etc.). Alternatively, you can use an existing dataset, such as the one used in PyTorch’s transfer learning for computer vision tutorial. b. Split it into a training set, a validation set, and a test set. b. c. Build the input pipeline, apply the appropriate preprocessing operations, and c. optionally add data augmentation. d. Fine-tune a pretrained model on this dataset. d.",
+    "prompt": "Use transfer learning for large image classification, going through these steps:\n- **a.** Create a training set containing at least 100 images per class. For example, you could classify your own pictures based on the location (beach, mountain, city, etc.). Alternatively, you can use an existing dataset, such as the one used in PyTorch’s transfer learning for computer vision tutorial.\n- **b.** Split it into a training set, a validation set, and a test set.\n- **c.** Build the input pipeline, apply the appropriate preprocessing operations, and optionally add data augmentation.\n- **d.** Fine-tune a pretrained model on this dataset.",
     "sample": "See this chapter's notebook for the full solution."
   },
   {

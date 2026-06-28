@@ -66,7 +66,7 @@
     "id": "ch18-q10",
     "topic": "Review Questions",
     "kind": "short",
-    "prompt": "Try using a denoising autoencoder to pretrain an image classifier. You can use MNIST (the simplest option), or a more complex image dataset such as CIFAR10 if you want a bigger challenge. Regardless of the dataset you’re using, follow these steps: a. Split the dataset into a training set and a test set. Train a deep denoising a. autoencoder on the full training set. b. Check that the images are fairly well reconstructed. Visualize the images that b. most activate each neuron in the coding layer. c. Build a classification DNN, reusing the lower layers of the autoencoder. Train c. it using only 500 images from the training set. Does it perform better with or without pretraining?",
+    "prompt": "Try using a denoising autoencoder to pretrain an image classifier. You can use MNIST (the simplest option), or a more complex image dataset such as CIFAR10 if you want a bigger challenge. Regardless of the dataset you’re using, follow these steps:\n- **a.** Split the dataset into a training set and a test set. Train a deep denoising autoencoder on the full training set.\n- **b.** Check that the images are fairly well reconstructed. Visualize the images that most activate each neuron in the coding layer.\n- **c.** Build a classification DNN, reusing the lower layers of the autoencoder. Train it using only 500 images from the training set. Does it perform better with or without pretraining?",
     "sample": "See this chapter's notebook for the full solution."
   },
   {
