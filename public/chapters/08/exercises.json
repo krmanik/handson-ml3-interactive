@@ -1,0 +1,93 @@
+[
+  {
+    "id": "ch8-q1",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "How would you define clustering? Can you name a few clustering algorithms?",
+    "sample": "In Machine Learning, clustering is the unsupervised task of grouping similar instances together. The notion of similarity depends on the task at hand: for example, in some cases two nearby instances will be considered similar, while in others similar instances may be far apart as long as they belong to the same densely packed group. Popular clustering algorithms include K-Means, DBSCAN, agglomerative clustering, BIRCH, Mean-Shift, affinity propagation, and spectral :."
+  },
+  {
+    "id": "ch8-q2",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are some of the main applications of clustering algorithms?",
+    "sample": "The main applications of clustering algorithms include data analysis, customer segmentation, recommender systems, search engines, image segmentation, semi-supervised learning, dimensionality reduction, anomaly detection, and novelty detection."
+  },
+  {
+    "id": "ch8-q3",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Describe two techniques to select the right number of clusters when using k-means.",
+    "sample": "The elbow rule is a simple technique to select the number of clusters when using K-Means: just plot the inertia (the mean squared distance from each instance to its nearest centroid) as a function of the number of clusters, and find the point in the curve where the inertia stops dropping fast (the \"elbow\"). This is generally close to the optimal number of clusters. Another approach is to plot the silhouette score as a function of the number of clusters. There will often be a peak, and the optimal number of clusters is generally nearby. The silhouette score is the mean silhouette coefficient over all instances. This coefficient varies from +1 for instances that are well inside their cluster and far from other clusters, to –1 for instances that are very close to another cluster. You may also plot the silhouette diagrams and perform a more thorough analysis."
+  },
+  {
+    "id": "ch8-q4",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is label propagation? Why would you implement it, and how?",
+    "sample": "Labeling a dataset is costly and time-consuming. Therefore, it is common to have plenty of unlabeled instances, but few labeled instances. Label propagation is a technique that consists in copying some (or all) of the labels from the labeled instances to similar unlabeled instances. This can greatly extend the number of labeled instances, and thereby allow a supervised algorithm to reach better performance (this is a form of semi-supervised learning). One approach is to use a clustering algorithm such as K-Means on all the instances, then for each cluster find the most common label or the label of the most representative instance (i.e., the one closest to the centroid) and propagate it to the unlabeled instances in the same cluster."
+  },
+  {
+    "id": "ch8-q5",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can you name two clustering algorithms that can scale to large datasets? And two that look for regions of high density?",
+    "sample": "K-Means and BIRCH scale well to large datasets. DBSCAN and Mean-Shift look for regions of high density."
+  },
+  {
+    "id": "ch8-q6",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can you think of a use case where active learning would be useful? How would you implement it?",
+    "sample": "Active learning is useful whenever you have plenty of unlabeled instances but labeling is costly. In this case (which is very common), rather than randomly selecting instances to label, it is often preferable to perform active learning, where human experts interact with the learning algorithm, providing labels for specific instances when the algorithm requests them. A common approach is uncertainty sampling (see the _Active Learning_ section in chapter 9)."
+  },
+  {
+    "id": "ch8-q7",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the difference between anomaly detection and novelty detection?",
+    "sample": "Many people use the terms _anomaly detection_ and _novelty detection_ interchangeably, but they are not exactly the same. In anomaly detection, the algorithm is trained on a dataset that may contain outliers, and the goal is typically to identify these outliers (within the training set), as well as outliers among new instances. In novelty detection, the algorithm is trained on a dataset that is presumed to be \"clean,\" and the objective is to detect novelties strictly among new instances. Some algorithms work best for anomaly detection (e.g., Isolation Forest), while others are better suited for novelty detection (e.g., one-class SVM)."
+  },
+  {
+    "id": "ch8-q8",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is a Gaussian mixture? What tasks can you use it for?",
+    "sample": "A Gaussian mixture model (GMM) is a probabilistic model that assumes that the instances were generated from a mixture of several Gaussian distributions whose parameters are unknown. In other words, the assumption is that the data is grouped into a finite number of clusters, each with an ellipsoidal shape (but the clusters may have different ellipsoidal shapes, sizes, orientations, and densities), and we don't know which cluster each instance belongs to. This model is useful for density estimation, clustering, and anomaly detection."
+  },
+  {
+    "id": "ch8-q9",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can you name two techniques to find the right number of clusters when using a Gaussian mixture model?",
+    "sample": "One way to find the right number of clusters when using a Gaussian mixture model is to plot the Bayesian information criterion (BIC) or the Akaike information criterion (AIC) as a function of the number of clusters, then choose the number of clusters that minimizes the BIC or AIC. Another technique is to use a Bayesian Gaussian mixture model, which automatically selects the number of clusters. ## 10. Cluster the Olivetti Faces Dataset *Exercise: The classic Olivetti faces dataset contains 400 grayscale 64 × 64–pixel images of faces. Each image is flattened to a 1D vector of size 4,096. 40 different people were photographed (10 times each), and the usual task is to train a model that can predict which person is represented in each picture. Load the dataset using the `sklearn.datasets.fetch_olivetti_faces()` function.* *Exercise: Then split it into a training set, a validation set, and a test set (note that the dataset is already scaled between 0 and 1). Since the dataset is quite small, you probably want to use stratified sampling to ensure that there are the same number of images per person in each set.* To speed things up, we'll reduce the data's dimensionality using PCA: *Exercise: Next, cluster the images using K-Means, and ensure that you have a good number of clusters (using one of the techniques discussed in this chapter).* It looks like the best number of clusters is quite high, at 120. You might have expected it to be 40, since there are 40 different people on the pictures. However, the same person may look quite different on different pictures (e.g., with or without glasses, or simply shifted left or right). The optimal number of clusters is not clear on this inertia diagram, as there is no obvious elbow, so let's stick with k=120. *Exercise: Visualize the clusters: do you see similar faces in each cluster?* About 2 out of 3 clusters are useful: that is, they contain at least 2 pictures, all of the same person. However, the rest of the clusters have either one or more intruders, or they have just a single picture. Clustering images this way may be too imprecise to be directly useful when training a model (as we will see below), but it can be tremendously useful when labeling images in a new dataset: it will usually make labelling much faster. ## 11. Using Clustering as Preprocessing for Classification *Exercise: Continuing with the Olivetti faces dataset, train a classifier to predict which person is represented in each picture, and evaluate it on the validation set.* *Exercise: Next, use K-Means as a dimensionality reduction tool, and train a classifier on the reduced set.* Yikes! That's not better at all! Let's see if tuning the number of clusters helps. *Exercise: Search for the number of clusters that allows the classifier to get the best performance: what performance can you reach?* We could use a `GridSearchCV` like we did earlier in this notebook, but since we already have a validation set, we don't need K-fold cross-validation, and we're only exploring a single hyperparameter, so it's simpler to just run a loop manually: Oh well, even by tuning the number of clusters, we never get beyond 80% accuracy. Looks like the distances to the cluster centroids are not as informative as the original images. *Exercise: What if you append the features from the reduced set to the original features (again, searching for the best number of clusters)?* That's a bit better, but still worse than without the cluster features. The clusters are not useful to directly train a classifier in this case (but they can still help when labelling new training instances). ## 12. A Gaussian Mixture Model for the Olivetti Faces Dataset *Exercise: Train a Gaussian mixture model on the Olivetti faces dataset. To speed up the algorithm, you should probably reduce the dataset's dimensionality (e.g., use PCA, preserving 99% of the variance).* *Exercise: Use the model to generate some new faces (using the `sample()` method), and visualize them (if you used PCA, you will need to use its `inverse_transform()` method).* *Exercise: Try to modify some images (e.g., rotate, flip, darken) and see if the model can detect the anomalies (i.e., compare the output of the `score_samples()` method for normal images and for anomalies).* The bad faces are all considered highly unlikely by the Gaussian Mixture model. Compare this to the scores of some training instances: ## 13. Using Dimensionality Reduction Techniques for Anomaly Detection *Exercise: Some dimensionality reduction techniques can also be used for anomaly detection. For example, take the Olivetti faces dataset and reduce it with PCA, preserving 99% of the variance. Then compute the reconstruction error for each image. Next, take some of the modified images you built in the previous exercise, and look at their reconstruction error: notice how much larger the reconstruction error is. If you plot a reconstructed image, you will see why: it tries to reconstruct a normal face.* We already reduced the dataset using PCA earlier:"
+  },
+  {
+    "id": "ch8-q10",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "The classic Olivetti faces dataset contains 400 grayscale 64 × 64–pixel images of faces. Each image is flattened to a 1D vector of size 4,096. Forty different people were photographed (10 times each), and the usual task is to train a model that can predict which person is represented in each picture. Load the dataset using the sklearn.datasets.fetch_olivetti_faces() function, then split it into a training set, a validation set, and a test set (note that the dataset is already scaled between 0 and 1). Since the dataset is quite small, you will probably want to use stratified sampling to ensure that there are the same number of images per person in each set. Next, cluster the images using k-means, and ensure that you have a good number of clusters (using one of the techniques discussed in this chapter). Visualize the clusters: do you see similar faces in each cluster?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch8-q11",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Continuing with the Olivetti faces dataset, train a classifier to predict which person is represented in each picture, and evaluate it on the validation set. Next, use k-means as a dimensionality reduction tool, and train a classifier on the",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch8-q12",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Train a Gaussian mixture model on the Olivetti faces dataset. To speed up the algorithm, you should probably reduce the dataset’s dimensionality (e.g., use PCA, preserving 99% of the variance). Use the model to generate some new faces (using the sample() method), and visualize them (if you used PCA, you will need to use its inverse_transform() method). Try to modify some images (e.g., rotate, flip, darken) and see if the model can detect the anomalies (i.e., compare the output of the score_samples() method for normal images and for anomalies).",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch8-q13",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Some dimensionality reduction techniques can also be used for anomaly detection. For example, take the Olivetti faces dataset and reduce it with PCA, preserving 99% of the variance. Then compute the reconstruction error for each image. Next, take some of the modified images you built in the previous exercise and look at their reconstruction error: notice how much larger it is. If you plot a reconstructed image, you will see why: it tries to reconstruct a normal face.",
+    "sample": "See this chapter's notebook for the full solution."
+  }
+]
