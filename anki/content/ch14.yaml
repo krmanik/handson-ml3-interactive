@@ -1,0 +1,115 @@
+chapter: "14"
+title: "Natural Language Processing with RNNs and Attention"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Char-RNN"
+    front: "What is a Char-RNN, and how does it generate text?"
+    back: |
+      A character-level language model trained to **predict the next character** given the previous ones. To **generate**, feed a seed, sample the next char from the predicted probability distribution, append it, and repeat. **Temperature** controls randomness: low → conservative/repetitive, high → diverse/risky.
+    tags: [char-rnn, generation, temperature]
+
+  - topic: "Tokenization & Embeddings"
+    front: "What is tokenization, and what is a word embedding?"
+    back: |
+      **Tokenization** splits text into tokens (characters, words, or **subwords** like BPE/WordPiece) mapped to integer IDs. A **word embedding** is a trainable dense vector per token (`nn.Embedding`); training pushes semantically similar tokens to nearby vectors, so the model captures meaning far better than one-hot encoding.
+    code: |
+      emb = nn.Embedding(num_embeddings=vocab_size, embedding_dim=128)
+    tags: [tokenization, embedding, subword]
+
+  - topic: "Stateful vs Stateless RNN"
+    front: "Stateless vs stateful RNN for text — difference?"
+    back: |
+      - **Stateless** — hidden state **reset to zero** for each batch; sequences are independent windows. Simpler, easy to shuffle.
+      - **Stateful** — the final hidden state of one batch is **carried** as the initial state of the next, letting the model learn **longer-term** patterns. Requires consecutive, non-shuffled batches and detaching the state between steps.
+    tags: [stateful, stateless]
+
+  - topic: "Sentiment Analysis"
+    front: "How do you build a sentiment classifier (seq-to-vector)?"
+    back: |
+      Tokenize → **Embedding** → an RNN (often **bidirectional LSTM/GRU**) → take the final state → Dense + sigmoid for binary sentiment. **Masking** ignores padding tokens so they don't affect the result. Pad/truncate sequences to batch them.
+    code: |
+      class SentimentNet(nn.Module):
+          def __init__(self, V, E=128, H=64):
+              super().__init__()
+              self.emb = nn.Embedding(V, E, padding_idx=0)
+              self.lstm = nn.LSTM(E, H, batch_first=True, bidirectional=True)
+              self.fc = nn.Linear(2*H, 1)
+          def forward(self, x):
+              _, (h, _) = self.lstm(self.emb(x))
+              return self.fc(torch.cat([h[-2], h[-1]], dim=1))
+    tags: [sentiment, bidirectional, masking]
+
+  - topic: "Encoder–Decoder"
+    front: "Describe the encoder–decoder architecture for neural machine translation."
+    back: |
+      The **encoder** RNN reads the source sentence into a **context vector** (its final state); the **decoder** RNN generates the translation one token at a time, conditioned on that context and its own previous outputs. Trained with **teacher forcing** (feed the true previous token). Weakness: a single fixed context vector is a **bottleneck** for long sentences.
+    tags: [encoder-decoder, nmt, teacher-forcing]
+
+  - topic: "Attention"
+    front: "What is the attention mechanism, and how does it fix the encoder bottleneck?"
+    back: |
+      At each decoding step, **attention** lets the decoder look back at **all** encoder states and compute a **weighted sum** based on relevance — focusing on the source words that matter for the current output word. This removes the single-context-vector bottleneck and dramatically improves long-sentence translation (and gives interpretable alignment weights).
+    tags: [attention, alignment]
+
+  - topic: "Attention"
+    front: "Give the scaled dot-product attention formula and name Q, K, V."
+    back: |
+      \\[ \\text{Attention}(Q,K,V) = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V \\]
+      - **Q (query)** — what the current step is looking for.
+      - **K (key)** — what each position offers (for matching).
+      - **V (value)** — the content returned, weighted by the Q·K match.
+
+      Dividing by \\(\\sqrt{d_k}\\) keeps the softmax from saturating with large dimensions.
+    tags: [scaled-dot-product, qkv]
+
+  - topic: "Attention Is All You Need"
+    front: "What is the key claim of 'Attention Is All You Need', and what is self-attention?"
+    back: |
+      The **Transformer** ditches recurrence and convolutions entirely — using only **attention** (plus feed-forward layers). **Self-attention**: each token attends to **all other tokens in the same sequence** to build context-aware representations. This enables full **parallelism** over the sequence (no step-by-step recurrence) and captures long-range dependencies directly.
+    tags: [transformer, self-attention]
+
+  - topic: "Exercises"
+    front: "Why are embeddings preferable to one-hot encoding for words, and what does attention solve? (Ch.14)"
+    back: |
+      One-hot vectors are huge, sparse, and treat all words as equally dissimilar. **Embeddings** are compact, dense, learnable vectors that place similar words near each other, capturing semantics and generalizing better. **Attention** removes the encoder–decoder **fixed-context bottleneck** by letting the decoder dynamically focus on the most relevant source positions at each output step.
+    tags: [exercise]
+
+  - topic: "Text Preprocessing"
+    front: "What steps turn raw text into model input?"
+    back: |
+      1. **Normalize** (lowercase, strip accents/punct as needed).
+      2. **Tokenize** into words/subwords/chars.
+      3. Build a **vocabulary** → integer IDs (with `<unk>`, `<pad>`).
+      4. **Numericalize** and **pad/truncate** to a fixed length for batching.
+      5. Feed IDs to an **Embedding** layer.
+    tags: [preprocessing, tokenization]
+
+  - topic: "Bidirectional RNN"
+    front: "What is a bidirectional RNN and when can't you use it?"
+    back: |
+      A **bi-RNN** runs two RNNs — one **forward**, one **backward** over the sequence — and concatenates their states, so each position sees **past and future** context. Great for classification/tagging where the whole sequence is available. **Can't** be used for real-time **generation/forecasting**, where future tokens aren't known yet.
+    code: |
+      nn.GRU(emb, hidden, batch_first=True, bidirectional=True)
+    tags: [bidirectional]
+
+  - topic: "Beam Search"
+    front: "What is beam search and why does it beat greedy decoding?"
+    back: |
+      Greedy decoding picks the single highest-probability token each step and can't recover from a bad early choice. **Beam search** keeps the **top-k** partial sequences (the *beam*) at each step, expanding and re-ranking them, so it explores several hypotheses and usually finds a higher-probability overall sequence. Larger beam = better but slower.
+    tags: [beam-search, decoding]
+
+  - topic: "Attention Mechanics"
+    front: "Bahdanau (additive) vs Luong (multiplicative) attention — the difference?"
+    back: |
+      Both compute alignment scores between the decoder state and each encoder state, softmax them into weights, and take a weighted sum.
+      - **Bahdanau (additive)** — scores via a small **feed-forward net**; computed *before* the decoder step (concat-based).
+      - **Luong (multiplicative)** — scores via a **dot product** (optionally with a weight matrix); simpler and faster.
+    tags: [attention, bahdanau, luong]
+
+  - topic: "Positional Encoding"
+    front: "Why must self-attention models add positional encodings, and the sinusoidal form?"
+    back: |
+      Self-attention treats inputs as a **set** — it has no notion of order. Add **positional encodings** to embeddings so order is represented. Sinusoidal version:
+      \\[ PE_{(pos,2i)} = \\sin\\!\\big(pos/10000^{2i/d}\\big),\; PE_{(pos,2i+1)} = \\cos\\!\\big(pos/10000^{2i/d}\\big) \\]
+      Different frequencies let the model represent absolute and relative positions.
+    tags: [positional-encoding]

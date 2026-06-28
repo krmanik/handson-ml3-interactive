@@ -1,0 +1,114 @@
+chapter: "15"
+title: "Transformers for Natural Language Processing and Chatbots"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Transformer Architecture"
+    front: "Describe the original Transformer architecture (encoder + decoder blocks)."
+    back: |
+      An **encoder** stack and a **decoder** stack of N identical blocks.
+      - **Encoder block:** multi-head **self-attention** → feed-forward, each wrapped with a **residual connection + layer normalization**.
+      - **Decoder block:** **masked** self-attention → **cross-attention** over encoder outputs → feed-forward (same residual + norm).
+
+      No recurrence — the whole sequence is processed in parallel.
+    diagram: |
+      <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10">
+        <rect x="20" y="15" width="110" height="100" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+        <text x="75" y="12" text-anchor="middle" fill="#3b82f6">Encoder ×N</text>
+        <rect x="30" y="25" width="90" height="26" fill="#dbeafe"/><text x="75" y="42" text-anchor="middle">Self-Attn</text>
+        <rect x="30" y="60" width="90" height="26" fill="#dbeafe"/><text x="75" y="77" text-anchor="middle">FeedFwd</text>
+        <rect x="170" y="15" width="110" height="100" rx="6" fill="#fef2f2" stroke="#ef4444"/>
+        <text x="225" y="12" text-anchor="middle" fill="#ef4444">Decoder ×N</text>
+        <rect x="180" y="22" width="90" height="22" fill="#fee2e2"/><text x="225" y="37" text-anchor="middle">Masked Self-Attn</text>
+        <rect x="180" y="50" width="90" height="22" fill="#fee2e2"/><text x="225" y="65" text-anchor="middle">Cross-Attn</text>
+        <rect x="180" y="78" width="90" height="22" fill="#fee2e2"/><text x="225" y="93" text-anchor="middle">FeedFwd</text>
+        <line x1="130" y1="65" x2="180" y2="61" stroke="#475569"/>
+      </svg>
+    tags: [transformer, encoder-decoder]
+
+  - topic: "Multi-Head Attention"
+    front: "What is multi-head attention and why use several heads?"
+    back: |
+      Run scaled dot-product attention **h times in parallel**, each with its own learned linear projections of Q, K, V into a lower-dimensional subspace; concatenate the heads and project back. Different heads can attend to **different relationships** (syntax, coreference, position) simultaneously, giving a richer representation than a single attention.
+    tags: [multi-head]
+
+  - topic: "Positional Encoding"
+    front: "Why are positional encodings needed, and how do they work?"
+    back: |
+      Self-attention is **permutation-invariant** — it has no inherent notion of token **order**. **Positional encodings** add position information to the embeddings, either fixed **sinusoidal** signals of varying frequency or **learned** position vectors, so the model can use word order.
+    tags: [positional-encoding]
+
+  - topic: "Layer Norm & Residuals"
+    front: "What roles do residual connections and layer normalization play in a Transformer block?"
+    back: |
+      **Residual (skip) connections** add each sublayer's input to its output, easing gradient flow in deep stacks. **Layer normalization** normalizes across the **features of each token** (not across the batch like BatchNorm) — well suited to variable-length sequences and small/uneven batches. Together they make deep Transformers trainable and stable.
+    tags: [layernorm, residual]
+
+  - topic: "BERT vs GPT"
+    front: "Contrast BERT and GPT: architecture, pretraining objective, and use."
+    back: |
+      - **BERT** — **encoder-only**, **bidirectional**. Pretrained with **Masked Language Modeling** (predict masked tokens) + next-sentence prediction. Great for **understanding** tasks (classification, NER, QA) via fine-tuning.
+      - **GPT** — **decoder-only**, **autoregressive** (causal mask). Pretrained to **predict the next token**. Great for **generation** and, at scale, few-shot **in-context learning**.
+    tags: [bert, gpt, pretraining]
+
+  - topic: "Pretrain & Fine-tune"
+    front: "What is the pretrain-then-fine-tune paradigm, and the role of the Hugging Face library?"
+    back: |
+      **Pretrain** a large model on huge unlabeled text (self-supervised), then **fine-tune** on a small labeled dataset for a specific task — transfer learning for NLP. The **Hugging Face Transformers** library gives easy access to thousands of pretrained models, tokenizers, and a high-level `pipeline` API.
+    code: |
+      from transformers import pipeline
+      clf = pipeline("sentiment-analysis")
+      clf("This book is fantastic!")
+    tags: [fine-tuning, huggingface]
+
+  - topic: "Foundation Models & LLMs"
+    front: "What are foundation models / LLMs, and what emergent abilities scale brings?"
+    back: |
+      **Foundation models** are very large models pretrained on broad data, adaptable to many tasks. **Large Language Models** (GPT-family etc.) trained on internet-scale text show **emergent** abilities: **zero-/few-shot** learning, in-context learning, instruction following, and chat. Often aligned via **instruction tuning** and **RLHF** (reinforcement learning from human feedback) to build chatbots.
+    tags: [llm, foundation-model, rlhf]
+
+  - topic: "Exercises"
+    front: "Why did Transformers replace RNNs for NLP, and why is positional encoding required? (Ch.15)"
+    back: |
+      Transformers process the whole sequence **in parallel** (no sequential recurrence), train far faster on modern hardware, and capture **long-range dependencies** directly via self-attention — solving RNNs' speed and memory limits. Because self-attention is **order-agnostic**, **positional encodings** must be added so the model knows token order.
+    tags: [exercise]
+
+  - topic: "Self-Attention Detail"
+    front: "How are Q, K, V produced inside self-attention, and what's the masked variant?"
+    back: |
+      Each token embedding is linearly projected by learned matrices into **Query, Key, Value** vectors. Attention weights = softmax of \\(QK^\\top/\\sqrt{d_k}\\); output = weighted sum of V. **Masked** self-attention (decoder) sets future positions' scores to **−∞** before softmax, so a token can't attend to tokens **after** it — required for autoregressive generation.
+    tags: [self-attention, masking, qkv]
+
+  - topic: "Feed-Forward Sublayer"
+    front: "What is the position-wise feed-forward network in a Transformer block?"
+    back: |
+      After attention, each position passes **independently** through the same 2-layer MLP (expand to a larger dim, nonlinearity like GELU, project back): \\(\\text{FFN}(x)=\\text{GELU}(xW_1+b_1)W_2+b_2\\). It adds per-token nonlinear capacity. Together with attention, residuals, and layer norm, it forms one Transformer block.
+    tags: [feed-forward, ffn]
+
+  - topic: "Scaling Laws"
+    front: "What do neural scaling laws say about LLM performance?"
+    back: |
+      Test loss falls **predictably (as a power law)** with more **parameters, data, and compute**. This motivated ever-larger LLMs. **Chinchilla** refined it: for a fixed compute budget, models were *undertrained* — you should scale **data and parameters together** (~20 tokens per parameter) rather than just growing the model.
+    tags: [scaling-laws, chinchilla]
+
+  - topic: "Tokenizers"
+    front: "What are BPE, WordPiece, and SentencePiece subword tokenizers?"
+    back: |
+      Subword tokenizers split rare words into frequent pieces, balancing vocab size and coverage (no `<unk>` for unseen words).
+      - **BPE** — greedily merge the most frequent symbol pairs.
+      - **WordPiece** (BERT) — merge by likelihood gain.
+      - **SentencePiece** — language-agnostic, operates on raw text incl. spaces.
+    tags: [bpe, wordpiece, tokenizer]
+
+  - topic: "Fine-tuning LLMs"
+    front: "What is parameter-efficient fine-tuning (LoRA) and why use it?"
+    back: |
+      Full fine-tuning of an LLM updates billions of weights — expensive. **LoRA** freezes the model and injects small **low-rank** trainable matrices into the attention layers, training <1% of params. Cheap, fast, and you can swap LoRA adapters per task. Combined with quantization (**QLoRA**) it fine-tunes big models on a single GPU.
+    tags: [lora, peft, fine-tuning]
+
+  - topic: "Prompting"
+    front: "Zero-shot vs few-shot vs chain-of-thought prompting?"
+    back: |
+      - **Zero-shot** — just describe the task; the LLM does it from pretraining.
+      - **Few-shot** — include a few input→output **examples** in the prompt (in-context learning), usually improving accuracy.
+      - **Chain-of-thought** — prompt the model to **reason step by step**, which markedly improves multi-step/arithmetic tasks.
+    tags: [prompting, few-shot, cot]

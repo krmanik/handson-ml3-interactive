@@ -1,0 +1,1781 @@
+[
+  {
+    "num": 1,
+    "title": "The Machine Learning Landscape",
+    "page": 33,
+    "sections": [
+      {
+        "title": "What Is Machine Learning?",
+        "page": 34,
+        "subs": []
+      },
+      {
+        "title": "Why Use Machine Learning?",
+        "page": 35,
+        "subs": []
+      },
+      {
+        "title": "Examples of Applications",
+        "page": 38,
+        "subs": []
+      },
+      {
+        "title": "Types of Machine Learning Systems",
+        "page": 39,
+        "subs": [
+          {
+            "title": "Training Supervision",
+            "page": 40
+          },
+          {
+            "title": "Batch Versus Online Learning",
+            "page": 47
+          },
+          {
+            "title": "Instance-Based Versus Model-Based Learning",
+            "page": 51
+          }
+        ]
+      },
+      {
+        "title": "Main Challenges of Machine Learning",
+        "page": 57,
+        "subs": [
+          {
+            "title": "Insufficient Quantity of Training Data",
+            "page": 57
+          },
+          {
+            "title": "Nonrepresentative Training Data",
+            "page": 59
+          },
+          {
+            "title": "Poor-Quality Data",
+            "page": 61
+          },
+          {
+            "title": "Irrelevant Features",
+            "page": 61
+          },
+          {
+            "title": "Overfitting the Training Data",
+            "page": 61
+          },
+          {
+            "title": "Underfitting the Training Data",
+            "page": 64
+          },
+          {
+            "title": "Deployment Issues",
+            "page": 64
+          },
+          {
+            "title": "Stepping Back",
+            "page": 64
+          }
+        ]
+      },
+      {
+        "title": "Testing and Validating",
+        "page": 65,
+        "subs": [
+          {
+            "title": "Hyperparameter Tuning and Model Selection",
+            "page": 65
+          },
+          {
+            "title": "Data Mismatch",
+            "page": 67
+          }
+        ]
+      },
+      {
+        "title": "Exercises",
+        "page": 69,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 2,
+    "title": "End-to-End Machine Learning Project",
+    "page": 71,
+    "sections": [
+      {
+        "title": "Working with Real Data",
+        "page": 71,
+        "subs": []
+      },
+      {
+        "title": "Look at the Big Picture",
+        "page": 73,
+        "subs": [
+          {
+            "title": "Frame the Problem",
+            "page": 73
+          },
+          {
+            "title": "Select a Performance Measure",
+            "page": 75
+          },
+          {
+            "title": "Check the Assumptions",
+            "page": 77
+          }
+        ]
+      },
+      {
+        "title": "Get the Data",
+        "page": 78,
+        "subs": [
+          {
+            "title": "Running the Code Examples Using Google Colab",
+            "page": 78
+          },
+          {
+            "title": "Saving Your Code Changes and Your Data",
+            "page": 80
+          },
+          {
+            "title": "The Power and Danger of Interactivity",
+            "page": 81
+          },
+          {
+            "title": "Book Code Versus Notebook Code",
+            "page": 82
+          },
+          {
+            "title": "Download the Data",
+            "page": 82
+          },
+          {
+            "title": "Take a Quick Look at the Data Structure",
+            "page": 84
+          },
+          {
+            "title": "Create a Test Set",
+            "page": 87
+          }
+        ]
+      },
+      {
+        "title": "Explore and Visualize the Data to Gain Insights",
+        "page": 92,
+        "subs": [
+          {
+            "title": "Visualizing Geographical Data",
+            "page": 93
+          },
+          {
+            "title": "Look for Correlations",
+            "page": 95
+          },
+          {
+            "title": "Experiment with Attribute Combinations",
+            "page": 98
+          }
+        ]
+      },
+      {
+        "title": "Prepare the Data for Machine Learning Algorithms",
+        "page": 99,
+        "subs": [
+          {
+            "title": "Clean the Data",
+            "page": 100
+          },
+          {
+            "title": "Handling Text and Categorical Attributes",
+            "page": 103
+          },
+          {
+            "title": "Feature Scaling and Transformation",
+            "page": 107
+          },
+          {
+            "title": "Custom Transformers",
+            "page": 111
+          },
+          {
+            "title": "Transformation Pipelines",
+            "page": 116
+          }
+        ]
+      },
+      {
+        "title": "Select and Train a Model",
+        "page": 120,
+        "subs": [
+          {
+            "title": "Train and Evaluate on the Training Set",
+            "page": 120
+          },
+          {
+            "title": "Better Evaluation Using Cross-Validation",
+            "page": 122
+          }
+        ]
+      },
+      {
+        "title": "Fine-Tune Your Model",
+        "page": 124,
+        "subs": [
+          {
+            "title": "Grid Search",
+            "page": 124
+          },
+          {
+            "title": "Randomized Search",
+            "page": 126
+          },
+          {
+            "title": "Ensemble Methods",
+            "page": 127
+          },
+          {
+            "title": "Analyzing the Best Models and Their Errors",
+            "page": 128
+          },
+          {
+            "title": "Evaluate Your System on the Test Set",
+            "page": 129
+          }
+        ]
+      },
+      {
+        "title": "Launch, Monitor, and Maintain Your System",
+        "page": 130,
+        "subs": []
+      },
+      {
+        "title": "Try It Out!",
+        "page": 133,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 134,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 3,
+    "title": "Classification",
+    "page": 137,
+    "sections": [
+      {
+        "title": "MNIST",
+        "page": 137,
+        "subs": []
+      },
+      {
+        "title": "Training a Binary Classifier",
+        "page": 140,
+        "subs": []
+      },
+      {
+        "title": "Performance Measures",
+        "page": 141,
+        "subs": [
+          {
+            "title": "Measuring Accuracy Using Cross-Validation",
+            "page": 141
+          },
+          {
+            "title": "Confusion Matrices",
+            "page": 142
+          },
+          {
+            "title": "Precision and Recall",
+            "page": 144
+          },
+          {
+            "title": "The Precision/Recall Trade-Off",
+            "page": 145
+          },
+          {
+            "title": "The ROC Curve",
+            "page": 150
+          }
+        ]
+      },
+      {
+        "title": "Multiclass Classification",
+        "page": 154,
+        "subs": []
+      },
+      {
+        "title": "Error Analysis",
+        "page": 156,
+        "subs": []
+      },
+      {
+        "title": "Multilabel Classification",
+        "page": 160,
+        "subs": []
+      },
+      {
+        "title": "Multioutput Classification",
+        "page": 162,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 163,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 4,
+    "title": "Training Models",
+    "page": 165,
+    "sections": [
+      {
+        "title": "Linear Regression",
+        "page": 166,
+        "subs": [
+          {
+            "title": "The Normal Equation",
+            "page": 168
+          },
+          {
+            "title": "Computational Complexity",
+            "page": 171
+          }
+        ]
+      },
+      {
+        "title": "Gradient Descent",
+        "page": 172,
+        "subs": [
+          {
+            "title": "Batch Gradient Descent",
+            "page": 175
+          },
+          {
+            "title": "Stochastic Gradient Descent",
+            "page": 178
+          },
+          {
+            "title": "Mini-Batch Gradient Descent",
+            "page": 181
+          }
+        ]
+      },
+      {
+        "title": "Polynomial Regression",
+        "page": 183,
+        "subs": []
+      },
+      {
+        "title": "Learning Curves",
+        "page": 184,
+        "subs": []
+      },
+      {
+        "title": "Regularized Linear Models",
+        "page": 189,
+        "subs": [
+          {
+            "title": "Ridge Regression",
+            "page": 189
+          },
+          {
+            "title": "Lasso Regression",
+            "page": 192
+          },
+          {
+            "title": "Elastic Net Regression",
+            "page": 195
+          },
+          {
+            "title": "Early Stopping",
+            "page": 196
+          }
+        ]
+      },
+      {
+        "title": "Logistic Regression",
+        "page": 197,
+        "subs": [
+          {
+            "title": "Estimating Probabilities",
+            "page": 198
+          },
+          {
+            "title": "Training and Cost Function",
+            "page": 199
+          },
+          {
+            "title": "Decision Boundaries",
+            "page": 200
+          },
+          {
+            "title": "Softmax Regression",
+            "page": 204
+          }
+        ]
+      },
+      {
+        "title": "Exercises",
+        "page": 207,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 5,
+    "title": "Decision Trees",
+    "page": 209,
+    "sections": [
+      {
+        "title": "Training and Visualizing a Decision Tree",
+        "page": 209,
+        "subs": []
+      },
+      {
+        "title": "Making Predictions",
+        "page": 211,
+        "subs": []
+      },
+      {
+        "title": "Estimating Class Probabilities",
+        "page": 213,
+        "subs": []
+      },
+      {
+        "title": "The CART Training Algorithm",
+        "page": 213,
+        "subs": []
+      },
+      {
+        "title": "Computational Complexity",
+        "page": 215,
+        "subs": []
+      },
+      {
+        "title": "Gini Impurity or Entropy?",
+        "page": 215,
+        "subs": []
+      },
+      {
+        "title": "Regularization Hyperparameters",
+        "page": 216,
+        "subs": []
+      },
+      {
+        "title": "Regression",
+        "page": 218,
+        "subs": []
+      },
+      {
+        "title": "Sensitivity to Axis Orientation",
+        "page": 220,
+        "subs": []
+      },
+      {
+        "title": "Decision Trees Have a High Variance",
+        "page": 222,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 223,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 6,
+    "title": "Ensemble Learning and Random Forests",
+    "page": 225,
+    "sections": [
+      {
+        "title": "Voting Classifiers",
+        "page": 226,
+        "subs": []
+      },
+      {
+        "title": "Bagging and Pasting",
+        "page": 229,
+        "subs": [
+          {
+            "title": "Bagging and Pasting in Scikit-Learn",
+            "page": 231
+          },
+          {
+            "title": "Out-of-Bag Evaluation",
+            "page": 232
+          },
+          {
+            "title": "Random Patches and Random Subspaces",
+            "page": 233
+          }
+        ]
+      },
+      {
+        "title": "Random Forests",
+        "page": 234,
+        "subs": [
+          {
+            "title": "Extra-Trees",
+            "page": 235
+          },
+          {
+            "title": "Feature Importance",
+            "page": 236
+          }
+        ]
+      },
+      {
+        "title": "Boosting",
+        "page": 237,
+        "subs": [
+          {
+            "title": "AdaBoost",
+            "page": 237
+          },
+          {
+            "title": "Gradient Boosting",
+            "page": 240
+          },
+          {
+            "title": "Histogram-Based Gradient Boosting",
+            "page": 244
+          }
+        ]
+      },
+      {
+        "title": "Stacking",
+        "page": 245,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 249,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 7,
+    "title": "Dimensionality Reduction",
+    "page": 251,
+    "sections": [
+      {
+        "title": "The Curse of Dimensionality",
+        "page": 252,
+        "subs": []
+      },
+      {
+        "title": "Main Approaches for Dimensionality Reduction",
+        "page": 253,
+        "subs": [
+          {
+            "title": "Projection",
+            "page": 253
+          },
+          {
+            "title": "Manifold Learning",
+            "page": 255
+          }
+        ]
+      },
+      {
+        "title": "PCA",
+        "page": 257,
+        "subs": [
+          {
+            "title": "Preserving the Variance",
+            "page": 257
+          },
+          {
+            "title": "Principal Components",
+            "page": 258
+          },
+          {
+            "title": "Projecting Down to d Dimensions",
+            "page": 260
+          },
+          {
+            "title": "Using Scikit-Learn",
+            "page": 260
+          },
+          {
+            "title": "Explained Variance Ratio",
+            "page": 261
+          },
+          {
+            "title": "Choosing the Right Number of Dimensions",
+            "page": 261
+          },
+          {
+            "title": "PCA for Compression",
+            "page": 263
+          },
+          {
+            "title": "Randomized PCA",
+            "page": 264
+          },
+          {
+            "title": "Incremental PCA",
+            "page": 264
+          }
+        ]
+      },
+      {
+        "title": "Random Projection",
+        "page": 266,
+        "subs": []
+      },
+      {
+        "title": "LLE",
+        "page": 269,
+        "subs": []
+      },
+      {
+        "title": "Other Dimensionality Reduction Techniques",
+        "page": 271,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 272,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 8,
+    "title": "Unsupervised Learning Techniques",
+    "page": 275,
+    "sections": [
+      {
+        "title": "Clustering Algorithms: k-means and DBSCAN",
+        "page": 276,
+        "subs": [
+          {
+            "title": "k-Means Clustering",
+            "page": 279
+          },
+          {
+            "title": "Limits of k-Means",
+            "page": 288
+          },
+          {
+            "title": "Using Clustering for Image Segmentation",
+            "page": 289
+          },
+          {
+            "title": "Using Clustering for Semi-Supervised Learning",
+            "page": 291
+          },
+          {
+            "title": "DBSCAN",
+            "page": 295
+          },
+          {
+            "title": "Other Clustering Algorithms",
+            "page": 297
+          }
+        ]
+      },
+      {
+        "title": "Gaussian Mixtures",
+        "page": 299,
+        "subs": [
+          {
+            "title": "Using Gaussian Mixtures for Anomaly Detection",
+            "page": 304
+          },
+          {
+            "title": "Selecting the Number of Clusters",
+            "page": 305
+          },
+          {
+            "title": "Bayesian Gaussian Mixture Models",
+            "page": 308
+          },
+          {
+            "title": "Other Algorithms for Anomaly and Novelty Detection",
+            "page": 309
+          }
+        ]
+      },
+      {
+        "title": "Exercises",
+        "page": 310,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 9,
+    "title": "Introduction to Artificial Neural Networks",
+    "page": 315,
+    "sections": [
+      {
+        "title": "From Biological to Artificial Neurons",
+        "page": 316,
+        "subs": [
+          {
+            "title": "Biological Neurons",
+            "page": 317
+          },
+          {
+            "title": "Logical Computations with Neurons",
+            "page": 319
+          },
+          {
+            "title": "The Perceptron",
+            "page": 320
+          },
+          {
+            "title": "The Multilayer Perceptron and Backpropagation",
+            "page": 324
+          }
+        ]
+      },
+      {
+        "title": "Building and Training MLPs with Scikit-Learn",
+        "page": 330,
+        "subs": [
+          {
+            "title": "Regression MLPs",
+            "page": 330
+          },
+          {
+            "title": "Classification MLPs",
+            "page": 333
+          }
+        ]
+      },
+      {
+        "title": "Hyperparameter Tuning Guidelines",
+        "page": 338,
+        "subs": [
+          {
+            "title": "Number of Hidden Layers",
+            "page": 338
+          },
+          {
+            "title": "Number of Neurons per Hidden Layer",
+            "page": 339
+          },
+          {
+            "title": "Learning Rate",
+            "page": 340
+          },
+          {
+            "title": "Batch Size",
+            "page": 341
+          },
+          {
+            "title": "Other Hyperparameters",
+            "page": 342
+          }
+        ]
+      },
+      {
+        "title": "Exercises",
+        "page": 343,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 10,
+    "title": "Building Neural Networks with PyTorch",
+    "page": 347,
+    "sections": [
+      {
+        "title": "PyTorch Fundamentals",
+        "page": 348,
+        "subs": [
+          {
+            "title": "PyTorch Tensors",
+            "page": 348
+          },
+          {
+            "title": "Hardware Acceleration",
+            "page": 351
+          },
+          {
+            "title": "Autograd",
+            "page": 353
+          }
+        ]
+      },
+      {
+        "title": "Implementing Linear Regression",
+        "page": 357,
+        "subs": [
+          {
+            "title": "Linear Regression Using Tensors and Autograd",
+            "page": 358
+          },
+          {
+            "title": "Linear Regression Using PyTorch\u2019s High-Level API",
+            "page": 360
+          }
+        ]
+      },
+      {
+        "title": "Implementing a Regression MLP",
+        "page": 364,
+        "subs": []
+      },
+      {
+        "title": "Implementing Mini-Batch Gradient \nDescent Using DataLoaders",
+        "page": 365,
+        "subs": []
+      },
+      {
+        "title": "Model Evaluation",
+        "page": 367,
+        "subs": []
+      },
+      {
+        "title": "Building Nonsequential Models Using Custom Modules",
+        "page": 370,
+        "subs": [
+          {
+            "title": "Building Models with Multiple Inputs",
+            "page": 372
+          },
+          {
+            "title": "Building Models with Multiple Outputs",
+            "page": 374
+          }
+        ]
+      },
+      {
+        "title": "Building an Image Classifier with PyTorch",
+        "page": 376,
+        "subs": [
+          {
+            "title": "Using TorchVision to Load the Dataset",
+            "page": 376
+          },
+          {
+            "title": "Building the Classifier",
+            "page": 378
+          }
+        ]
+      },
+      {
+        "title": "Fine-Tuning Neural Network \nHyperparameters with Optuna",
+        "page": 382,
+        "subs": []
+      },
+      {
+        "title": "Saving and Loading PyTorch Models",
+        "page": 386,
+        "subs": []
+      },
+      {
+        "title": "Compiling and Optimizing a PyTorch Model",
+        "page": 388,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 390,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 11,
+    "title": "Training Deep Neural Networks",
+    "page": 393,
+    "sections": [
+      {
+        "title": "The Vanishing/Exploding Gradients Problems",
+        "page": 394,
+        "subs": [
+          {
+            "title": "Glorot Initialization and He Initialization",
+            "page": 395
+          },
+          {
+            "title": "Better Activation Functions",
+            "page": 398
+          },
+          {
+            "title": "Batch Normalization",
+            "page": 405
+          },
+          {
+            "title": "Layer Normalization",
+            "page": 411
+          },
+          {
+            "title": "Gradient Clipping",
+            "page": 412
+          }
+        ]
+      },
+      {
+        "title": "Reusing Pretrained Layers",
+        "page": 413,
+        "subs": [
+          {
+            "title": "Transfer Learning with PyTorch",
+            "page": 414
+          },
+          {
+            "title": "Unsupervised Pretraining",
+            "page": 416
+          },
+          {
+            "title": "Pretraining on an Auxiliary Task",
+            "page": 418
+          }
+        ]
+      },
+      {
+        "title": "Faster Optimizers",
+        "page": 419,
+        "subs": [
+          {
+            "title": "Momentum",
+            "page": 419
+          },
+          {
+            "title": "Nesterov Accelerated Gradient",
+            "page": 420
+          },
+          {
+            "title": "AdaGrad",
+            "page": 422
+          },
+          {
+            "title": "RMSProp",
+            "page": 423
+          },
+          {
+            "title": "Adam",
+            "page": 424
+          },
+          {
+            "title": "AdaMax",
+            "page": 425
+          },
+          {
+            "title": "NAdam",
+            "page": 425
+          },
+          {
+            "title": "AdamW",
+            "page": 426
+          }
+        ]
+      },
+      {
+        "title": "Learning Rate Scheduling",
+        "page": 428,
+        "subs": [
+          {
+            "title": "Exponential Scheduling",
+            "page": 429
+          },
+          {
+            "title": "Cosine Annealing",
+            "page": 430
+          },
+          {
+            "title": "Performance Scheduling",
+            "page": 431
+          },
+          {
+            "title": "Warming Up the Learning Rate",
+            "page": 431
+          },
+          {
+            "title": "Cosine Annealing with Warm Restarts",
+            "page": 433
+          },
+          {
+            "title": "1cycle Scheduling",
+            "page": 434
+          }
+        ]
+      },
+      {
+        "title": "Avoiding Overfitting Through Regularization",
+        "page": 435,
+        "subs": [
+          {
+            "title": "\u21131 and \u21132 Regularization",
+            "page": 435
+          },
+          {
+            "title": "Dropout",
+            "page": 437
+          },
+          {
+            "title": "Monte Carlo Dropout",
+            "page": 440
+          },
+          {
+            "title": "Max-Norm Regularization",
+            "page": 442
+          }
+        ]
+      },
+      {
+        "title": "Practical Guidelines",
+        "page": 443,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 444,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 12,
+    "title": "Deep Computer Vision Using Convolutional Neural Networks",
+    "page": 447,
+    "sections": [
+      {
+        "title": "The Architecture of the Visual Cortex",
+        "page": 448,
+        "subs": []
+      },
+      {
+        "title": "Convolutional Layers",
+        "page": 449,
+        "subs": [
+          {
+            "title": "Filters",
+            "page": 452
+          },
+          {
+            "title": "Stacking Multiple Feature Maps",
+            "page": 453
+          },
+          {
+            "title": "Implementing Convolutional Layers with PyTorch",
+            "page": 455
+          }
+        ]
+      },
+      {
+        "title": "Pooling Layers",
+        "page": 459,
+        "subs": []
+      },
+      {
+        "title": "Implementing Pooling Layers with PyTorch",
+        "page": 461,
+        "subs": []
+      },
+      {
+        "title": "CNN Architectures",
+        "page": 463,
+        "subs": [
+          {
+            "title": "LeNet-5",
+            "page": 467
+          },
+          {
+            "title": "AlexNet",
+            "page": 467
+          },
+          {
+            "title": "GoogLeNet",
+            "page": 470
+          },
+          {
+            "title": "ResNet",
+            "page": 473
+          },
+          {
+            "title": "Xception",
+            "page": 477
+          },
+          {
+            "title": "SENet",
+            "page": 479
+          },
+          {
+            "title": "Other Noteworthy Architectures",
+            "page": 481
+          },
+          {
+            "title": "Choosing the Right CNN Architecture",
+            "page": 483
+          },
+          {
+            "title": "GPU RAM Requirements: Inference Versus Training",
+            "page": 484
+          },
+          {
+            "title": "Reversible Residual Networks (RevNets)",
+            "page": 486
+          }
+        ]
+      },
+      {
+        "title": "Implementing a ResNet-34 CNN Using PyTorch",
+        "page": 487,
+        "subs": []
+      },
+      {
+        "title": "Using TorchVision\u2019s Pretrained Models",
+        "page": 488,
+        "subs": []
+      },
+      {
+        "title": "Pretrained Models for Transfer Learning",
+        "page": 490,
+        "subs": []
+      },
+      {
+        "title": "Classification and Localization",
+        "page": 494,
+        "subs": []
+      },
+      {
+        "title": "Object Detection",
+        "page": 498,
+        "subs": [
+          {
+            "title": "Fully Convolutional Networks",
+            "page": 500
+          },
+          {
+            "title": "You Only Look Once",
+            "page": 502
+          }
+        ]
+      },
+      {
+        "title": "Object Tracking",
+        "page": 506,
+        "subs": []
+      },
+      {
+        "title": "Semantic Segmentation",
+        "page": 507,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 511,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 13,
+    "title": "Processing Sequences Using RNNs and CNNs",
+    "page": 513,
+    "sections": [
+      {
+        "title": "Recurrent Neurons and Layers",
+        "page": 514,
+        "subs": [
+          {
+            "title": "Memory Cells",
+            "page": 516
+          },
+          {
+            "title": "Input and Output Sequences",
+            "page": 517
+          }
+        ]
+      },
+      {
+        "title": "Training RNNs",
+        "page": 519,
+        "subs": []
+      },
+      {
+        "title": "Forecasting a Time Series",
+        "page": 520,
+        "subs": [
+          {
+            "title": "The ARMA Model Family",
+            "page": 525
+          },
+          {
+            "title": "Preparing the Data for Machine Learning Models",
+            "page": 528
+          },
+          {
+            "title": "Forecasting Using a Linear Model",
+            "page": 530
+          },
+          {
+            "title": "Forecasting Using a Simple RNN",
+            "page": 531
+          },
+          {
+            "title": "Forecasting Using a Deep RNN",
+            "page": 534
+          },
+          {
+            "title": "Forecasting Multivariate Time Series",
+            "page": 535
+          },
+          {
+            "title": "Forecasting Several Time Steps Ahead",
+            "page": 536
+          },
+          {
+            "title": "Forecasting Using a Sequence-to-Sequence Model",
+            "page": 539
+          }
+        ]
+      },
+      {
+        "title": "Handling Long Sequences",
+        "page": 541,
+        "subs": [
+          {
+            "title": "Fighting the Unstable Gradients Problem",
+            "page": 542
+          },
+          {
+            "title": "Tackling the Short-Term Memory Problem",
+            "page": 543
+          }
+        ]
+      },
+      {
+        "title": "Exercises",
+        "page": 553,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 14,
+    "title": "Natural Language Processing with RNNs and Attention",
+    "page": 555,
+    "sections": [
+      {
+        "title": "Generating Shakespearean Text Using a Character RNN",
+        "page": 556,
+        "subs": [
+          {
+            "title": "Creating the Training Dataset",
+            "page": 557
+          },
+          {
+            "title": "Embeddings",
+            "page": 560
+          },
+          {
+            "title": "Building and Training the Char-RNN Model",
+            "page": 563
+          },
+          {
+            "title": "Generating Fake Shakespearean Text",
+            "page": 565
+          }
+        ]
+      },
+      {
+        "title": "Sentiment Analysis Using Hugging Face Libraries",
+        "page": 567,
+        "subs": [
+          {
+            "title": "Tokenization Using the Hugging Face Tokenizers Library",
+            "page": 568
+          },
+          {
+            "title": "Reusing Pretrained Tokenizers",
+            "page": 574
+          },
+          {
+            "title": "Building and Training a Sentiment Analysis Model",
+            "page": 576
+          },
+          {
+            "title": "Bidirectional RNNs",
+            "page": 579
+          },
+          {
+            "title": "Reusing Pretrained Embeddings and Language Models",
+            "page": 581
+          },
+          {
+            "title": "Task-Specific Classes",
+            "page": 583
+          },
+          {
+            "title": "The Trainer API",
+            "page": 585
+          },
+          {
+            "title": "Hugging Face Pipelines",
+            "page": 587
+          }
+        ]
+      },
+      {
+        "title": "An Encoder-Decoder Network for \nNeural Machine Translation",
+        "page": 590,
+        "subs": []
+      },
+      {
+        "title": "Beam Search",
+        "page": 597,
+        "subs": []
+      },
+      {
+        "title": "Attention Mechanisms",
+        "page": 599,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 605,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 15,
+    "title": "Transformers for Natural Language Processing and Chatbots",
+    "page": 607,
+    "sections": [
+      {
+        "title": "Attention Is All You Need: The Original \nTransformer Architecture",
+        "page": 611,
+        "subs": [
+          {
+            "title": "Positional Encodings",
+            "page": 614
+          },
+          {
+            "title": "Multi-Head Attention",
+            "page": 615
+          },
+          {
+            "title": "Building the Rest of the Transformer",
+            "page": 620
+          }
+        ]
+      },
+      {
+        "title": "Building an English-to-Spanish Transformer",
+        "page": 622,
+        "subs": []
+      },
+      {
+        "title": "Encoder-Only Transformers for Natural \nLanguage Understanding",
+        "page": 624,
+        "subs": [
+          {
+            "title": "BERT\u2019s Architecture",
+            "page": 625
+          },
+          {
+            "title": "BERT Pretraining",
+            "page": 625
+          },
+          {
+            "title": "BERT Fine-Tuning",
+            "page": 628
+          },
+          {
+            "title": "Other Encoder-Only Models",
+            "page": 633
+          }
+        ]
+      },
+      {
+        "title": "Decoder-Only Transformers",
+        "page": 639,
+        "subs": [
+          {
+            "title": "GPT-1 Architecture and Generative Pretraining",
+            "page": 640
+          },
+          {
+            "title": "GPT-2 and Zero-Shot Learning",
+            "page": 642
+          },
+          {
+            "title": "GPT-3, In-Context Learning, One-Shot Learning, \nand Few-Shot Learning",
+            "page": 643
+          },
+          {
+            "title": "Using GPT-2 to Generate Text",
+            "page": 644
+          },
+          {
+            "title": "Using GPT-2 for Question Answering",
+            "page": 646
+          },
+          {
+            "title": "Downloading and Running an Even Larger Model: Mistral-7B",
+            "page": 647
+          }
+        ]
+      },
+      {
+        "title": "Turning a Large Language Model into a Chatbot",
+        "page": 651,
+        "subs": [
+          {
+            "title": "Fine-Tuning a Model for Chatting and Following \nInstructions Using SFT and RLHF",
+            "page": 656
+          },
+          {
+            "title": "Direct Preference Optimization (DPO)",
+            "page": 657
+          },
+          {
+            "title": "Fine-Tuning a Model Using the TRL Library",
+            "page": 661
+          },
+          {
+            "title": "From a Chatbot Model to a Full Chatbot System",
+            "page": 663
+          },
+          {
+            "title": "Model Context Protocol",
+            "page": 666
+          },
+          {
+            "title": "Libraries and Tools",
+            "page": 668
+          }
+        ]
+      },
+      {
+        "title": "Encoder-Decoder Models",
+        "page": 669,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 671,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 16,
+    "title": "Vision and Multimodal Transformers",
+    "page": 673,
+    "sections": [
+      {
+        "title": "Vision Transformers",
+        "page": 675,
+        "subs": [
+          {
+            "title": "RNNs with Visual Attention",
+            "page": 675
+          },
+          {
+            "title": "DETR: A CNN-Transformer Hybrid for Object Detection",
+            "page": 676
+          },
+          {
+            "title": "The Original ViT",
+            "page": 677
+          },
+          {
+            "title": "Data-Efficient Image Transformer",
+            "page": 682
+          },
+          {
+            "title": "Pyramid Vision Transformer for Dense Prediction Tasks",
+            "page": 683
+          },
+          {
+            "title": "The Swin Transformer: A Fast and Versatile ViT",
+            "page": 685
+          },
+          {
+            "title": "DINO: Self-Supervised Visual Representation Learning",
+            "page": 687
+          },
+          {
+            "title": "Other Major Vision Models and Techniques",
+            "page": 690
+          }
+        ]
+      },
+      {
+        "title": "Multimodal Transformers",
+        "page": 693,
+        "subs": [
+          {
+            "title": "VideoBERT: A BERT Variant for Text plus Video",
+            "page": 694
+          },
+          {
+            "title": "ViLBERT: A Dual-Stream Transformer for Text plus Image",
+            "page": 697
+          },
+          {
+            "title": "CLIP: A Dual-Encoder Text plus Image Model Trained \nwith Contrastive Pretraining",
+            "page": 700
+          },
+          {
+            "title": "DALL\u00b7E: Generating Images from Text Prompts",
+            "page": 705
+          },
+          {
+            "title": "Perceiver: Bridging High-Resolution Modalities with Latent Spaces",
+            "page": 706
+          },
+          {
+            "title": "Perceiver IO: A Flexible Output Mechanism for the Perceiver",
+            "page": 710
+          },
+          {
+            "title": "Flamingo: Open-Ended Visual Dialogue",
+            "page": 712
+          },
+          {
+            "title": "BLIP and BLIP-2",
+            "page": 714
+          }
+        ]
+      },
+      {
+        "title": "Other Multimodal Models",
+        "page": 719,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 721,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 17,
+    "title": "Speeding Up Transformers",
+    "page": 723,
+    "sections": []
+  },
+  {
+    "num": 18,
+    "title": "Autoencoders, GANs, and Diffusion Models",
+    "page": 725,
+    "sections": [
+      {
+        "title": "Efficient Data Representations",
+        "page": 727,
+        "subs": []
+      },
+      {
+        "title": "Performing PCA with an Undercomplete \nLinear Autoencoder",
+        "page": 729,
+        "subs": []
+      },
+      {
+        "title": "Stacked Autoencoders",
+        "page": 730,
+        "subs": [
+          {
+            "title": "Implementing a Stacked Autoencoder Using PyTorch",
+            "page": 731
+          },
+          {
+            "title": "Visualizing the Reconstructions",
+            "page": 732
+          },
+          {
+            "title": "Anomaly Detection Using Autoencoders",
+            "page": 733
+          },
+          {
+            "title": "Visualizing the Fashion MNIST Dataset",
+            "page": 734
+          },
+          {
+            "title": "Unsupervised Pretraining Using Stacked Autoencoders",
+            "page": 735
+          },
+          {
+            "title": "Tying Weights",
+            "page": 736
+          },
+          {
+            "title": "Training One Autoencoder at a Time",
+            "page": 737
+          }
+        ]
+      },
+      {
+        "title": "Convolutional Autoencoders",
+        "page": 738,
+        "subs": []
+      },
+      {
+        "title": "Denoising Autoencoders",
+        "page": 740,
+        "subs": []
+      },
+      {
+        "title": "Sparse Autoencoders",
+        "page": 741,
+        "subs": []
+      },
+      {
+        "title": "Variational Autoencoders",
+        "page": 745,
+        "subs": []
+      },
+      {
+        "title": "Generating Fashion MNIST Images",
+        "page": 749,
+        "subs": [
+          {
+            "title": "Discrete Variational Autoencoders",
+            "page": 750
+          }
+        ]
+      },
+      {
+        "title": "Generative Adversarial Networks",
+        "page": 754,
+        "subs": [
+          {
+            "title": "The Difficulties of Training GANs",
+            "page": 758
+          }
+        ]
+      },
+      {
+        "title": "Diffusion Models",
+        "page": 760,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 769,
+        "subs": []
+      }
+    ]
+  },
+  {
+    "num": 19,
+    "title": "Reinforcement Learning",
+    "page": 771,
+    "sections": [
+      {
+        "title": "What Is Reinforcement Learning?",
+        "page": 772,
+        "subs": []
+      },
+      {
+        "title": "Policy Gradients",
+        "page": 774,
+        "subs": [
+          {
+            "title": "Introduction to the Gymnasium Library",
+            "page": 776
+          },
+          {
+            "title": "Neural Network Policies",
+            "page": 779
+          },
+          {
+            "title": "Evaluating Actions: The Credit Assignment Problem",
+            "page": 782
+          },
+          {
+            "title": "Solving the CartPole Using Policy Gradients",
+            "page": 783
+          }
+        ]
+      },
+      {
+        "title": "Value-Based Methods",
+        "page": 786,
+        "subs": [
+          {
+            "title": "Markov Decision Processes",
+            "page": 786
+          },
+          {
+            "title": "Temporal Difference Learning",
+            "page": 791
+          },
+          {
+            "title": "Q-Learning",
+            "page": 792
+          },
+          {
+            "title": "Exploration Policies",
+            "page": 794
+          },
+          {
+            "title": "Approximate Q-Learning and Deep Q-Learning",
+            "page": 795
+          },
+          {
+            "title": "Implementing Deep Q-Learning",
+            "page": 796
+          },
+          {
+            "title": "DQN Improvements",
+            "page": 801
+          }
+        ]
+      },
+      {
+        "title": "Actor-Critic Algorithms",
+        "page": 803,
+        "subs": []
+      },
+      {
+        "title": "Mastering Atari Breakout Using the \nStable-Baselines3 PPO Implementation",
+        "page": 808,
+        "subs": []
+      },
+      {
+        "title": "Overview of Some Popular RL Algorithms",
+        "page": 812,
+        "subs": []
+      },
+      {
+        "title": "Exercises",
+        "page": 815,
+        "subs": []
+      },
+      {
+        "title": "Thank You!",
+        "page": 815,
+        "subs": []
+      },
+      {
+        "title": "Linear Quantization",
+        "page": 832,
+        "subs": []
+      },
+      {
+        "title": "Post-Training Quantization Using torch.ao.quantization",
+        "page": 835,
+        "subs": []
+      },
+      {
+        "title": "Quantization-Aware Training (QAT)",
+        "page": 839,
+        "subs": []
+      },
+      {
+        "title": "Quantizing LLMs Using the bitsandbytes Library",
+        "page": 840,
+        "subs": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+chapter: "07"
+title: "Dimensionality Reduction"
+part: "I. The Fundamentals of Machine Learning"
+cards:
+  - topic: "The Curse of Dimensionality"
+    front: "What is the curse of dimensionality and why does it hurt ML?"
+    back: |
+      In high-dimensional space, instances are **sparse** and almost all points are **far apart and near the borders** — a random point in a unit hypercube is, on average, very close to a face. New instances are likely far from any training instance, so predictions **extrapolate** and are unreliable; you'd need exponentially more data to fill the space. Reducing dimensions mitigates this (and speeds training, aids visualization), though it can lose information.
+    tags: [curse, motivation]
+
+  - topic: "Projection vs Manifold"
+    front: "Projection vs Manifold Learning — two main approaches to dimensionality reduction."
+    back: |
+      - **Projection** — data often lies near a lower-dimensional **subspace**; project onto it (e.g. PCA). Fails when the subspace **twists** (e.g. the Swiss roll).
+      - **Manifold Learning** — assumes data lies on a lower-dimensional **manifold** rolled up in higher-D space (manifold hypothesis); unroll it (e.g. LLE). Better for twisted data.
+    tags: [projection, manifold]
+
+  - topic: "PCA"
+    front: "What is Principal Component Analysis (PCA), and how are the principal components found?"
+    back: |
+      PCA finds the axes (**principal components**) that preserve the **maximum variance**, then projects the data onto the top d of them. PCs are orthogonal; the i-th PC is the axis maximizing remaining variance. They're obtained via **Singular Value Decomposition** of the (mean-centered) data matrix \\(X = U\\Sigma V^\\top\\); the PCs are the columns of \\(V\\). **Center the data first** (scikit-learn does this automatically).
+    code: |
+      from sklearn.decomposition import PCA
+      pca = PCA(n_components=2)
+      X2D = pca.fit_transform(X)
+      pca.components_         # principal axes
+    tags: [pca, svd]
+
+  - topic: "PCA"
+    front: "What is explained variance ratio, and how do you choose the number of dimensions?"
+    back: |
+      `explained_variance_ratio_` gives the fraction of dataset variance along each PC. Choose **d** to preserve a target (e.g. **95%**) of total variance — set `n_components=0.95` and PCA picks d. For visualization use 2–3. Plot cumulative variance vs d and look for an **elbow**.
+    code: |
+      pca = PCA(n_components=0.95).fit(X_train)
+      pca.n_components_                     # dims kept for 95% variance
+    tags: [explained-variance]
+
+  - topic: "PCA variants"
+    front: "Randomized PCA, Incremental PCA, and PCA for compression — when to use each."
+    back: |
+      - **Randomized PCA** (`svd_solver="randomized"`) — fast stochastic approximation of the top d PCs; great when d ≪ n.
+      - **Incremental PCA (IPCA)** — feed data in **mini-batches** (`partial_fit`); for datasets too large for memory or for online use.
+      - **Compression** — keep 95% variance to shrink MNIST to ~150 dims; `inverse_transform` reconstructs an approximation (the **reconstruction error** is the lost variance).
+    code: |
+      from sklearn.decomposition import IncrementalPCA
+      ipca = IncrementalPCA(n_components=154)
+      for batch in np.array_split(X_train, 100): ipca.partial_fit(batch)
+    tags: [randomized-pca, incremental-pca, compression]
+
+  - topic: "Random Projection"
+    front: "What is random projection and when is it preferable to PCA?"
+    back: |
+      Project data onto a lower-dimensional space using a **random** linear map; the **Johnson–Lindenstrauss lemma** guarantees pairwise distances are approximately preserved if the target dimension is large enough. Much **cheaper** than PCA and excellent for **very high-dimensional** data; `sklearn.random_projection` can even compute the needed dimensionality from a tolerance.
+    tags: [random-projection, johnson-lindenstrauss]
+
+  - topic: "LLE"
+    front: "How does Locally Linear Embedding (LLE) work, and what kind of data is it good for?"
+    back: |
+      A **manifold** technique (no projection): for each instance, find the linear combination of its **k nearest neighbors** that best reconstructs it, then find a low-D embedding that **preserves those local relationships**. Excellent at **unrolling twisted manifolds** (e.g. Swiss roll) but scales poorly to very large datasets.
+    code: |
+      from sklearn.manifold import LocallyLinearEmbedding
+      LocallyLinearEmbedding(n_components=2, n_neighbors=10).fit_transform(X)
+    tags: [lle, manifold]
+
+  - topic: "Other techniques"
+    front: "Name other dimensionality-reduction / visualization techniques and their niche."
+    back: |
+      - **t-SNE** — keeps similar instances close, dissimilar apart; superb for **visualizing clusters** in 2-D.
+      - **Isomap** — preserves **geodesic** distances along the manifold.
+      - **MDS** — preserves pairwise distances.
+      - **Kernel PCA (kPCA)** — the kernel trick for nonlinear projections.
+      - **LDA** — supervised; finds axes that best **separate classes** (good preprocessing before another classifier).
+    tags: [tsne, isomap, lda, kpca]
+
+  - topic: "Exercises"
+    front: "Main motivations for, and drawbacks of, dimensionality reduction? (Ch.7)"
+    back: |
+      **Motivations:** speed up training, compress data, visualize (2–3D), and sometimes remove noise. **Drawbacks:** some **information is lost** (may hurt performance), it's **computationally intensive**, adds **pipeline complexity**, and transformed features are **hard to interpret**. Reducing then reconstructing **does not** recover the original data exactly.
+    tags: [exercise]
+
+  - topic: "PCA"
+    front: "Why must you mean-center data before PCA, and does sklearn do it?"
+    back: |
+      PCA finds directions of **maximum variance** through the **origin**, so the data must be **centered** (zero mean) or the first component captures the offset, not the spread. Scikit-learn's `PCA` centers automatically. Standardizing (unit variance) too is wise when features have very different scales.
+    tags: [pca, centering]
+
+  - topic: "Kernel PCA"
+    front: "What is Kernel PCA and when is it useful?"
+    back: |
+      **kPCA** applies the **kernel trick** to PCA — implicitly mapping data into a high-dimensional space to perform **nonlinear** dimensionality reduction. Good for unrolling twisted manifolds (e.g. Swiss roll). The kernel (RBF, sigmoid…) and its parameters are hyperparameters; tune them via a downstream task in a pipeline + GridSearch.
+    code: |
+      from sklearn.decomposition import KernelPCA
+      KernelPCA(n_components=2, kernel="rbf", gamma=0.04).fit_transform(X)
+    tags: [kernel-pca, nonlinear]
+
+  - topic: "Reconstruction"
+    front: "What is the reconstruction pre-image error in PCA/kPCA?"
+    back: |
+      Projecting to d dims then mapping back gives an approximate reconstruction; the **reconstruction error** (MSE to the original) measures lost information. For kPCA there's no exact inverse, so the **pre-image** is estimated; its reconstruction error can be used to **tune** the kernel/hyperparameters (lower is better).
+    tags: [reconstruction, pre-image]
+
+  - topic: "Choosing Dimensions"
+    front: "How do you pick PCA dimensions for compression vs visualization?"
+    back: |
+      - **Compression / preprocessing:** keep enough PCs for a target **explained variance** (e.g. 95%); set `n_components=0.95`.
+      - **Visualization:** reduce to **2 or 3** dims regardless of variance retained.
+
+      Plot cumulative explained variance vs d and pick the **elbow** if no fixed target.
+    tags: [dimensions, explained-variance]
+
+  - topic: "t-SNE"
+    front: "What is t-SNE good and bad at?"
+    back: |
+      **t-SNE** is excellent for **2-D visualization**: it keeps similar instances close and dissimilar ones apart, revealing clusters. But it's **slow**, **stochastic** (different runs differ), distorts global distances/cluster sizes, and is **not** a general-purpose preprocessor — use PCA/random projection for that.
+    code: |
+      from sklearn.manifold import TSNE
+      X2d = TSNE(n_components=2, perplexity=30, random_state=42).fit_transform(X)
+    tags: [tsne, visualization]

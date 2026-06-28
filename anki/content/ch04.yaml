@@ -1,0 +1,192 @@
+chapter: "04"
+title: "Training Models"
+part: "I. The Fundamentals of Machine Learning"
+cards:
+  - topic: "Linear Regression"
+    front: "Write the Linear Regression model in vectorized form and its MSE cost function."
+    back: |
+      Prediction (with \\(x_0=1\\) for the bias):
+      \\[ \\hat{y} = h_\\theta(x) = \\theta^\\top x \\]
+      Cost (mean squared error over m instances):
+      \\[ \\text{MSE}(\\theta) = \\frac{1}{m}\\sum_{i=1}^{m}\\big(\\theta^\\top x^{(i)} - y^{(i)}\\big)^2 \\]
+      Training = finding \\(\\theta\\) that minimizes MSE.
+    tags: [linear-regression, mse]
+
+  - topic: "The Normal Equation"
+    front: "State the Normal Equation and its computational complexity. Why might you avoid it?"
+    back: |
+      Closed-form optimum:
+      \\[ \\hat{\\theta} = (X^\\top X)^{-1} X^\\top y \\]
+      Inverting \\(X^\\top X\\) (n×n) costs about \\(O(n^{2.4})\\) to \\(O(n^3)\\) in the number of **features**, so it's slow with many features. (Scikit-learn's `LinearRegression` uses the **SVD-based pseudoinverse**, \\(O(n^2)\\), more numerically stable and works when \\(X^\\top X\\) is singular.) Both are **linear in the number of instances**, so they handle large m.
+    code: |
+      from sklearn.linear_model import LinearRegression
+      lin = LinearRegression().fit(X, y)
+      lin.intercept_, lin.coef_
+    tags: [normal-equation, svd]
+
+  - topic: "Gradient Descent"
+    front: "What is Gradient Descent, and what does the learning rate control?"
+    back: |
+      An iterative optimizer: start with random \\(\\theta\\), repeatedly step **opposite the gradient** of the cost to descend toward a minimum.
+      \\[ \\theta \\leftarrow \\theta - \\eta\\,\\nabla_\\theta\\,\\text{MSE}(\\theta) \\]
+      **Learning rate** \\(\\eta\\): too **small** → very slow convergence; too **large** → may overshoot and diverge. MSE for linear regression is **convex** (one global minimum, no local minima).
+    explanation: "Always **scale features** (e.g. StandardScaler) before GD — otherwise an elongated bowl makes convergence very slow."
+    tags: [gradient-descent, learning-rate]
+
+  - topic: "Gradient Descent"
+    front: "Batch GD vs Stochastic GD vs Mini-batch GD — contrast on speed, data use, and convergence path."
+    back: |
+      - **Batch GD** — uses the **whole** training set each step. Stable, but slow per step on large data.
+      - **Stochastic GD (SGD)** — one **random** instance per step. Fast, supports out-of-core/online, can escape local minima, but the path is **noisy** and bounces around the optimum (use a **learning schedule** to decay \\(\\eta\\)).
+      - **Mini-batch GD** — small random batches. Compromise; GPU-friendly, less erratic than SGD.
+    code: |
+      from sklearn.linear_model import SGDRegressor
+      sgd = SGDRegressor(max_iter=1000, tol=1e-3, penalty=None,
+                         eta0=0.01, random_state=42)
+      sgd.fit(X, y.ravel())
+    tags: [batch-gd, sgd, mini-batch]
+
+  - topic: "Polynomial Regression"
+    front: "How can a linear model fit nonlinear data (Polynomial Regression)?"
+    back: |
+      Add **powers (and interactions)** of the features as new features, then fit a **linear** model on the extended feature set — the model is linear in the parameters though nonlinear in the original inputs. `PolynomialFeatures(degree=d)` also adds cross terms (e.g. \\(a b\\)), which can capture feature interactions.
+    code: |
+      from sklearn.preprocessing import PolynomialFeatures
+      poly = PolynomialFeatures(degree=2, include_bias=False)
+      X_poly = poly.fit_transform(X)        # adds x^2 (and interactions)
+      LinearRegression().fit(X_poly, y)
+    tags: [polynomial]
+
+  - topic: "Learning Curves"
+    front: "What are learning curves and how do they reveal under- vs overfitting?"
+    back: |
+      Plots of **training** and **validation** error vs **training-set size**.
+      - **Underfitting** — both curves plateau **high** and close together; more data won't help (need a more complex model / better features).
+      - **Overfitting** — low training error but a **large gap** to validation error; the gap shrinks with **more data** or regularization.
+    diagram: |
+      <svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+        <line x1="35" y1="10" x2="35" y2="105" stroke="#475569"/>
+        <line x1="35" y1="105" x2="300" y2="105" stroke="#475569"/>
+        <text x="2" y="60" fill="#475569">error</text>
+        <text x="150" y="125" fill="#475569">training set size</text>
+        <path d="M50,100 C90,80 160,70 290,66" fill="none" stroke="#3b82f6" stroke-width="2"/>
+        <path d="M50,20 C90,40 160,55 290,60" fill="none" stroke="#ef4444" stroke-width="2"/>
+        <text x="250" y="58" fill="#3b82f6">val</text>
+        <text x="250" y="74" fill="#ef4444">train</text>
+      </svg>
+    tags: [learning-curves, bias-variance]
+
+  - topic: "Bias/Variance"
+    front: "Decompose generalization error into bias, variance, and irreducible error."
+    back: |
+      - **Bias** — error from wrong assumptions (too-simple model) → **underfitting**.
+      - **Variance** — sensitivity to small fluctuations in training data (too-complex model) → **overfitting**.
+      - **Irreducible error** — noise in the data itself; reduce only by cleaning data.
+
+      Increasing model complexity **raises variance, lowers bias** (and vice-versa) — the **bias/variance tradeoff**.
+    tags: [bias-variance]
+
+  - topic: "Regularized Linear Models"
+    front: "Ridge, Lasso, Elastic Net — give each penalty and key behavior."
+    back: |
+      Regularization constrains weights to reduce overfitting (always **scale data** first).
+      - **Ridge (ℓ2):** adds \\(\\alpha\\sum\\theta_i^2\\) → shrinks weights smoothly toward 0.
+      - **Lasso (ℓ1):** adds \\(\\alpha\\sum|\\theta_i|\\) → drives some weights **exactly to 0** ⇒ automatic **feature selection** (sparse model).
+      - **Elastic Net:** mix of both, ratio **r**: \\(r\\) ℓ1 + \\((1-r)\\) ℓ2; preferred over plain Lasso when features are correlated or n > m.
+    code: |
+      from sklearn.linear_model import Ridge, Lasso, ElasticNet
+      Ridge(alpha=1.0).fit(X, y)
+      Lasso(alpha=0.1).fit(X, y)
+      ElasticNet(alpha=0.1, l1_ratio=0.5).fit(X, y)
+    tags: [ridge, lasso, elastic-net]
+
+  - topic: "Early Stopping"
+    front: "What is early stopping as a form of regularization?"
+    back: |
+      During iterative training (e.g. GD), **stop as soon as the validation error stops decreasing** (and starts rising). It prevents the model from continuing to fit noise — a simple, very effective regularizer. In practice, keep a rolling best model and roll back to it.
+    code: |
+      from copy import deepcopy
+      best_val, best_model = float("inf"), None
+      for epoch in range(1000):
+          sgd.partial_fit(X_train, y_train)
+          val = mean_squared_error(y_val, sgd.predict(X_val))
+          if val < best_val: best_val, best_model = val, deepcopy(sgd)
+    tags: [early-stopping]
+
+  - topic: "Logistic Regression"
+    front: "How does Logistic Regression classify? Give the sigmoid and decision rule."
+    back: |
+      It outputs the **probability** an instance is positive by passing the linear score through the **logistic (sigmoid)** function:
+      \\[ \\hat{p} = \\sigma(\\theta^\\top x), \\quad \\sigma(t) = \\frac{1}{1+e^{-t}} \\]
+      Predict **1 if \\(\\hat{p} \\ge 0.5\\)** (i.e. \\(\\theta^\\top x \\ge 0\\)), else 0. Trained by minimizing the **log loss** (cross-entropy), which is convex.
+    code: |
+      from sklearn.linear_model import LogisticRegression
+      log_reg = LogisticRegression(C=10).fit(X, y)   # C = 1/alpha (inverse reg.)
+      log_reg.predict_proba(X_new)
+    tags: [logistic-regression, sigmoid]
+
+  - topic: "Logistic Regression"
+    front: "What is the log loss (cross-entropy) cost for logistic regression?"
+    back: |
+      \\[ J(\\theta) = -\\frac{1}{m}\\sum_{i=1}^{m}\\Big[ y^{(i)}\\log\\hat{p}^{(i)} + (1-y^{(i)})\\log\\big(1-\\hat{p}^{(i)}\\big)\\Big] \\]
+      It heavily penalizes confident wrong predictions, is **convex** (GD finds the global min), and has no closed-form solution.
+    tags: [log-loss, cross-entropy]
+
+  - topic: "Softmax Regression"
+    front: "How does Softmax (multinomial logistic) regression handle multiple classes?"
+    back: |
+      Compute a score \\(s_k(x)=\\theta_k^\\top x\\) per class, then normalize with **softmax** into probabilities:
+      \\[ \\hat{p}_k = \\frac{\\exp(s_k(x))}{\\sum_{j}\\exp(s_j(x))} \\]
+      Predict the **argmax** class. Trained by minimizing **cross-entropy** loss. It predicts one class at a time (**mutually exclusive**), so don't use it for multilabel.
+    code: |
+      LogisticRegression(multi_class="multinomial", C=10).fit(X, y)
+    tags: [softmax, multinomial]
+
+  - topic: "Exercises"
+    front: "Which training algorithm fits a Linear Regression with millions of features, and which GD variant won't actually converge to the minimum? (Ch.4)"
+    back: |
+      With **millions of features** the Normal Equation / SVD are infeasible (they scale ~\\(O(n^2)\\)–\\(O(n^3)\\) in features) — use a **Gradient Descent** variant (Batch, Mini-batch, or SGD). **Stochastic** and **Mini-batch** GD don't settle exactly at the minimum; they bounce around it unless you **gradually reduce the learning rate** (learning schedule).
+    tags: [exercise]
+
+  - topic: "Gradient Descent"
+    front: "Why must features be scaled before Gradient Descent, geometrically?"
+    back: |
+      With features on different scales, the cost surface is an **elongated bowl**; GD zig-zags slowly down the narrow valley. Scaling makes it a **rounder bowl**, so GD heads almost straight to the minimum and converges far faster. The Normal Equation/SVD don't need scaling.
+    tags: [scaling, gradient-descent]
+
+  - topic: "Learning Schedule"
+    front: "What is a learning schedule, and why does SGD need one?"
+    back: |
+      SGD's gradient is noisy, so a fixed learning rate makes it bounce around the optimum forever. A **learning schedule** gradually **reduces** the rate — large early (escape local minima, move fast), small later (settle near the optimum). Too-fast decay gets stuck; too-slow wastes time / lands in a bad spot.
+    tags: [learning-schedule, sgd]
+
+  - topic: "Polynomial Regression"
+    front: "How do you detect that a Polynomial Regression degree is overfitting?"
+    back: |
+      Use **learning curves** or **cross-validation**: if training error is low but **validation error is much higher**, the high-degree polynomial is overfitting. A high-degree poly hugs the training points and oscillates wildly between them. Lower the degree or add regularization.
+    tags: [polynomial, overfitting]
+
+  - topic: "Ridge"
+    front: "Why must you scale data before Ridge/Lasso/Elastic Net, and what does α control?"
+    back: |
+      ℓ1/ℓ2 penalties act on weight **magnitudes**, which depend on feature **scale** — unscaled features get penalized unevenly. Always `StandardScaler` first. **α** sets regularization strength: α=0 → plain Linear Regression; large α → all weights shrink toward 0 (flatter, higher-bias model).
+    tags: [ridge, regularization, alpha]
+
+  - topic: "Lasso"
+    front: "Why does Lasso (ℓ1) produce sparse models while Ridge (ℓ2) doesn't?"
+    back: |
+      ℓ1's diamond-shaped constraint has **corners on the axes**, so the optimum often lands where some weights are **exactly 0** → automatic feature selection. ℓ2's circular constraint shrinks weights smoothly but rarely to exactly 0. Use **Elastic Net** when several features are correlated (Lasso may pick one arbitrarily).
+    tags: [lasso, sparsity]
+
+  - topic: "Softmax"
+    front: "Write the cross-entropy cost minimized by Softmax Regression."
+    back: |
+      \\[ J(\\Theta) = -\\frac{1}{m}\\sum_{i=1}^{m}\\sum_{k=1}^{K} y_k^{(i)} \\log\\big(\\hat{p}_k^{(i)}\\big) \\]
+      where \\(y_k^{(i)}=1\\) iff instance i's class is k. It penalizes low predicted probability on the true class; gradient descent minimizes it. For K=2 it reduces to logistic regression's log loss.
+    tags: [softmax, cross-entropy]
+
+  - topic: "Decision Boundary"
+    front: "What does Logistic Regression's decision boundary look like, and how does C affect it?"
+    back: |
+      The boundary is where \\(\\hat{p}=0.5\\) i.e. \\(\\theta^\\top x = 0\\) — a **linear** boundary (a line/hyperplane). The hyperparameter **C = 1/α** controls regularization: **small C** = strong regularization (smoother, possibly underfit); **large C** = weak regularization (can overfit).
+    tags: [decision-boundary, logistic-regression]

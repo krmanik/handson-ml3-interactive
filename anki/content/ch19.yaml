@@ -1,0 +1,124 @@
+chapter: "19"
+title: "Reinforcement Learning"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "RL Basics"
+    front: "Define the core RL elements: agent, environment, action, reward, policy."
+    back: |
+      An **agent** observes the **environment's state**, takes an **action**, and receives a **reward** (and a new state). Its goal is to learn a **policy** \\(\\pi\\) — a mapping from states to actions — that maximizes **expected cumulative reward** over time. Learning is by **trial and error**; rewards may be sparse and delayed.
+    tags: [agent, policy, reward]
+
+  - topic: "Policy Search"
+    front: "What is a policy, and what is policy search?"
+    back: |
+      A **policy** is the agent's strategy (state → action); it can be **deterministic** or **stochastic**. **Policy search** directly looks for good policy parameters — e.g. brute force, **genetic algorithms**, or following the **policy gradient**. The challenge is **credit assignment**: which past actions deserve credit for a later reward?
+    tags: [policy, policy-search, credit-assignment]
+
+  - topic: "Gym / Environments"
+    front: "What does the Gymnasium (OpenAI Gym) library provide?"
+    back: |
+      A standard API of simulated RL **environments** (CartPole, Atari, MuJoCo...). Core loop: `reset()` returns the initial observation; `step(action)` returns **(observation, reward, terminated, truncated, info)**. It standardizes how agents interact with environments.
+    code: |
+      import gymnasium as gym
+      env = gym.make("CartPole-v1")
+      obs, info = env.reset(seed=42)
+      obs, reward, terminated, truncated, info = env.step(action)
+    tags: [gym, environment]
+
+  - topic: "Policy Gradients"
+    front: "How does the REINFORCE / policy gradient algorithm work?"
+    back: |
+      Parameterize the policy with a neural net outputting action probabilities. Play episodes, compute each action's **return** (discounted future reward), then nudge the parameters to make actions that led to **high returns more likely** and bad ones less likely — gradient **ascent** on expected reward. Discount factor \\(\\gamma\\) weights future rewards.
+    tags: [policy-gradient, reinforce, discount]
+
+  - topic: "Markov Decision Process"
+    front: "What is a Markov Decision Process (MDP), and the role of the discount factor?"
+    back: |
+      An MDP = states, actions, **transition probabilities**, and **rewards**, with the **Markov property** (next state depends only on current state and action). The agent maximizes expected **discounted return** \\(\\sum_t \\gamma^t r_t\\); the **discount factor** \\(\\gamma \\in [0,1)\\) trades off immediate vs future rewards (low γ = myopic, high γ = far-sighted).
+    tags: [mdp, markov, discount]
+
+  - topic: "Value Iteration & Q-Values"
+    front: "Define the optimal Q-value and the Bellman optimality update."
+    back: |
+      \\(Q^*(s,a)\\) = expected discounted return for taking action a in state s, then acting optimally. Bellman optimality:
+      \\[ Q^*(s,a) = \\sum_{s'} T(s,a,s')\\Big[R(s,a,s') + \\gamma \\max_{a'} Q^*(s',a')\\Big] \\]
+      The optimal policy is \\(\\pi^*(s) = \\arg\\max_a Q^*(s,a)\\). **Value/Q-value iteration** solves this when the MDP is fully known.
+    tags: [q-value, bellman, value-iteration]
+
+  - topic: "Q-Learning"
+    front: "What is Q-Learning, and why is it 'model-free' and 'off-policy'?"
+    back: |
+      **Q-Learning** estimates \\(Q^*\\) from experience **without knowing** transitions/rewards (**model-free**) via the update:
+      \\[ Q(s,a) \\leftarrow Q(s,a) + \\alpha\\big[r + \\gamma\\max_{a'}Q(s',a') - Q(s,a)\\big] \\]
+      It's **off-policy**: it learns the optimal Q while the agent **explores** (e.g. ε-greedy). Needs an **exploration/exploitation** balance to visit enough states.
+    tags: [q-learning, off-policy, exploration]
+
+  - topic: "Deep Q-Networks"
+    front: "What is a DQN, and which tricks make it stable?"
+    back: |
+      A **Deep Q-Network** approximates \\(Q(s,a)\\) with a neural net for large/continuous state spaces. Stabilizing tricks:
+      - **Experience replay** — store transitions, train on random minibatches (breaks correlation).
+      - **Target network** — a periodically-updated copy provides stable TD targets.
+      - **Double DQN, Dueling DQN, Prioritized replay** — further improvements.
+    tags: [dqn, experience-replay, target-network]
+
+  - topic: "Advanced RL"
+    front: "Name modern policy/actor-critic algorithms and libraries."
+    back: |
+      - **Actor-Critic** — combine a policy (actor) with a value estimator (critic).
+      - **A2C/A3C**, **DDPG/TD3/SAC** (continuous control), **PPO** (robust, widely used, e.g. RLHF).
+
+      Libraries: **Stable-Baselines3**, **TF-Agents**. PPO is the common default for its stability and simplicity.
+    tags: [actor-critic, ppo, sac]
+
+  - topic: "Exercises"
+    front: "Explain the exploration/exploitation dilemma and the credit assignment problem. (Ch.19)"
+    back: |
+      **Exploration vs exploitation:** the agent must **exploit** known rewarding actions yet **explore** new ones to discover possibly better strategies — too little exploration locks in suboptimal behavior (ε-greedy balances this). **Credit assignment:** when reward is **delayed**, it's hard to know **which earlier actions** caused it; discounted returns and value functions distribute credit across the actions that led to the reward.
+    tags: [exercise, exploration]
+
+  - topic: "Reward & Return"
+    front: "Define the return and explain why future rewards are discounted."
+    back: |
+      The **return** at time t is the discounted sum of future rewards:
+      \\[ G_t = \\sum_{k=0}^{\\infty} \\gamma^k\\, r_{t+k} \\]
+      Discounting (\\(0\\le\\gamma<1\\)) keeps the sum **finite**, encodes a preference for **sooner** rewards, and reduces variance. γ near 1 = far-sighted; near 0 = greedy/myopic.
+    tags: [return, discount]
+
+  - topic: "Credit Assignment"
+    front: "What is the credit assignment problem and how do action advantages help?"
+    back: |
+      When reward is **delayed**, it's unclear which earlier actions caused it. Policy gradients address this by weighting each action by its **return** (or **advantage** = how much better than average it did). Subtracting a **baseline** (a value estimate) gives the advantage, **reducing variance** without bias.
+    tags: [credit-assignment, advantage, baseline]
+
+  - topic: "TD Learning"
+    front: "What is Temporal Difference (TD) learning?"
+    back: |
+      TD learns value estimates from **incomplete episodes** by bootstrapping: update toward the **observed reward + discounted estimate of the next state** rather than waiting for the final return.
+      \\[ V(s) \\leftarrow V(s) + \\alpha\\big[r + \\gamma V(s') - V(s)\\big] \\]
+      The bracket is the **TD error**. Q-Learning is TD applied to action-values.
+    tags: [td-learning, bootstrapping]
+
+  - topic: "Exploration Strategies"
+    front: "ε-greedy vs other exploration strategies?"
+    back: |
+      - **ε-greedy** — act randomly with probability ε, else greedily; decay ε over time.
+      - **Optimistic initialization** — start with high Q so unseen actions get tried.
+      - **Boltzmann/softmax** — sample actions by their Q-values.
+      - **UCB / curiosity** — bonus for uncertain or novel states.
+    tags: [exploration, epsilon-greedy]
+
+  - topic: "DQN Improvements"
+    front: "What do Double DQN, Dueling DQN, and Prioritized Replay each fix?"
+    back: |
+      - **Double DQN** — uses the online net to **select** and the target net to **evaluate** the max action, reducing Q-value **overestimation**.
+      - **Dueling DQN** — splits the head into **state-value** + **advantage** streams for better value estimates.
+      - **Prioritized Experience Replay** — samples high-TD-error transitions more often → faster learning.
+    tags: [double-dqn, dueling, per]
+
+  - topic: "Policy Gradient Theorem"
+    front: "State the REINFORCE gradient estimator."
+    back: |
+      \\[ \\nabla_\\theta J(\\theta) = \\mathbb{E}\\Big[\\sum_t \\nabla_\\theta \\log \\pi_\\theta(a_t\\mid s_t)\; G_t\\Big] \\]
+      Increase the log-probability of actions weighted by the **return** they led to. High variance; reduce it with a **baseline/advantage** and many episodes. Actor-critic replaces \\(G_t\\) with a learned critic's estimate.
+    tags: [reinforce, policy-gradient]

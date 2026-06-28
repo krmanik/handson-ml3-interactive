@@ -1,0 +1,137 @@
+chapter: "08"
+title: "Unsupervised Learning Techniques"
+part: "I. The Fundamentals of Machine Learning"
+cards:
+  - topic: "Clustering"
+    front: "What is clustering, and name common applications."
+    back: |
+      Grouping similar instances into **clusters** without labels. Applications: **customer segmentation**, **recommender systems**, **anomaly detection**, **semi-supervised learning** (label-propagation), **search by similarity**, **image segmentation**, and **dimensionality reduction** (represent each instance by its affinities to clusters).
+    tags: [clustering]
+
+  - topic: "K-Means"
+    front: "How does the K-Means algorithm work, and what does it minimize?"
+    back: |
+      Pick **k**; randomly place k **centroids**; then iterate: (1) **assign** each instance to its nearest centroid, (2) **update** each centroid to the mean of its instances — until assignments stop changing. It minimizes the total **inertia** (sum of squared distances of instances to their centroid). Guaranteed to converge but only to a **local** optimum.
+    code: |
+      from sklearn.cluster import KMeans
+      km = KMeans(n_clusters=5, n_init=10, random_state=42)
+      labels = km.fit_predict(X)        # km.cluster_centers_, km.inertia_
+    tags: [kmeans, inertia]
+
+  - topic: "K-Means"
+    front: "Why use K-Means++ and multiple initializations? What does `n_init` do?"
+    back: |
+      K-Means is sensitive to centroid **initialization** (can land in a bad local optimum). **K-Means++** seeds centroids far apart, greatly improving results (scikit-learn's default). `n_init` runs the whole algorithm several times with different seeds and keeps the run with **lowest inertia**.
+    tags: [kmeans++, initialization]
+
+  - topic: "K-Means"
+    front: "How do you choose the number of clusters k?"
+    back: |
+      - **Inertia / elbow** — plot inertia vs k; pick the **elbow** where it stops dropping sharply (crude).
+      - **Silhouette score** — mean silhouette coefficient \\((b-a)/\\max(a,b)\\), where a = mean intra-cluster distance, b = mean nearest-cluster distance; ranges [−1, 1], higher is better. A **silhouette diagram** per cluster is even more informative.
+    code: |
+      from sklearn.metrics import silhouette_score
+      silhouette_score(X, km.labels_)
+    tags: [k-selection, silhouette]
+
+  - topic: "K-Means limits"
+    front: "What are K-Means's limitations?"
+    back: |
+      - Must specify **k** in advance.
+      - Sensitive to **initialization** and to **outliers**.
+      - Assumes **spherical, similar-sized, similar-density** clusters — fails on elongated/irregular shapes.
+      - You should **scale features** first.
+
+      For non-spherical clusters use Gaussian Mixtures or DBSCAN.
+    tags: [limitations]
+
+  - topic: "DBSCAN"
+    front: "How does DBSCAN define clusters? Its strengths and weaknesses."
+    back: |
+      Density-based: a **core instance** has ≥ `min_samples` neighbors within distance **ε** (`eps`); cores within ε chain into a cluster; non-core, non-reachable points are **anomalies** (label −1).
+      **Pros:** finds **arbitrary shapes**, no need to set k, robust to outliers. **Cons:** struggles with **varying densities**; sensitive to `eps`; no native `predict` (use a classifier on the labels for new points).
+    code: |
+      from sklearn.cluster import DBSCAN
+      db = DBSCAN(eps=0.2, min_samples=5).fit(X)   # db.labels_ (-1 = noise)
+    tags: [dbscan, density]
+
+  - topic: "Gaussian Mixtures"
+    front: "What is a Gaussian Mixture Model (GMM) and how is it trained?"
+    back: |
+      A **generative**, probabilistic model assuming data come from a mixture of k **Gaussian** distributions with unknown parameters. Trained with **Expectation-Maximization (EM)**: E-step assigns soft **responsibilities** of each cluster for each instance; M-step updates each Gaussian's weight, mean, and **covariance**. It's **soft clustering** and can model **ellipsoidal** clusters of different sizes/orientations.
+    code: |
+      from sklearn.mixture import GaussianMixture
+      gm = GaussianMixture(n_components=3, n_init=10).fit(X)
+      gm.predict(X); gm.predict_proba(X)        # hard / soft assignment
+    tags: [gmm, em]
+
+  - topic: "Gaussian Mixtures"
+    front: "How do you use a GMM for anomaly detection and to pick the number of components?"
+    back: |
+      **Anomaly detection:** instances in **low-density** regions (below a chosen `score_samples` percentile) are anomalies. **Choosing k:** minimize a **theoretical information criterion** — **BIC** or **AIC** — which reward fit and penalize parameters. A **Bayesian Gaussian Mixture** can even drive unnecessary components' weights to ~0 automatically.
+    code: |
+      gm.bic(X); gm.aic(X)
+      densities = gm.score_samples(X)
+      anomalies = X[densities < np.percentile(densities, 2)]
+    tags: [anomaly, bic, aic]
+
+  - topic: "Other algorithms"
+    front: "Name other clustering algorithms covered and their niche."
+    back: |
+      - **Agglomerative (hierarchical)** — bottom-up merging; yields a dendrogram, any number of clusters.
+      - **BIRCH** — for very large datasets; builds a compact tree in one pass.
+      - **Mean-Shift / Affinity Propagation** — find clusters without specifying k (don't scale to large n).
+      - **Spectral clustering** — uses a similarity-matrix embedding to find non-convex clusters.
+    tags: [agglomerative, birch, spectral]
+
+  - topic: "Exercises"
+    front: "How can clustering help a supervised task, and what is label propagation? (Ch.8)"
+    back: |
+      Clustering enables **semi-supervised learning** when labels are scarce: cluster the data, manually label one **representative** instance per cluster, then **propagate** that label to the rest of the cluster (label propagation). This gives a large labeled set cheaply and often boosts a classifier's accuracy dramatically.
+    tags: [exercise, semi-supervised]
+
+  - topic: "K-Means Speedups"
+    front: "What is Mini-Batch K-Means, and when use it?"
+    back: |
+      `MiniBatchKMeans` updates centroids using **mini-batches** instead of the full dataset each iteration → much **faster** and supports data that doesn't fit in memory (or streaming). Slightly higher inertia (worse clusters) than full K-Means, but a great speed/quality tradeoff on large data.
+    code: |
+      from sklearn.cluster import MiniBatchKMeans
+      MiniBatchKMeans(n_clusters=5, batch_size=1024).fit(X)
+    tags: [minibatch-kmeans]
+
+  - topic: "Clustering for Preprocessing"
+    front: "How can clustering act as a preprocessing / feature-engineering step?"
+    back: |
+      Replace features with **distances/affinities to cluster centroids** (K-Means as a nonlinear feature map), then train a supervised model on those — often boosts accuracy. Tune the number of clusters as a hyperparameter via cross-validation in a pipeline (it's not an unsupervised metric here, but task performance).
+    code: |
+      from sklearn.pipeline import make_pipeline
+      make_pipeline(KMeans(n_clusters=50), LogisticRegression()).fit(X, y)
+    tags: [preprocessing, kmeans]
+
+  - topic: "Image Segmentation"
+    front: "How does K-Means do color segmentation of an image?"
+    back: |
+      Reshape the image to a list of RGB pixels, run **K-Means** with k colors, then replace each pixel with its **centroid color** → a k-color segmented image (color quantization). Few clusters merge similar colors into regions; it's segmentation by color, not by object semantics.
+    tags: [segmentation, color-quantization]
+
+  - topic: "GMM Covariance Types"
+    front: "What do GMM covariance_type options control?"
+    back: |
+      `covariance_type` constrains each cluster's shape:
+      - **full** — any ellipsoid, any orientation (most flexible).
+      - **tied** — all clusters share one covariance.
+      - **diag** — axis-aligned ellipsoids.
+      - **spherical** — circular, like soft K-Means.
+
+      Simpler types have fewer parameters → faster, less overfitting on small data.
+    tags: [gmm, covariance]
+
+  - topic: "Bayesian GMM"
+    front: "How does a Bayesian Gaussian Mixture choose the number of clusters automatically?"
+    back: |
+      `BayesianGaussianMixture` is given an **upper bound** on components and, via a prior, drives the **weights** of unnecessary clusters toward **zero** during fitting — effectively selecting the active number of clusters itself, so you don't have to search k with BIC/AIC.
+    code: |
+      from sklearn.mixture import BayesianGaussianMixture
+      bgm = BayesianGaussianMixture(n_components=10, n_init=10).fit(X)
+      bgm.weights_.round(2)        # unused clusters ≈ 0
+    tags: [bayesian-gmm, model-selection]

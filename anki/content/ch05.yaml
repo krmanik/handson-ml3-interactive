@@ -1,0 +1,105 @@
+chapter: "05"
+title: "Decision Trees"
+part: "I. The Fundamentals of Machine Learning"
+cards:
+  - topic: "Training & Visualizing"
+    front: "How does a Decision Tree make a prediction, and why are they called a 'white box' model?"
+    back: |
+      Starting at the **root**, at each node it tests one feature against a threshold and moves left/right until reaching a **leaf**, whose majority class (or mean value) is the prediction. They're **white box** / interpretable — you can read the exact decision path. They need **little data prep** (no feature scaling/centering required).
+    code: |
+      from sklearn.tree import DecisionTreeClassifier, export_graphviz
+      tree = DecisionTreeClassifier(max_depth=2, random_state=42).fit(X, y)
+      tree.predict_proba(X_new)   # class ratios in the reached leaf
+    tags: [decision-tree, white-box]
+
+  - topic: "Gini & Entropy"
+    front: "Define a node's Gini impurity and entropy. How do they differ in practice?"
+    back: |
+      For node with class ratios \\(p_{i,k}\\):
+      \\[ G_i = 1 - \\sum_{k=1}^{n} p_{i,k}^2, \\qquad H_i = -\\!\\!\\sum_{p_{i,k}\\neq 0}\\! p_{i,k}\\log_2 p_{i,k} \\]
+      Both measure node impurity (0 = pure). They usually give **similar trees**; **Gini** is slightly faster (default). Entropy tends to produce slightly more **balanced** trees.
+    tags: [gini, entropy, impurity]
+
+  - topic: "CART Algorithm"
+    front: "How does the CART training algorithm grow a tree? What does it minimize at each split?"
+    back: |
+      **CART** (Classification And Regression Tree) splits each node into **two** children using the feature **k** and threshold **t_k** that minimize the **weighted child impurity**:
+      \\[ J(k,t_k) = \\frac{m_{left}}{m}G_{left} + \\frac{m_{right}}{m}G_{right} \\]
+      It's **greedy** (locally optimal splits, not globally optimal — finding the optimal tree is NP-complete) and recurses until `max_depth` or no impurity-reducing split remains.
+    tags: [cart, greedy]
+
+  - topic: "Complexity"
+    front: "Prediction vs training computational complexity of a Decision Tree."
+    back: |
+      - **Prediction:** traverse roughly **O(log₂ m)** nodes (balanced tree), independent of the number of features → very fast.
+      - **Training:** compares all features on all samples at each node → about **O(n × m log m)**.
+    tags: [complexity]
+
+  - topic: "Regularization"
+    front: "Why do Decision Trees overfit, and which hyperparameters regularize them?"
+    back: |
+      Trees are **nonparametric** — unconstrained, they grow until they perfectly fit (overfit) the data. Regularize by **restricting freedom**:
+      - `max_depth` (most important)
+      - `min_samples_split`, `min_samples_leaf`, `min_weight_fraction_leaf`
+      - `max_leaf_nodes`, `max_features`
+
+      Increasing `min_*` or decreasing `max_*` regularizes the model. (Pruning is an alternative.)
+    tags: [regularization, overfitting]
+
+  - topic: "Regression Trees"
+    front: "How do regression trees differ from classification trees?"
+    back: |
+      Each leaf predicts the **average target value** of its training instances; CART splits to minimize **MSE** instead of impurity:
+      \\[ J(k,t_k) = \\frac{m_{left}}{m}\\text{MSE}_{left} + \\frac{m_{right}}{m}\\text{MSE}_{right} \\]
+      They also overfit badly without regularization.
+    code: |
+      from sklearn.tree import DecisionTreeRegressor
+      DecisionTreeRegressor(max_depth=3).fit(X, y)
+    tags: [regression-tree]
+
+  - topic: "Instability"
+    front: "What are the main weaknesses (instability) of Decision Trees?"
+    back: |
+      - They prefer **orthogonal (axis-aligned) decision boundaries**, so they're sensitive to data **rotation** (PCA can help).
+      - **High variance:** small changes in data (or even retraining with a different random state) can yield a very different tree.
+
+      Averaging many trees (**Random Forests**) dramatically reduces this variance.
+    tags: [instability, variance]
+
+  - topic: "Exercises"
+    front: "Approx. depth of a tree trained (unrestricted) on 1M instances, and does scaling features help? (Ch.5)"
+    back: |
+      Depth ≈ **log₂(10⁶) ≈ 20** for a roughly balanced binary tree (a bit more in practice since trees aren't perfectly balanced). Decision Trees **don't require feature scaling or centering** — it makes no difference to them.
+    tags: [exercise]
+
+  - topic: "White Box vs Black Box"
+    front: "Why are Decision Trees 'white box' models, and what's an example of a 'black box'?"
+    back: |
+      **White box** = decisions are easy to interpret; you can trace the exact rule path that led to a prediction. Decision Trees (and linear models) are white box. **Black box** models — Random Forests, neural networks — make great predictions but it's hard to explain *why* in simple terms (though tools like SHAP help).
+    tags: [interpretability]
+
+  - topic: "Predicting Probabilities"
+    front: "How does a Decision Tree estimate class probabilities?"
+    back: |
+      It routes the instance to a **leaf**, then returns the **fraction** of training instances of each class in that leaf as the probability. So every instance reaching the same leaf gets identical probabilities — the tree can't distinguish within a leaf.
+    code: |
+      tree.predict_proba([[5, 1.5]])     # e.g. [[0.0, 0.907, 0.093]]
+    tags: [probabilities]
+
+  - topic: "Regularization"
+    front: "What does min_samples_leaf do, and why does increasing it reduce overfitting?"
+    back: |
+      `min_samples_leaf` forces every leaf to hold at least that many training instances. Higher values prevent the tree from carving tiny leaves that memorize noise → smoother decision regions, less overfitting (more bias, less variance). It's one of the most effective regularization knobs alongside `max_depth`.
+    tags: [regularization, min-samples-leaf]
+
+  - topic: "Sensitivity to Rotation"
+    front: "Why are Decision Trees sensitive to data rotation, and what helps?"
+    back: |
+      CART makes **axis-aligned** splits, so a simple linearly-separable dataset becomes hard to fit if it's **rotated 45°** — the tree needs many staircase splits. Applying **PCA** to align the data with its principal axes before training often yields a simpler, better tree.
+    tags: [rotation, pca]
+
+  - topic: "High Variance"
+    front: "Demonstrate Decision Trees' high variance — what changes the tree?"
+    back: |
+      Removing a single instance, or just re-training with a different `random_state` (scikit-learn picks features randomly at each split), can produce a **very different** tree. This instability is why averaging many trees in a **Random Forest** works so well — it cancels the variance.
+    tags: [variance, instability]

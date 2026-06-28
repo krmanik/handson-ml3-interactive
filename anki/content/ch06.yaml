@@ -1,0 +1,154 @@
+chapter: "06"
+title: "Ensemble Learning and Random Forests"
+part: "I. The Fundamentals of Machine Learning"
+cards:
+  - topic: "Voting Classifiers"
+    front: "What is a voting classifier? Hard vs soft voting, and why does the ensemble beat its members?"
+    back: |
+      Aggregate predictions of several **diverse** classifiers.
+      - **Hard voting** — predict the **majority class**.
+      - **Soft voting** — average predicted **probabilities**, predict the argmax; usually better (weights confident votes) but needs `predict_proba`.
+
+      *Wisdom of the crowd:* if predictors are **independent and better than random**, majority voting drives accuracy up (law of large numbers). Works best when models make **uncorrelated errors**.
+    code: |
+      from sklearn.ensemble import VotingClassifier
+      VotingClassifier(estimators=[("lr",lr),("rf",rf),("svc",svc)],
+                       voting="soft").fit(X, y)
+    tags: [voting, ensemble]
+
+  - topic: "Bagging & Pasting"
+    front: "Bagging vs pasting — define, and what is the out-of-bag (OOB) evaluation?"
+    back: |
+      Train the **same** algorithm on different **random subsets** of the training set, then aggregate (mode/mean).
+      - **Bagging** = sampling **with** replacement (bootstrap).
+      - **Pasting** = sampling **without** replacement.
+
+      With bagging, each predictor sees ~63% of instances; the unseen ~37% are **out-of-bag** and can serve as a free validation set (`oob_score=True`). Bagging adds bias slightly but **reduces variance**, and predictors can train in **parallel**.
+    code: |
+      from sklearn.ensemble import BaggingClassifier
+      BaggingClassifier(DecisionTreeClassifier(), n_estimators=500,
+          max_samples=100, oob_score=True, n_jobs=-1).fit(X, y)
+    tags: [bagging, pasting, oob]
+
+  - topic: "Random Forests"
+    front: "What makes a Random Forest, and what extra randomness does it add over plain bagging of trees?"
+    back: |
+      A Random Forest = **bagging ensemble of Decision Trees**. Extra randomness: when splitting a node it searches for the best split among a **random subset of features** (not all), increasing tree diversity → trades a bit more bias for **lower variance** and a better overall model.
+    code: |
+      from sklearn.ensemble import RandomForestClassifier
+      RandomForestClassifier(n_estimators=500, max_leaf_nodes=16,
+                             n_jobs=-1).fit(X, y)
+    tags: [random-forest]
+
+  - topic: "Extra-Trees & Importance"
+    front: "What are Extra-Trees, and how do Random Forests measure feature importance?"
+    back: |
+      **Extra-Trees (Extremely Randomized Trees)** also use **random thresholds** for each feature instead of searching the best — faster to train, more bias, less variance.
+      **Feature importance:** averaged over all trees, how much each feature **reduces impurity** (weighted by samples reaching the node). A fast, convenient way to do feature selection.
+    code: |
+      rf.feature_importances_
+    tags: [extra-trees, feature-importance]
+
+  - topic: "Boosting"
+    front: "What is boosting, and how does AdaBoost work?"
+    back: |
+      **Boosting** trains predictors **sequentially**, each correcting its predecessor.
+      **AdaBoost:** train a weak learner, then **increase the weights** of the misclassified instances so the next learner focuses on the hard cases; combine learners weighted by their accuracy. Because it's sequential it **can't be parallelized** well, so it scales worse than bagging.
+    code: |
+      from sklearn.ensemble import AdaBoostClassifier
+      AdaBoostClassifier(DecisionTreeClassifier(max_depth=1),
+          n_estimators=200, learning_rate=0.5).fit(X, y)
+    tags: [boosting, adaboost]
+
+  - topic: "Gradient Boosting"
+    front: "How does Gradient Boosting differ from AdaBoost? What does `learning_rate` do?"
+    back: |
+      Instead of reweighting instances, each new predictor is fit to the **residual errors** (the gradient of the loss) of the current ensemble; predictions are the sum of all trees.
+      **`learning_rate`** scales each tree's contribution — a **low** rate needs **more trees** but generalizes better (**shrinkage** regularization). Use **early stopping** to pick `n_estimators`.
+    code: |
+      from sklearn.ensemble import GradientBoostingRegressor
+      GradientBoostingRegressor(max_depth=2, n_estimators=3,
+          learning_rate=1.0).fit(X, y)
+    tags: [gradient-boosting, shrinkage]
+
+  - topic: "Gradient Boosting"
+    front: "Why prefer HistGradientBoosting / XGBoost for large datasets?"
+    back: |
+      **Histogram-based** gradient boosting (`HistGradientBoostingRegressor`, XGBoost, LightGBM) **bins** continuous features into a few hundred buckets, so split-finding is dramatically faster and scales to large datasets — with built-in support for early stopping, missing values, and categorical features. Often the top performer on tabular data.
+    code: |
+      from sklearn.ensemble import HistGradientBoostingClassifier
+      HistGradientBoostingClassifier().fit(X, y)
+    tags: [histogram, xgboost]
+
+  - topic: "Stacking"
+    front: "What is stacking (stacked generalization)?"
+    back: |
+      Instead of a fixed aggregation rule, train a model — the **blender / meta-learner** — to combine the base predictors' outputs. Base models predict on a held-out set; those predictions become the blender's training features (its target is the true label). Scikit-learn's `StackingClassifier` uses cross-validation internally to generate clean blender training data.
+    code: |
+      from sklearn.ensemble import StackingClassifier
+      StackingClassifier(estimators=[("rf",rf),("svc",svc)],
+          final_estimator=LogisticRegression()).fit(X, y)
+    tags: [stacking, blender]
+
+  - topic: "Exercises"
+    front: "Can you speed up bagging by distributing it across servers? What about boosting? (Ch.6)"
+    back: |
+      **Bagging / pasting / Random Forests** — yes, predictors are **independent**, so training parallelizes across cores/servers. **Boosting** is **sequential** (each predictor depends on the previous one), so it **cannot** be parallelized that way. Combining models with **different errors** improves an ensemble most.
+    tags: [exercise]
+
+  - topic: "Wisdom of the Crowd"
+    front: "Why can an ensemble of weak learners be a strong learner? Use the biased-coin analogy."
+    back: |
+      Like flipping 1000 coins that are 51% heads: each flip is barely better than chance, but the **majority** is heads with ~75% probability (law of large numbers). Similarly, many independent classifiers each slightly better than random vote into a strong ensemble — **provided their errors are uncorrelated**. Correlated errors kill the benefit.
+    tags: [ensemble, theory]
+
+  - topic: "Bagging"
+    front: "Why does bagging reduce variance, and how do bias/variance compare to a single tree?"
+    back: |
+      Each predictor trains on a different bootstrap sample, so they make **different errors** that **average out** → lower **variance** with similar bias. A single deep tree has low bias but high variance; bagging many such trees keeps the low bias while slashing variance — usually a better bias/variance tradeoff overall.
+    tags: [bagging, bias-variance]
+
+  - topic: "Random Patches & Subspaces"
+    front: "What are the Random Patches and Random Subspaces methods?"
+    back: |
+      `BaggingClassifier` can sample **features** too (`max_features`, `bootstrap_features`):
+      - **Random Subspaces** — sample features, keep all instances.
+      - **Random Patches** — sample both features and instances.
+
+      Useful for **high-dimensional** data (e.g. images); trades a bit more bias for lower variance.
+    tags: [random-patches, random-subspaces]
+
+  - topic: "AdaBoost"
+    front: "Walk through AdaBoost's weight update intuition."
+    back: |
+      Start with equal instance weights. Train a weak learner, compute its weighted error → derive its **say (α)** in the vote. **Boost** the weights of the misclassified instances so the next learner focuses on them. Repeat. Final prediction = weighted vote of all learners. If it overfits, reduce the number of estimators or regularize the base learner.
+    tags: [adaboost, weights]
+
+  - topic: "Gradient Boosting"
+    front: "How does Gradient Boosting fit residuals? Show the GBRT idea in code."
+    back: |
+      Fit tree 1 to the data; fit tree 2 to tree 1's **residual errors**; fit tree 3 to tree 2's residuals; sum all trees' predictions. Each tree corrects the running ensemble.
+    code: |
+      from sklearn.tree import DecisionTreeRegressor
+      tree1 = DecisionTreeRegressor(max_depth=2).fit(X, y)
+      y2 = y - tree1.predict(X)
+      tree2 = DecisionTreeRegressor(max_depth=2).fit(X, y2)
+      y3 = y2 - tree2.predict(X)
+      tree3 = DecisionTreeRegressor(max_depth=2).fit(X, y3)
+      y_pred = sum(t.predict(X_new) for t in (tree1, tree2, tree3))
+    tags: [gradient-boosting, residuals]
+
+  - topic: "Gradient Boosting"
+    front: "What is stochastic gradient boosting, and how do you early-stop GBRT?"
+    back: |
+      **Stochastic gradient boosting** trains each tree on a random **subsample** (`subsample<1.0`) → faster, more bias, less variance. **Early stopping:** use `n_iter_no_change`/`validation_fraction` (or `warm_start` + a manual loop) to stop adding trees once validation error stops improving — finds the optimal `n_estimators` automatically.
+    code: |
+      GradientBoostingRegressor(n_estimators=500, n_iter_no_change=10,
+          validation_fraction=0.1, learning_rate=0.05)
+    tags: [stochastic-boosting, early-stopping]
+
+  - topic: "Voting"
+    front: "When does soft voting beat hard voting, and what's required?"
+    back: |
+      **Soft voting** averages class **probabilities**, giving more weight to confident, well-calibrated predictions, and usually outperforms hard (majority) voting. Requirement: every classifier must expose `predict_proba` (e.g. set SVC's `probability=True`). Calibrated probabilities matter for it to help.
+    tags: [voting, soft-voting]

@@ -1,0 +1,114 @@
+chapter: "18"
+title: "Autoencoders, GANs, and Diffusion Models"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Autoencoders"
+    front: "What is an autoencoder, and what are the encoder, latent code, and decoder?"
+    back: |
+      A network trained to **reconstruct its input**. The **encoder** compresses input x to a lower-dimensional **latent code (bottleneck)** z; the **decoder** reconstructs \\(\\hat{x}\\) from z. The bottleneck forces it to learn **efficient representations** (like nonlinear PCA). It's **self-supervised** — the target is the input itself.
+    code: |
+      import torch.nn as nn
+      encoder = nn.Sequential(nn.Linear(784,100), nn.ReLU(), nn.Linear(100,30))
+      decoder = nn.Sequential(nn.Linear(30,100), nn.ReLU(), nn.Linear(100,784))
+    tags: [autoencoder, latent]
+
+  - topic: "Autoencoder Types"
+    front: "Name autoencoder variants and their purpose."
+    back: |
+      - **Undercomplete** — bottleneck smaller than input → dimensionality reduction.
+      - **Stacked (deep)** — multiple layers; can tie weights.
+      - **Convolutional** — for images.
+      - **Denoising** — input corrupted with noise, target is the clean version → robust features.
+      - **Sparse** — sparsity penalty on activations.
+
+      Uses: dimensionality reduction, feature learning, **pretraining**, **anomaly detection** (high reconstruction error = anomaly).
+    tags: [denoising, sparse, anomaly]
+
+  - topic: "Variational Autoencoders"
+    front: "How does a VAE differ from a plain autoencoder, and why is it generative?"
+    back: |
+      A **VAE** is **probabilistic + generative**: the encoder outputs a **mean and variance** defining a Gaussian in latent space; z is **sampled** from it (using the **reparameterization trick** so gradients flow). The loss = **reconstruction** + a **KL-divergence** term pulling the latent distribution toward \\(N(0,I)\\). The smooth, regularized latent space lets you **sample new z** and decode to generate novel data.
+    tags: [vae, kl-divergence, reparameterization]
+
+  - topic: "GANs"
+    front: "What is a GAN, and how do the generator and discriminator compete?"
+    back: |
+      A **Generative Adversarial Network** trains two nets against each other:
+      - **Generator** maps random noise → fake samples, trying to fool the discriminator.
+      - **Discriminator** classifies samples as **real or fake**.
+
+      It's a **minimax** game; at equilibrium the generator produces realistic data the discriminator can't distinguish (output ~0.5). They train in alternating steps.
+    diagram: |
+      <svg viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10">
+        <rect x="10" y="30" width="40" height="24" fill="#e0e7ff" stroke="#6366f1"/><text x="30" y="46" text-anchor="middle">noise z</text>
+        <rect x="70" y="28" width="70" height="28" fill="#dbeafe" stroke="#3b82f6"/><text x="105" y="46" text-anchor="middle">Generator</text>
+        <rect x="160" y="30" width="50" height="24" fill="#fef9c3" stroke="#eab308"/><text x="185" y="46" text-anchor="middle">fake</text>
+        <rect x="240" y="28" width="70" height="28" fill="#fee2e2" stroke="#ef4444"/><text x="275" y="46" text-anchor="middle">Discrim.</text>
+        <line x1="50" y1="42" x2="70" y2="42" stroke="#475569"/><line x1="140" y1="42" x2="160" y2="42" stroke="#475569"/><line x1="210" y1="42" x2="240" y2="42" stroke="#475569"/>
+        <text x="275" y="20" text-anchor="middle" fill="#475569">real / fake?</text>
+      </svg>
+    tags: [gan, generator, discriminator]
+
+  - topic: "GANs"
+    front: "What are the main GAN training difficulties, and name advanced variants."
+    back: |
+      Training is **unstable**: **mode collapse** (generator outputs little variety), oscillation, and sensitivity to hyperparameters. Variants/fixes: **DCGAN** (conv architecture guidelines), **Wasserstein GAN (WGAN-GP)** (better loss/gradients), **conditional GAN** (class-controlled output), **StyleGAN** (high-res, controllable synthesis), and **ProGAN** (progressive growing).
+    tags: [mode-collapse, dcgan, wgan, stylegan]
+
+  - topic: "Diffusion Models"
+    front: "How do diffusion models (DDPM) generate data?"
+    back: |
+      Two processes:
+      - **Forward** — gradually add Gaussian **noise** to data over many steps until it's pure noise (fixed, no learning).
+      - **Reverse** — a network learns to **denoise** step by step, predicting the noise to remove, turning random noise back into a sample.
+
+      They produce **high quality and diversity** and train more **stably** than GANs (but generation is slower — many denoising steps).
+    tags: [diffusion, ddpm, denoising]
+
+  - topic: "Diffusion Models"
+    front: "What is latent / Stable Diffusion and classifier-free guidance?"
+    back: |
+      **Latent diffusion (Stable Diffusion)** runs the diffusion process in a compressed **latent space** (via an autoencoder) instead of pixel space → far cheaper, enabling high-res **text-to-image**. **Classifier-free guidance** steers generation toward a text prompt by mixing conditional and unconditional predictions, trading diversity for prompt fidelity.
+    tags: [stable-diffusion, latent, guidance]
+
+  - topic: "Exercises"
+    front: "Autoencoder vs GAN vs diffusion — when would you choose each? (Ch.18)"
+    back: |
+      - **Autoencoders** — dimensionality reduction, denoising, feature learning, anomaly detection (not primarily for sampling, except VAEs).
+      - **GANs** — fast, sharp sample generation, but tricky/unstable training and possible mode collapse.
+      - **Diffusion** — highest-quality, diverse generation with stable training, at the cost of **slow** multi-step sampling. State of the art for image synthesis.
+    tags: [exercise, comparison]
+
+  - topic: "Stacked Autoencoders"
+    front: "What is weight tying in a stacked autoencoder, and why use it?"
+    back: |
+      **Weight tying** makes the decoder reuse the **transpose** of the encoder's weights (\\(W_{dec}=W_{enc}^\\top\\)), roughly **halving** the parameters → faster training and less overfitting. Stacked (deep) autoencoders add symmetric hidden layers around the central bottleneck.
+    tags: [stacked-ae, weight-tying]
+
+  - topic: "Denoising Autoencoders"
+    front: "How does a denoising autoencoder learn robust features?"
+    back: |
+      Corrupt the input (add Gaussian noise or apply dropout) but train the model to reconstruct the **clean original**. To do this it must capture the data's underlying structure rather than copy inputs, yielding **robust, useful features** — an effective self-supervised pretraining trick.
+    tags: [denoising-ae]
+
+  - topic: "VAE Latent Space"
+    front: "Why is a VAE's latent space useful for generation and interpolation?"
+    back: |
+      The KL term forces latent codes toward a smooth \\(N(0,I)\\) distribution, so nearby points decode to **similar, valid** outputs and there are no 'holes'. You can **sample** z ∼ N(0,I) to generate new data, or **interpolate** between two encodings to morph smoothly between examples — a semantic latent space.
+    tags: [vae, latent-space, interpolation]
+
+  - topic: "GAN Training Tricks"
+    front: "List practical tricks to stabilize GAN training."
+    back: |
+      - Use **DCGAN** guidelines (strided convs, BatchNorm, no pooling).
+      - **WGAN-GP** loss for better gradients (mitigates mode collapse).
+      - Label smoothing, noisy labels, balanced G/D updates.
+      - **Spectral normalization** on the discriminator.
+      - **Progressive growing** (ProGAN) for high resolution.
+    tags: [gan, stability, wgan]
+
+  - topic: "Diffusion Math"
+    front: "What does the DDPM network actually predict, and the training objective?"
+    back: |
+      The network \\(\\epsilon_\\theta(x_t, t)\\) predicts the **noise** \\(\\epsilon\\) added at step t; training minimizes \\(\\mathbb{E}\\,\\lVert \\epsilon - \\epsilon_\\theta(x_t,t)\\rVert^2\\) over random timesteps and noise. At generation, start from pure noise and iteratively subtract predicted noise to denoise back to a sample. Fewer-step samplers (DDIM) speed this up.
+    tags: [ddpm, noise-prediction]

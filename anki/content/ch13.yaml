@@ -1,0 +1,112 @@
+chapter: "13"
+title: "Processing Sequences Using RNNs and CNNs"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Recurrent Neurons"
+    front: "What is a recurrent neuron / RNN, and what is a memory cell?"
+    back: |
+      An **RNN** processes a sequence step by step, feeding its **previous output (hidden state)** back as input — giving it a form of **memory**. At step t:
+      \\[ h_t = \\phi(W_x\\,x_t + W_h\\,h_{t-1} + b) \\]
+      A part of the network that preserves state across time steps is a **memory cell**. RNNs handle **variable-length** sequences (time series, text, audio).
+    code: |
+      import torch.nn as nn
+      rnn = nn.RNN(input_size=1, hidden_size=20, batch_first=True)
+    tags: [rnn, memory-cell]
+
+  - topic: "Sequence Types"
+    front: "Name the input/output sequence configurations for RNNs."
+    back: |
+      - **Sequence-to-sequence** — series in, series out (forecasting next-day values).
+      - **Sequence-to-vector** — series in, one output (sentiment of a review).
+      - **Vector-to-sequence** — one input, series out (image captioning).
+      - **Encoder–decoder** (seq-to-vec then vec-to-seq) — e.g. machine translation.
+    tags: [seq2seq, configurations]
+
+  - topic: "Training RNNs"
+    front: "How are RNNs trained, and what problems arise on long sequences?"
+    back: |
+      By **Backpropagation Through Time (BPTT)** — unroll the network across time steps and backprop through the whole unrolled graph. Problems on long sequences: **vanishing/exploding gradients** and a **limited short-term memory** (early inputs fade). Mitigations: gradient clipping, shorter sequences, and gated cells (LSTM/GRU).
+    tags: [bptt, training]
+
+  - topic: "Baselines & Trends"
+    front: "What baselines and preprocessing matter for time-series forecasting?"
+    back: |
+      Always compare against simple baselines: **naive forecast** (predict the last value) and **seasonal naive**. Account for **trend** and **seasonality** (differencing, or classical **ARMA/ARIMA/SARIMA** models). Build a windowed dataset of fixed-length input sequences → target.
+    code: |
+      def to_windows(series, length):
+          ds = torch.utils.data.TensorDataset(series.unfold(0, length, 1))
+          return ds
+    tags: [forecasting, baseline, arima]
+
+  - topic: "LSTM"
+    front: "What problem does the LSTM solve, and what are its three gates?"
+    back: |
+      The **LSTM** cell fixes the **short-term memory / vanishing gradient** problem with a protected **cell state** \\(c_t\\) carried across time and three learned **gates**:
+      - **Forget gate** — what to erase from \\(c_t\\).
+      - **Input gate** — what new info to store.
+      - **Output gate** — what to expose as \\(h_t\\).
+
+      Gates let it learn long-term dependencies.
+    code: |
+      lstm = nn.LSTM(input_size=1, hidden_size=20, num_layers=2, batch_first=True)
+    tags: [lstm, gates]
+
+  - topic: "GRU"
+    front: "How does the GRU differ from the LSTM?"
+    back: |
+      The **Gated Recurrent Unit** is a **simplified LSTM**: single hidden state (no separate cell state), and merges gates into a **reset** and an **update** gate. Fewer parameters, often **comparable performance** to LSTM and a bit faster.
+    code: |
+      gru = nn.GRU(input_size=1, hidden_size=20, batch_first=True)
+    tags: [gru]
+
+  - topic: "1D CNNs & WaveNet"
+    front: "How can 1D convolutions process sequences, and what is WaveNet?"
+    back: |
+      A **1-D conv** slides filters over the time axis to extract local patterns and can **downsample** long sequences — often faster and easier to train than RNNs. **WaveNet** stacks 1-D convs with **dilated** kernels (dilation doubles each layer), giving an exponentially growing receptive field that captures very **long-term** patterns efficiently.
+    code: |
+      nn.Conv1d(in_channels=1, out_channels=20, kernel_size=2, dilation=2)
+    tags: [conv1d, wavenet, dilated]
+
+  - topic: "Exercises"
+    front: "Why do plain RNNs struggle with long sequences, and how do LSTM/GRU help? (Ch.13)"
+    back: |
+      Plain RNNs suffer from **vanishing/exploding gradients** during BPTT and **forget** early inputs (limited short-term memory). **LSTM** and **GRU** add **gating** and a protected memory path that controls what to keep, update, and forget, letting gradients flow over many steps and capturing **long-term dependencies**.
+    tags: [exercise]
+
+  - topic: "Forecasting"
+    front: "What is the difference between a naive forecast and what an RNN must beat?"
+    back: |
+      The **naive forecast** predicts the **last observed value** (or the value from one season ago — **seasonal naive**). These are surprisingly strong baselines; any RNN/CNN model must beat them on the validation set to be worth its complexity. Always report the baseline error alongside the model's.
+    tags: [forecasting, baseline]
+
+  - topic: "Deep RNN"
+    front: "What is a deep (stacked) RNN, and how do you build one in PyTorch?"
+    back: |
+      Stack multiple recurrent layers so each layer's output sequence feeds the next — learning hierarchical temporal features. In PyTorch set `num_layers > 1`. Add `dropout=` between layers for regularization. The last layer's final hidden state (or full sequence) feeds the output head.
+    code: |
+      nn.LSTM(input_size=1, hidden_size=20, num_layers=3,
+              dropout=0.2, batch_first=True)
+    tags: [deep-rnn, stacked]
+
+  - topic: "Seq-to-Seq Forecasting"
+    front: "Why predict several steps ahead as a sequence rather than one value at a time?"
+    back: |
+      Iteratively feeding predictions back (one-step-ahead, repeated) **accumulates errors**. Training a **seq-to-seq** model to output the **whole horizon at once** (e.g. next 10 steps at every time step) gives more stable multi-step forecasts and a richer training signal at every step.
+    tags: [seq2seq, multistep]
+
+  - topic: "LSTM Internals"
+    front: "Trace what the LSTM cell state and gates do at one time step."
+    back: |
+      - **Forget gate** \\(f_t\\): how much of old cell state \\(c_{t-1}\\) to keep.
+      - **Input gate** \\(i_t\\) + candidate \\(\\tilde{c}_t\\): what new info to add.
+      - Update: \\(c_t = f_t \\odot c_{t-1} + i_t \\odot \\tilde{c}_t\\).
+      - **Output gate** \\(o_t\\): \\(h_t = o_t \\odot \\tanh(c_t)\\).
+
+      The additive cell-state path is what preserves long-term gradients.
+    tags: [lstm, gates]
+
+  - topic: "Layer Norm in RNNs"
+    front: "Why is Layer Normalization (not BatchNorm) used with RNNs?"
+    back: |
+      BatchNorm depends on **batch statistics** and the time dimension, which is awkward and unstable across variable-length sequences and time steps. **Layer Normalization** normalizes across the **features of a single instance/time step**, so it works identically regardless of batch size or sequence position — a natural fit for RNNs (and Transformers).
+    tags: [layernorm, rnn]

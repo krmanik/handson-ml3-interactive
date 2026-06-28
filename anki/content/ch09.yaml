@@ -1,0 +1,115 @@
+chapter: "09"
+title: "Introduction to Artificial Neural Networks"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Biological to Artificial"
+    front: "What is a Perceptron, and what is the artificial neuron (TLU) it's built from?"
+    back: |
+      A **Perceptron** is one layer of **Threshold Logic Units (TLUs)**. A TLU computes a weighted sum of inputs plus bias and applies a **step function**:
+      \\[ z = w^\\top x + b, \\qquad h(x) = \\text{step}(z) \\]
+      A layer of TLUs (each connected to all inputs) is a **fully connected / dense** layer; it can do linear binary or multilabel/multiclass classification.
+    tags: [perceptron, tlu]
+
+  - topic: "Perceptron"
+    front: "Give the Perceptron learning rule and its key limitation."
+    back: |
+      It reinforces connections that reduce error (Hebbian-style):
+      \\[ w_{i,j} \\leftarrow w_{i,j} + \\eta\\,(y_j - \\hat{y}_j)\\,x_i \\]
+      **Limitation:** a single Perceptron can only learn **linearly separable** problems — famously it **cannot learn XOR** (Minsky & Papert). Stacking layers (an **MLP**) overcomes this.
+    code: |
+      from sklearn.linear_model import Perceptron
+      Perceptron().fit(X, y)
+    tags: [perceptron-rule, xor]
+
+  - topic: "MLP & Backprop"
+    front: "What is an MLP, and how does backpropagation train it (the two passes)?"
+    back: |
+      A **Multilayer Perceptron** = input layer + one or more **hidden** layers + output layer (a deep network when many hidden layers).
+      **Backpropagation** = gradient descent + **reverse-mode autodiff**:
+      1. **Forward pass** — compute outputs and the loss, caching intermediate values.
+      2. **Reverse pass** — apply the **chain rule** from output back to input to get the gradient of the loss w.r.t. every weight, then take a Gradient Descent step.
+    tags: [mlp, backpropagation]
+
+  - topic: "Activation Functions"
+    front: "Why must hidden layers use a nonlinear activation, and name the common ones."
+    back: |
+      Without nonlinearity, stacking linear layers collapses to a single **linear** transform — no benefit from depth. Backprop also needs **well-defined gradients**. Common choices:
+      - **ReLU** \\(\\max(0,z)\\) — fast, default for hidden layers.
+      - **Sigmoid** \\(\\sigma(z)\\) — (0,1), for binary output probabilities.
+      - **Tanh** — (−1,1), zero-centered.
+      - **Softmax** — multiclass output probabilities.
+    tags: [activation, relu, sigmoid]
+
+  - topic: "Regression MLP"
+    front: "How do you configure an MLP for regression (output activation & loss)?"
+    back: |
+      - **Output neurons:** one per target dimension; **no activation** (unbounded), or ReLU/softplus to force positivity, or sigmoid/tanh to bound the range.
+      - **Loss:** **MSE** (or **Huber** if outliers).
+
+      Géron uses `MLPRegressor` (or a small PyTorch net). Always **scale inputs/targets**.
+    code: |
+      from sklearn.neural_network import MLPRegressor
+      MLPRegressor(hidden_layer_sizes=[50,50,50], random_state=42).fit(X, y)
+    tags: [regression, mse]
+
+  - topic: "Classification MLP"
+    front: "Output layer + loss for binary, multilabel, and multiclass classification MLPs."
+    back: |
+      - **Binary** — 1 output, **sigmoid**, **binary cross-entropy**.
+      - **Multilabel** (k independent labels) — k outputs, **sigmoid** each, binary cross-entropy.
+      - **Multiclass** (exclusive) — one output per class, **softmax**, **categorical cross-entropy**.
+    tags: [classification, softmax, cross-entropy]
+
+  - topic: "Building NN"
+    front: "Diagram: structure of a multilayer perceptron."
+    back: "Input layer → one or more fully-connected hidden layers (with nonlinear activations) → output layer. Each arrow is a learned weight; each neuron also has a bias."
+    diagram: |
+      <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#cbd5e1"><line x1="55" y1="40" x2="150" y2="35"/><line x1="55" y1="40" x2="150" y2="75"/><line x1="55" y1="40" x2="150" y2="115"/>
+        <line x1="55" y1="110" x2="150" y2="35"/><line x1="55" y1="110" x2="150" y2="75"/><line x1="55" y1="110" x2="150" y2="115"/>
+        <line x1="150" y1="35" x2="245" y2="75"/><line x1="150" y1="75" x2="245" y2="75"/><line x1="150" y1="115" x2="245" y2="75"/></g>
+        <g fill="#3b82f6"><circle cx="55" cy="40" r="11"/><circle cx="55" cy="110" r="11"/></g>
+        <g fill="#22c55e"><circle cx="150" cy="35" r="11"/><circle cx="150" cy="75" r="11"/><circle cx="150" cy="115" r="11"/></g>
+        <g fill="#eab308"><circle cx="245" cy="75" r="11"/></g>
+        <g font-family="sans-serif" font-size="11" fill="#475569" text-anchor="middle">
+          <text x="55" y="135">input</text><text x="150" y="140">hidden</text><text x="245" y="100">output</text></g>
+      </svg>
+    tags: [diagram, mlp]
+
+  - topic: "Hyperparameters"
+    front: "Key MLP hyperparameters and rules of thumb for hidden layers/neurons."
+    back: |
+      - **# hidden layers** — start with 1–2; deep nets learn **hierarchical** features and are more **parameter-efficient** for complex tasks.
+      - **# neurons per layer** — often similar across layers; easier to just use **more layers/neurons + early stopping** than to tune exactly ("stretch pants" approach).
+      - **learning rate** (most important), **optimizer**, **batch size**, **activation**, **# iterations** (use early stopping).
+    tags: [hyperparameters, tuning]
+
+  - topic: "Exercises"
+    front: "Why did the classic Perceptron fail on XOR, and how does an MLP fix it? (Ch.9)"
+    back: |
+      A single Perceptron draws **one linear boundary**, but XOR is **not linearly separable**, so it can't solve it. Stacking layers (an **MLP** with a hidden layer and nonlinear activations) lets the network combine linear pieces into a **nonlinear** decision boundary, solving XOR. Training such nets became practical with **backpropagation**.
+    tags: [exercise, xor]
+
+  - topic: "Computation Graph"
+    front: "Why was backpropagation revolutionary, and what is reverse-mode autodiff?"
+    back: |
+      Backprop efficiently computes gradients of the loss w.r.t. **all** weights in **two passes** (one forward, one backward) regardless of the number of parameters, using **reverse-mode automatic differentiation** (chain rule applied from output to input). This made training multilayer nets practical and underlies every modern DL framework.
+    tags: [backprop, autodiff]
+
+  - topic: "Why Nonlinear"
+    front: "Prove intuitively why stacking linear layers without activations is pointless."
+    back: |
+      A linear layer computes \\(W x + b\\). Stacking two gives \\(W_2(W_1 x + b_1) + b_2 = (W_2 W_1)x + (\\dots)\\) — still a single **linear** transform. No matter how many layers, without a nonlinear activation between them the whole network collapses to one linear map and can't model complex functions.
+    tags: [nonlinearity]
+
+  - topic: "Number of Parameters"
+    front: "How do you count parameters in a dense layer, and why does it matter?"
+    back: |
+      A dense layer from n inputs to m units has **n×m weights + m biases**. E.g. 784→300 = 235,500 params. Large parameter counts increase capacity (overfitting risk) and memory/compute. Knowing the count helps size models and spot bottlenecks.
+    tags: [parameters, dense-layer]
+
+  - topic: "Vanishing Gradient Preview"
+    front: "Why did deep MLPs historically train poorly, foreshadowing Ch.11?"
+    back: |
+      With **sigmoid/tanh** activations and naive initialization, gradients **vanish** as they backpropagate through many layers (saturating activations have near-zero gradient), so lower layers barely learn. Solutions (ReLU, good initialization, BatchNorm) come in Chapter 11 and unlocked truly deep networks.
+    tags: [vanishing-gradient]

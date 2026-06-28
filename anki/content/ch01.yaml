@@ -1,0 +1,279 @@
+chapter: "01"
+title: "The Machine Learning Landscape"
+part: "I. The Fundamentals of Machine Learning"
+cards:
+  - topic: "What Is Machine Learning?"
+    front: "What is Machine Learning?"
+    back: |
+      The science (and art) of programming computers so they can **learn from data**.
+      Tom Mitchell's engineering definition: a program learns from experience **E** with respect to task **T** and performance measure **P**, if its performance on **T**, measured by **P**, improves with **E**.
+    explanation: "Example — spam filter: T = flag spam, E = the training emails (the *training set*, each example a *training instance*), P = e.g. accuracy."
+    tags: [definition]
+
+  - topic: "Why Use Machine Learning?"
+    front: "Why use Machine Learning instead of a traditional rules-based program? Give the four main payoffs."
+    back: |
+      1. Problems with **no good algorithmic solution** or too many hand-written rules (e.g. spam, speech recognition).
+      2. Solutions that must **adapt to change** — the model retrains on new data automatically.
+      3. **Complex problems** where no traditional approach works (image recognition).
+      4. **Insight / data mining** — ML models can reveal unsuspected correlations and trends in large data.
+    explanation: "A traditional spam filter becomes a long, unmaintainable list of rules; an ML filter learns the patterns and updates itself when spammers change tactics."
+    tags: [motivation]
+
+  - topic: "Types of ML Systems"
+    front: "Along which three (mostly independent) axes does Géron classify ML systems?"
+    back: |
+      - **Training supervision** — supervised, unsupervised, semi-supervised, self-supervised, reinforcement learning.
+      - **Incremental learning** — batch (offline) vs online (incremental) learning.
+      - **Generalization style** — instance-based vs model-based learning.
+
+      These criteria combine freely: e.g. a state-of-the-art spam filter can be *online, model-based, supervised*.
+    tags: [taxonomy]
+
+  - topic: "Training Supervision"
+    front: "Distinguish supervised, unsupervised, semi-supervised, self-supervised, and reinforcement learning."
+    back: |
+      - **Supervised** — training data includes the desired **labels**; learn to predict them. *Classification* (spam/ham) and *regression* (predict a number, e.g. car price).
+      - **Unsupervised** — data is **unlabeled**; find structure: clustering, dimensionality reduction, anomaly detection, association rule learning.
+      - **Semi-supervised** — a *few* labels + many unlabeled instances (e.g. photo apps tagging the same person).
+      - **Self-supervised** — generate labels *from the data itself* (e.g. mask part of an image and predict it), then transfer to a real task.
+      - **Reinforcement learning** — an **agent** observes the environment, takes **actions**, gets **rewards/penalties**, and learns a **policy** to maximize reward.
+    tags: [supervised, unsupervised, rl]
+
+  - topic: "Training Supervision"
+    front: "Name common supervised learning algorithms covered in the book."
+    back: |
+      - k-Nearest Neighbors
+      - Linear & Polynomial Regression
+      - Logistic Regression
+      - Support Vector Machines (SVMs)
+      - Decision Trees & Random Forests
+      - Neural Networks (can also be unsupervised / self-supervised)
+    tags: [supervised]
+
+  - topic: "Training Supervision"
+    front: "Classification vs Regression — what's predicted, and which sklearn estimator type?"
+    back: |
+      - **Classification** predicts a **discrete class/category** (spam vs ham). Estimators: e.g. `SGDClassifier`, `RandomForestClassifier`.
+      - **Regression** predicts a **continuous numeric value** (price, life satisfaction). Estimators: e.g. `LinearRegression`, `RandomForestRegressor`.
+
+      Note: *logistic regression* despite its name does **classification** (outputs a probability of belonging to a class).
+    tags: [classification, regression]
+
+  - topic: "Batch vs Online Learning"
+    front: "Batch learning vs online learning — define and contrast."
+    back: |
+      - **Batch (offline) learning** — trained on *all* available data at once; cannot learn incrementally. To incorporate new data you **retrain from scratch** on the full set and redeploy. Simple but compute/storage heavy; suffers **model rot / data drift** between retrains.
+      - **Online (incremental) learning** — trained sequentially on **mini-batches**; cheap, fast, adapts to change, and handles **out-of-core** data (datasets too big for memory).
+    explanation: "Online learning's key hyperparameter is the **learning rate**: high = adapts fast but forgets old data and is noisy; low = stable but slow to adapt. Risk: bad incoming data degrades the live model gradually."
+    tags: [batch, online, learning-rate]
+
+  - topic: "Instance vs Model Based"
+    front: "Instance-based vs model-based learning — how does each generalize to new cases?"
+    back: |
+      - **Instance-based** — the system **memorizes** examples and generalizes by a **similarity measure** to stored instances (e.g. k-Nearest Neighbors).
+      - **Model-based** — build a **model** of the data (choose a model family, define a cost function), **tune parameters** to fit the training data, then predict with the model (e.g. Linear Regression).
+    tags: [instance-based, model-based]
+
+  - topic: "Instance vs Model Based"
+    front: "Write the simple linear model used in the GDP→life-satisfaction example and explain its parameters."
+    back: |
+      A linear model with one input:
+      \\[ \\text{life\\_satisfaction} = \\theta_0 + \\theta_1 \\times \\text{GDP\\_per\\_capita} \\]
+      \\(\\theta_0\\) is the **bias/intercept**, \\(\\theta_1\\) the **weight** on GDP. *Training* = finding \\(\\theta_0,\\theta_1\\) that minimize a cost function (e.g. mean squared error) on the data.
+    tags: [model-based, linear-regression]
+
+  - topic: "Instance vs Model Based"
+    front: "Code: fit a model-based (Linear Regression) predictor on GDP→life satisfaction, then swap to an instance-based one. What single line changes?"
+    code: |
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+      from sklearn.neighbors import KNeighborsRegressor
+
+      # X = GDP per capita, y = life satisfaction
+      model = LinearRegression()              # model-based
+      # model = KNeighborsRegressor(n_neighbors=3)  # instance-based — same API!
+
+      model.fit(X, y)
+      print(model.predict([[37_655.2]]))      # Cyprus' GDP
+    back: |
+      Only the **estimator constructor** line changes — scikit-learn's consistent `fit`/`predict` API means swapping a model-based `LinearRegression` for an instance-based `KNeighborsRegressor` needs no other code change.
+    explanation: "This is the book's headline demo: pick a model, fit it, predict. KNN predicts by averaging the 3 nearest countries' satisfaction; LinearRegression predicts from the fitted line."
+    tags: [sklearn, api]
+
+  - topic: "Main Challenges"
+    front: "Géron's two big buckets of ML problems are 'bad data' and 'bad model'. List the bad-DATA problems."
+    back: |
+      - **Insufficient quantity** of training data (ML needs lots; the *unreasonable effectiveness of data* — more data often beats a better algorithm).
+      - **Nonrepresentative training data** — *sampling bias* / *sampling noise* make the model generalize poorly.
+      - **Poor-quality data** — errors, outliers, noise; needs cleaning.
+      - **Irrelevant features** — garbage in, garbage out; fix via **feature engineering** (feature selection + feature extraction).
+    tags: [challenges, data]
+
+  - topic: "Main Challenges"
+    front: "Overfitting vs underfitting — define each and give fixes."
+    back: |
+      - **Overfitting** — model is too complex relative to the data/noise; fits the training set but generalizes badly.
+        *Fixes:* simpler model / fewer features, more training data, reduce noise, **regularization**.
+      - **Underfitting** — model too simple to capture the structure; high error even on training data.
+        *Fixes:* more powerful model, better features, **reduce regularization**.
+    explanation: "Regularization constrains a model (e.g. forcing \\(\\theta_1\\) small) to lower variance at the cost of some bias. Its strength is set by a **hyperparameter**."
+    tags: [overfitting, underfitting, regularization]
+
+  - topic: "Main Challenges"
+    front: "What is a hyperparameter (vs a model parameter)?"
+    back: |
+      A **hyperparameter** is a setting of the **learning algorithm**, not the model — it is fixed *before* training and not changed by it (e.g. amount of regularization, learning rate, k in KNN). Model **parameters** (e.g. \\(\\theta_0,\\theta_1\\)) are learned *during* training. Tuning hyperparameters is a major part of building an ML system.
+    tags: [hyperparameter]
+
+  - topic: "Testing and Validating"
+    front: "Why split into training and test sets, and what is the generalization error?"
+    back: |
+      Split data into a **training set** and a **test set** (commonly ~80/20). Train on the former; the error on the held-out test set estimates the **generalization (out-of-sample) error** — performance on unseen data. If training error is low but test error is high, the model **overfits**.
+    tags: [train-test, generalization]
+
+  - topic: "Testing and Validating"
+    front: "What problem arises if you tune hyperparameters against the test set, and what's the fix?"
+    back: |
+      Repeatedly measuring on the **test set** to pick a model/hyperparameter **adapts the model to that specific set** — the test error is then optimistic and won't generalize.
+      **Fix — holdout validation:** carve a **validation set** (dev set) out of the training data; select models on it, then measure the *final* chosen model **once** on the test set.
+      **Cross-validation** uses many small validation folds to avoid wasting data and to reduce noise in the estimate.
+    tags: [validation, cross-validation]
+
+  - topic: "Testing and Validating"
+    front: "What is data mismatch, and how does a 'train-dev set' diagnose it?"
+    back: |
+      **Data mismatch** = the training data isn't fully representative of the data seen in production (e.g. train on web images, deploy on phone photos). A model can do poorly in production yet not be overfitting.
+      **Train-dev set** (Andrew Ng's trick): hold out part of the *training-distribution* data.
+      - Bad on train-dev ⇒ **overfitting**.
+      - Good on train-dev but bad on the (production-like) validation set ⇒ **data mismatch**.
+    tags: [data-mismatch, train-dev]
+
+  - topic: "Testing and Validating"
+    front: "State the No Free Lunch (NFL) theorem and its practical implication."
+    back: |
+      **No Free Lunch (Wolpert):** averaged over *all* possible problems, no model is inherently better than any other — if you make **no assumptions** about the data, there's no reason to prefer one model.
+      **Implication:** you must make reasonable assumptions and **evaluate a few candidate models** on your actual data rather than assuming one is best.
+    tags: [nfl, theory]
+
+  - topic: "ML Project Workflow"
+    front: "Diagram: the model-based ML workflow Géron describes."
+    back: |
+      Study the data → choose a model → train it (minimize a cost function) → apply the model to make predictions (*inference*) — and iterate when results are poor.
+    diagram: |
+      <svg viewBox="0 0 720 90" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+        <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#475569"/></marker></defs>
+        <g>
+          <rect x="8"  y="28" width="120" height="34" rx="7" fill="#dbeafe" stroke="#3b82f6"/>
+          <text x="68"  y="50" text-anchor="middle">Study the data</text>
+          <rect x="158" y="28" width="120" height="34" rx="7" fill="#dbeafe" stroke="#3b82f6"/>
+          <text x="218" y="50" text-anchor="middle">Select a model</text>
+          <rect x="308" y="28" width="150" height="34" rx="7" fill="#dcfce7" stroke="#22c55e"/>
+          <text x="383" y="50" text-anchor="middle">Train (min. cost)</text>
+          <rect x="488" y="28" width="150" height="34" rx="7" fill="#fef9c3" stroke="#eab308"/>
+          <text x="563" y="50" text-anchor="middle">Predict / inference</text>
+          <line x1="128" y1="45" x2="156" y2="45" stroke="#475569" marker-end="url(#a)"/>
+          <line x1="278" y1="45" x2="306" y2="45" stroke="#475569" marker-end="url(#a)"/>
+          <line x1="458" y1="45" x2="486" y2="45" stroke="#475569" marker-end="url(#a)"/>
+        </g>
+      </svg>
+    tags: [workflow, diagram]
+
+  - topic: "Exercises"
+    front: "How would you define Machine Learning? (Ch.1 Exercise 1)"
+    back: |
+      ML is building systems that can **learn from data** — improving on some task, as measured by a performance metric, as they get more experience — rather than being explicitly programmed with rules.
+    tags: [exercise]
+
+  - topic: "Exercises"
+    front: "Name four types of problems where ML shines. (Ch.1 Exercise 2)"
+    back: |
+      1. Problems with **no known algorithmic solution** / too complex for hand-coded rules.
+      2. Problems where the system must **adapt** to fluctuating data.
+      3. Helping **humans learn** (data mining — surfacing patterns).
+      4. **Fluctuating environments** where a system must continuously adjust.
+    tags: [exercise]
+
+  - topic: "Exercises"
+    front: "What is a labeled training set? (Ch.1 Exercise 3)"
+    back: "A training set where each instance comes with the **desired output (label)**. It's required for **supervised learning** tasks like classification and regression."
+    tags: [exercise]
+
+  - topic: "Exercises"
+    front: "What type of algorithm explores a reward-maximizing strategy, and what is online vs out-of-core learning? (Ch.1 Exercises 7–9)"
+    back: |
+      - **Reinforcement learning** is typically used when an agent must learn a reward-maximizing **policy** (e.g. a robot learning to walk).
+      - **Online learning** trains incrementally on small batches → adapts quickly and cheaply.
+      - **Out-of-core** learning is online learning applied to data **too large to fit in memory** — load and train on chunks.
+    tags: [exercise]
+
+  - topic: "Exercises"
+    front: "If a model performs great on training data but generalizes poorly, what is happening and name three solutions. (Ch.1 Exercises 12–13)"
+    back: |
+      The model is **overfitting** the training data. Solutions:
+      - Get **more training data**.
+      - **Simplify the model** (fewer parameters/features) or add **regularization**.
+      - **Reduce the noise** in the training data (fix errors, remove outliers).
+    tags: [exercise, overfitting]
+
+  - topic: "Why Use Machine Learning?"
+    front: "How does an ML spam filter help humans *learn* (data mining)?"
+    back: |
+      Inspecting a trained model reveals **what it learned** — e.g. which words/phrases best predict spam. Applying ML to large datasets to discover such hidden patterns and correlations is called **data mining**, and it can surface trends humans never noticed.
+    tags: [data-mining]
+
+  - topic: "Unsupervised Learning"
+    front: "Name the main unsupervised learning tasks and a typical algorithm for each."
+    back: |
+      - **Clustering** — group similar instances (K-Means, DBSCAN, HCA).
+      - **Anomaly / novelty detection** — flag outliers (One-Class SVM, Isolation Forest).
+      - **Visualization & dimensionality reduction** — compress while preserving structure (PCA, t-SNE, LLE).
+      - **Association rule learning** — find relations between attributes (Apriori, Eclat).
+    tags: [unsupervised, clustering, anomaly]
+
+  - topic: "Anomaly vs Novelty"
+    front: "Anomaly detection vs novelty detection — what's the difference?"
+    back: |
+      Both flag instances unlike the norm. **Anomaly detection** trains on data that may contain a few outliers and must tolerate them. **Novelty detection** assumes the training set is **clean** and detects only genuinely *new* kinds of instances at inference. Uses: fraud detection, manufacturing defects, removing outliers before training.
+    tags: [anomaly, novelty]
+
+  - topic: "Semi/Self-supervised"
+    front: "Give a concrete example of semi-supervised learning combining unsupervised + supervised steps."
+    back: |
+      Google Photos: **clusters** faces (unsupervised) so the same person appears together; you label **one** photo per person (a few labels); it then **propagates** labels to name everyone in all photos. Most real semi-supervised algorithms are such combinations of unsupervised + supervised techniques.
+    tags: [semi-supervised]
+
+  - topic: "Sampling Bias"
+    front: "What is sampling bias? Give the classic 1936 example."
+    back: |
+      **Sampling bias** = the sampling method systematically over/under-represents part of the population, so even a huge sample is nonrepresentative. **1936 US election:** the *Literary Digest* polled 2.4M people but drew them from phone books, club/magazine lists → wealthier, pro-Republican skew → wrongly predicted Landon over Roosevelt.
+    tags: [sampling-bias]
+
+  - topic: "Instance vs Model Based"
+    front: "What is a utility/fitness function vs a cost function in model-based learning?"
+    back: |
+      Model-based training optimizes one of:
+      - a **utility (fitness) function** — measures how **good** the model is (maximize), or
+      - a **cost function** — measures how **bad** it is (minimize).
+
+      For Linear Regression you typically **minimize** a cost like the mean squared error between predictions and training targets.
+    tags: [cost-function, utility]
+
+  - topic: "Generalization"
+    front: "What's the difference between a model's parameters and generalizing well?"
+    back: |
+      A model *fits* the training data by tuning **parameters**, but the goal is to **generalize** — perform well on **new** instances. Good training performance with poor new-data performance = **overfitting**. The only sure way to know generalization is to test on held-out data (the test set).
+    tags: [generalization]
+
+  - topic: "Exercises"
+    front: "What is a test set, and why do you need a validation set? (Ch.1 Ex. 8, 10, 11)"
+    back: |
+      A **test set** estimates the **generalization error** on unseen data **before** production. You need a separate **validation set** to compare models and tune hyperparameters without touching the test set — repeatedly measuring on the test set makes the model adapt to it, giving an optimistic, unreliable estimate.
+    tags: [exercise]
+
+  - topic: "Exercises"
+    front: "What can go wrong if you tune hyperparameters using the test set? (Ch.1 Ex. 11)"
+    back: |
+      You **overfit to the test set**: the chosen hyperparameters work great on it but generalize poorly, and the reported test error is **too optimistic**. The test set is no longer an unbiased estimate of real-world performance. Use a validation set (or cross-validation) for tuning instead.
+    tags: [exercise]

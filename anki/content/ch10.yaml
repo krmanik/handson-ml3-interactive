@@ -1,0 +1,159 @@
+chapter: "10"
+title: "Building Neural Networks with PyTorch"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Tensors"
+    front: "What is a PyTorch tensor, and how does it relate to NumPy and the GPU?"
+    back: |
+      A **tensor** is a multidimensional array (like a NumPy `ndarray`) that also supports **GPU acceleration** and **autograd**. Tensors and NumPy arrays can **share memory** (`.numpy()`, `torch.from_numpy`). Move to GPU with `.to(device)`.
+    code: |
+      import torch
+      x = torch.tensor([[1., 2.], [3., 4.]])
+      device = "cuda" if torch.cuda.is_available() else "cpu"
+      x = x.to(device)            # run ops on GPU if available
+      x @ x.T                     # matrix multiply
+    tags: [tensor, gpu]
+
+  - topic: "Autograd"
+    front: "How does PyTorch's autograd compute gradients?"
+    back: |
+      Tensors with `requires_grad=True` record operations into a dynamic **computation graph**. Calling `.backward()` on a scalar loss runs **reverse-mode autodiff** (backprop), accumulating gradients into each leaf tensor's `.grad`. Gradients **accumulate**, so you must `zero_grad()` each step. Wrap inference in `torch.no_grad()` to skip graph building.
+    code: |
+      w = torch.tensor(3.0, requires_grad=True)
+      loss = (w * 2 - 4) ** 2
+      loss.backward()
+      w.grad                      # d loss / d w
+    tags: [autograd, backward]
+
+  - topic: "nn.Module"
+    front: "How do you define a neural network in PyTorch (nn.Module)?"
+    back: |
+      Subclass **`nn.Module`**: register layers in `__init__`, implement the **`forward`** method. Calling the module runs `forward` and builds the autograd graph. `nn.Sequential` chains layers for simple feed-forward stacks.
+    code: |
+      import torch.nn as nn
+      class MLP(nn.Module):
+          def __init__(self, n_in, n_hidden, n_out):
+              super().__init__()
+              self.net = nn.Sequential(
+                  nn.Linear(n_in, n_hidden), nn.ReLU(),
+                  nn.Linear(n_hidden, n_out))
+          def forward(self, x):
+              return self.net(x)
+    tags: [nn-module, sequential]
+
+  - topic: "Training Loop"
+    front: "Write the canonical PyTorch training loop (the 5 steps per batch)."
+    back: |
+      For each mini-batch: **forward → loss → zero grads → backward → step**.
+    code: |
+      model = MLP(8, 30, 1).to(device)
+      opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+      loss_fn = nn.MSELoss()
+      for epoch in range(n_epochs):
+          for xb, yb in train_loader:
+              xb, yb = xb.to(device), yb.to(device)
+              pred = model(xb)                 # 1. forward
+              loss = loss_fn(pred, yb)         # 2. loss
+              opt.zero_grad()                  # 3. clear old grads
+              loss.backward()                  # 4. backprop
+              opt.step()                       # 5. update weights
+    tags: [training-loop, optimizer]
+
+  - topic: "Dataset & DataLoader"
+    front: "What do Dataset and DataLoader do in PyTorch?"
+    back: |
+      - **`Dataset`** — defines `__len__` and `__getitem__` to return one (features, label) sample (use `TensorDataset` to wrap tensors).
+      - **`DataLoader`** — wraps a Dataset to yield **mini-batches**, with **shuffling**, parallel loading (`num_workers`), and batching handled for you.
+    code: |
+      from torch.utils.data import TensorDataset, DataLoader
+      ds = TensorDataset(X_train, y_train)
+      train_loader = DataLoader(ds, batch_size=32, shuffle=True)
+    tags: [dataset, dataloader]
+
+  - topic: "Loss Functions"
+    front: "Which PyTorch loss for regression, binary, and multiclass classification? Watch out for what?"
+    back: |
+      - **Regression** — `nn.MSELoss` (or `nn.HuberLoss`).
+      - **Binary** — `nn.BCEWithLogitsLoss` (takes **raw logits**, applies sigmoid internally — numerically stable; don't add your own sigmoid).
+      - **Multiclass** — `nn.CrossEntropyLoss` (takes **logits** + integer class targets; applies log-softmax internally — **no softmax in the model**).
+    tags: [loss, crossentropy]
+
+  - topic: "Saving Models"
+    front: "How do you save and load a PyTorch model the recommended way?"
+    back: |
+      Save the **`state_dict`** (the learned parameters), not the whole object — it's portable across code changes. Recreate the model class, then load the dict and call `eval()` for inference.
+    code: |
+      torch.save(model.state_dict(), "model.pth")
+      model = MLP(8, 30, 1)
+      model.load_state_dict(torch.load("model.pth"))
+      model.eval()
+    tags: [save, state-dict]
+
+  - topic: "GPU / device"
+    front: "What must live on the same device, and how do you move things?"
+    back: |
+      A computation requires **all** participating tensors (model parameters **and** input batch) on the **same device**. Move the model once (`model.to(device)`) and each batch inside the loop (`xb.to(device)`). Mixing CPU and CUDA tensors raises a runtime error.
+    tags: [device, gpu]
+
+  - topic: "Exercises"
+    front: "Why prefer the state_dict over pickling the whole model, and what does optimizer.zero_grad() prevent? (Ch.10)"
+    back: |
+      Saving the **`state_dict`** stores only parameter tensors, so it's robust to refactoring the model code (pickling the whole object breaks if the class changes). `zero_grad()` is essential because PyTorch **accumulates** gradients across `backward()` calls; skipping it sums this batch's gradients onto the previous batch's, corrupting the update.
+    tags: [exercise]
+
+  - topic: "Tensors"
+    front: "Common tensor ops: reshape/view, broadcasting, and reduction — give examples."
+    back: |
+      - **Reshape:** `x.view(-1, 28*28)` or `x.reshape(...)` to flatten.
+      - **Broadcasting:** ops auto-expand compatible dims (`x + bias`).
+      - **Reductions:** `x.sum(dim=0)`, `x.mean()`, `x.argmax(dim=1)`.
+      - `unsqueeze`/`squeeze` add/remove size-1 dims.
+
+      `.item()` extracts a Python scalar from a 1-element tensor.
+    code: |
+      import torch
+      x = torch.arange(6.).view(2, 3)        # shape (2,3)
+      x.sum(dim=1)                           # tensor([3., 12.])
+    tags: [tensor-ops, broadcasting]
+
+  - topic: "Autograd"
+    front: "Why call torch.no_grad() at inference, and what does detach() do?"
+    back: |
+      `torch.no_grad()` disables graph construction → **less memory, faster** when you don't need gradients (validation/inference). `tensor.detach()` returns a view **cut off** from the autograd graph (no gradient flows through it) — useful for metrics, or carrying RNN state across steps without backprop-through-time.
+    code: |
+      with torch.no_grad():
+          preds = model(X_val)
+    tags: [no-grad, detach]
+
+  - topic: "Training Loop"
+    front: "How do you add a validation step and track metrics in the training loop?"
+    back: |
+      After each epoch, switch to `model.eval()`, loop the validation loader under `torch.no_grad()`, accumulate loss/accuracy, then back to `model.train()`. `eval()` makes Dropout/BatchNorm behave in inference mode — forgetting it gives wrong validation numbers.
+    code: |
+      model.eval()
+      with torch.no_grad():
+          val_loss = sum(loss_fn(model(xb), yb).item() for xb, yb in val_loader)
+      model.train()
+    tags: [validation, eval-mode]
+
+  - topic: "Layers"
+    front: "Name common nn building blocks for an MLP and what each does."
+    back: |
+      - `nn.Linear(in, out)` — fully-connected layer.
+      - `nn.ReLU()` / `nn.GELU()` — activations.
+      - `nn.Dropout(p)` — regularization.
+      - `nn.BatchNorm1d(n)` — normalize activations.
+      - `nn.Flatten()` — collapse dims to a vector.
+      - `nn.Sequential(...)` — chain them.
+    tags: [layers, nn-module]
+
+  - topic: "Initialization"
+    front: "How are PyTorch layers initialized by default, and how do you override it?"
+    back: |
+      `nn.Linear` defaults to a **Kaiming-uniform**-style init (good for ReLU). Override with `torch.nn.init` functions, often in an `apply` over modules. Proper init (He for ReLU, Xavier for tanh) prevents vanishing/exploding activations in deep nets.
+    code: |
+      def init_weights(m):
+          if isinstance(m, nn.Linear):
+              nn.init.kaiming_normal_(m.weight); nn.init.zeros_(m.bias)
+      model.apply(init_weights)
+    tags: [initialization]

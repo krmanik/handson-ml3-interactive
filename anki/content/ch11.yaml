@@ -1,0 +1,170 @@
+chapter: "11"
+title: "Training Deep Neural Networks"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Vanishing/Exploding Gradients"
+    front: "What are the vanishing and exploding gradient problems?"
+    back: |
+      In deep nets, backpropagated gradients can shrink toward **0** (**vanishing** → lower layers barely train) or blow up (**exploding** → divergence, common in RNNs). Caused by poor weight initialization and **saturating** activations (e.g. sigmoid saturates for large |z|, gradient → 0), so the signal degrades as it flows through many layers.
+    tags: [vanishing, exploding]
+
+  - topic: "Initialization"
+    front: "How do Glorot and He initialization fight vanishing/exploding gradients?"
+    back: |
+      Keep the **variance** of activations and gradients roughly constant across layers by scaling initial weights to the layer's fan-in/fan-out.
+      - **Glorot/Xavier** — for tanh/sigmoid/softmax.
+      - **He** — for ReLU and variants.
+
+      In PyTorch: `nn.init.kaiming_normal_` (He) / `xavier_normal_` (Glorot).
+    code: |
+      nn.init.kaiming_normal_(layer.weight, nonlinearity="relu")
+    tags: [initialization, glorot, he]
+
+  - topic: "Activation Functions"
+    front: "Compare ReLU, Leaky ReLU, ELU, GELU, Swish/SiLU for hidden layers."
+    back: |
+      - **ReLU** — fast, but neurons can **die** (stuck at 0 output).
+      - **Leaky ReLU** — small slope for z<0 prevents dying.
+      - **ELU / SELU** — smooth, can self-normalize (SELU), slower.
+      - **GELU, Swish/SiLU, Mish** — smooth, non-monotonic; top performers in modern nets (GELU is standard in Transformers).
+
+      Default: start with **ReLU**; for best accuracy try **GELU/Swish**.
+    tags: [relu, gelu, swish]
+
+  - topic: "Batch Normalization"
+    front: "What does Batch Normalization do, and what are its benefits?"
+    back: |
+      BN normalizes each layer's inputs per **mini-batch** (zero mean, unit variance), then scales/shifts with learned parameters \\(\\gamma,\\beta\\). Benefits: tames vanishing/exploding gradients, allows **higher learning rates**, acts as a mild **regularizer**, and reduces sensitivity to initialization. At inference it uses **running** mean/variance — so call `model.eval()`.
+    code: |
+      nn.Sequential(nn.Linear(100, 100), nn.BatchNorm1d(100), nn.ReLU())
+    tags: [batchnorm]
+
+  - topic: "Gradient Clipping"
+    front: "What is gradient clipping and when is it used?"
+    back: |
+      Cap the gradient's magnitude before the optimizer step to prevent **exploding gradients** — especially in **RNNs** where BatchNorm is awkward. Clip by global norm (preferred) or by value.
+    code: |
+      loss.backward()
+      torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+      opt.step()
+    tags: [gradient-clipping]
+
+  - topic: "Transfer Learning"
+    front: "What is transfer learning, and how do you apply it (freeze/fine-tune)?"
+    back: |
+      **Reuse** lower layers of a network pretrained on a related task — they've learned general features. Replace the **output layer**, **freeze** reused layers first to train the new head, then optionally **unfreeze** upper layers and fine-tune with a **small learning rate**. Saves data and training time; most useful when your dataset is small.
+    code: |
+      for p in model.parameters(): p.requires_grad = False   # freeze
+      model.fc = nn.Linear(model.fc.in_features, n_classes)   # new head (trainable)
+    tags: [transfer-learning, fine-tune]
+
+  - topic: "Optimizers"
+    front: "Compare Momentum, RMSProp, and Adam. Why is Adam popular?"
+    back: |
+      Faster optimizers than plain SGD:
+      - **Momentum** — accumulates a velocity vector → rolls through plateaus and small local bumps.
+      - **RMSProp** — scales each parameter's step by a decaying average of squared gradients (adaptive per-parameter learning rate).
+      - **Adam** — combines momentum + RMSProp (adaptive moment estimation). Robust default, little tuning. **AdamW** (decoupled weight decay) is preferred for generalization.
+    code: |
+      opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
+    tags: [adam, momentum, rmsprop]
+
+  - topic: "Learning Rate Schedules"
+    front: "Why schedule the learning rate, and name common schedules."
+    back: |
+      A good schedule speeds convergence and improves the final solution: start higher, decay over time.
+      - **Step / exponential decay**, **performance scheduling** (`ReduceLROnPlateau`).
+      - **1cycle** — ramp up then down; often the fastest.
+
+      Finding a good base LR (e.g. LR-range test) is the single most impactful hyperparameter.
+    code: |
+      sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-2,
+                  steps_per_epoch=len(train_loader), epochs=n_epochs)
+    tags: [lr-schedule, 1cycle]
+
+  - topic: "Regularization"
+    front: "How does Dropout regularize a network, and what changes at inference?"
+    back: |
+      During **training**, dropout randomly **zeroes** each neuron's output with probability **p** (e.g. 0.2–0.5) each step, forcing redundancy and preventing co-adaptation → less overfitting. At **inference** dropout is off and outputs are scaled appropriately — call `model.eval()` so dropout (and BN) behave correctly.
+    code: |
+      nn.Sequential(nn.Linear(100,100), nn.ReLU(), nn.Dropout(0.3))
+    tags: [dropout, regularization]
+
+  - topic: "Regularization"
+    front: "What other regularizers does the chapter cover besides dropout?"
+    back: |
+      - **ℓ1/ℓ2 weight decay** (via optimizer `weight_decay` / AdamW).
+      - **Early stopping** (track validation loss, keep best).
+      - **Max-norm** constraints on weights.
+      - **Data augmentation** (more in CV chapters).
+      - **Monte Carlo (MC) Dropout** — keep dropout on at inference and average many passes for a better, uncertainty-aware prediction.
+    tags: [weight-decay, early-stopping, mc-dropout]
+
+  - topic: "Default Config"
+    front: "Géron's default 'go-to' deep net configuration."
+    back: |
+      Sensible defaults: **He** initialization, **ReLU** (or GELU/Swish) activation, **Batch Normalization** for deep nets, **AdamW** optimizer with a **1cycle** schedule, and **early stopping**. Add **dropout** if overfitting. Use a self-normalizing **SELU** net as an alternative for plain MLPs.
+    tags: [defaults, recipe]
+
+  - topic: "Exercises"
+    front: "Is it OK to initialize all weights to the same value? Why is BatchNorm helpful? (Ch.11)"
+    back: |
+      **No** — identical weights make all neurons in a layer compute the same thing and receive identical gradients (**symmetry**), so they never differentiate; weights must be initialized **randomly**. **BatchNorm** stabilizes and accelerates training by normalizing layer inputs, letting you use higher learning rates and reducing the importance of careful initialization, while adding light regularization.
+    tags: [exercise]
+
+  - topic: "Dying ReLU"
+    front: "What is the 'dying ReLU' problem and how is it fixed?"
+    back: |
+      A ReLU neuron whose weighted input is always negative outputs 0 and has **zero gradient** forever — it's **dead** and never recovers. Large learning rates worsen it. Fixes: **Leaky ReLU** (small negative slope), **ELU**, **GELU/Swish**, or **He** initialization + careful learning rate.
+    tags: [dying-relu, activation]
+
+  - topic: "SELU"
+    front: "What is SELU and what is a self-normalizing network?"
+    back: |
+      **SELU** (Scaled ELU) makes a plain stack of dense layers **self-normalize**: activations keep ~zero mean, unit variance across layers, preventing vanishing/exploding gradients without BatchNorm. Conditions: dense-only sequential net, **LeCun-normal** init, standardized inputs, no skip connections. Often the best activation for such MLPs.
+    tags: [selu, self-normalizing]
+
+  - topic: "Batch Normalization"
+    front: "How does BatchNorm behave differently at train vs inference time?"
+    back: |
+      **Training:** normalizes each batch by the **batch's** mean/variance and updates running estimates. **Inference (`eval()`):** uses the stored **running** mean/variance (no batch stats), so predictions are deterministic and don't depend on other samples in the batch. Forgetting `eval()` corrupts inference with batch statistics.
+    tags: [batchnorm, eval]
+
+  - topic: "Reusing Layers"
+    front: "When does transfer learning help vs hurt, and how much to freeze?"
+    back: |
+      Helps most when the new task is **similar** and your dataset is **small**; lower layers' generic features transfer well. Strategy: **freeze** all reused layers, train the new head; then **unfreeze** the top reused layers and fine-tune with a low LR. Output layers and very task-specific top layers transfer poorly — replace/retrain them.
+    tags: [transfer-learning, freezing]
+
+  - topic: "Faster Optimizers"
+    front: "What is Nesterov Accelerated Gradient, and how does it improve momentum?"
+    back: |
+      **NAG** measures the gradient **slightly ahead** in the direction of the momentum (at \\(\\theta + \\beta m\\)) rather than at the current point. This look-ahead correction points more accurately toward the optimum, reducing oscillation and usually converging faster than plain momentum.
+    tags: [nesterov, momentum]
+
+  - topic: "Learning Rate"
+    front: "What is the learning-rate range test (LR finder)?"
+    back: |
+      Train for a few hundred iterations while **exponentially increasing** the LR each step; plot loss vs LR. Loss drops, bottoms out, then explodes. Pick an LR a bit **below** the point where loss starts rising (often ~10× lower than the minimum-loss LR). A cheap way to find a good base LR before a real run.
+    tags: [lr-finder, learning-rate]
+
+  - topic: "Avoiding Overfitting"
+    front: "What is ℓ1/ℓ2 regularization in a neural net, and how does weight decay relate?"
+    back: |
+      Add a penalty on weight magnitudes to the loss — **ℓ2** (shrink smoothly) or **ℓ1** (sparsity). In SGD, ℓ2 penalty is equivalent to **weight decay** (multiply weights by <1 each step). **AdamW** applies *decoupled* weight decay, which generalizes better than adding ℓ2 to the Adam loss. Set via the optimizer's `weight_decay`.
+    tags: [regularization, weight-decay]
+
+  - topic: "Avoiding Overfitting"
+    front: "What is Monte Carlo (MC) Dropout?"
+    back: |
+      Keep **dropout active at inference** and run the model **many times**, averaging the predictions. This approximates Bayesian inference: the mean is a better, more robust prediction and the **variance gives an uncertainty estimate** — all without retraining (just set dropout layers to train mode at predict time).
+    code: |
+      preds = torch.stack([model(X) for _ in range(100)])   # dropout on
+      mean, std = preds.mean(0), preds.std(0)
+    tags: [mc-dropout, uncertainty]
+
+  - topic: "Max-Norm"
+    front: "What is max-norm regularization?"
+    back: |
+      Constrain each neuron's incoming weight vector so its ℓ2 **norm ≤ r**; after each step, if \\(\\lVert w\\rVert_2 > r\\), rescale \\(w \\leftarrow w\\, r/\\lVert w\\rVert_2\\). It limits weight growth (reducing overfitting and helping with exploding gradients) without adding a term to the loss. Lower r = stronger regularization.
+    tags: [max-norm]

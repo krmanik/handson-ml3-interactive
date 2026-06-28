@@ -1,0 +1,88 @@
+chapter: "16"
+title: "Vision and Multimodal Transformers"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Vision Transformer (ViT)"
+    front: "How does a Vision Transformer (ViT) apply Transformers to images?"
+    back: |
+      Split the image into fixed-size **patches** (e.g. 16×16), **linearly embed** each patch into a vector (like a token), add **positional encodings**, prepend a learnable **[CLS]** token, and feed the sequence to a standard **Transformer encoder**. The [CLS] output goes to a classification head. With enough data (or pretraining), ViTs match or beat CNNs.
+    diagram: |
+      <svg viewBox="0 0 320 70" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10">
+        <g>
+          <rect x="5" y="20" width="34" height="34" fill="#dbeafe" stroke="#3b82f6"/>
+          <text x="22" y="64" text-anchor="middle" fill="#475569">image</text>
+          <text x="55" y="40">→ patches →</text>
+          <g fill="#dcfce7" stroke="#22c55e"><rect x="120" y="24" width="16" height="16"/><rect x="140" y="24" width="16" height="16"/><rect x="160" y="24" width="16" height="16"/></g>
+          <text x="185" y="40">+ pos enc →</text>
+          <rect x="245" y="18" width="68" height="38" rx="6" fill="#fef9c3" stroke="#eab308"/>
+          <text x="279" y="41" text-anchor="middle">Transformer</text>
+        </g>
+      </svg>
+    tags: [vit, patches]
+
+  - topic: "ViT vs CNN"
+    front: "ViT vs CNN — inductive bias and data requirements."
+    back: |
+      CNNs have strong built-in **inductive biases** (locality, translation equivariance) → data-efficient. ViTs have **weaker** inductive bias, so they need **large datasets** or heavy **pretraining** to shine, but then scale better and model **global** relationships from layer one. **Hybrid** models (CNN stem + Transformer) combine both strengths. **DeiT** showed ViTs can train on less data with distillation.
+    tags: [inductive-bias, cnn-vs-vit]
+
+  - topic: "Multimodal"
+    front: "What is a multimodal model, and how does CLIP connect images and text?"
+    back: |
+      **Multimodal** models process more than one modality (image + text, audio, etc.) in a shared representation. **CLIP** trains an image encoder and a text encoder with a **contrastive** objective so that matching image–caption pairs have **aligned embeddings**. This enables **zero-shot** image classification: compare an image embedding to text-prompt embeddings of candidate labels.
+    tags: [multimodal, clip, contrastive]
+
+  - topic: "Vision Tasks"
+    front: "Name Transformer-based models for detection and segmentation."
+    back: |
+      - **DETR** — end-to-end object **detection** as a set-prediction problem with a Transformer (no anchors/NMS).
+      - **Segmentation/foundation** — **SAM** (Segment Anything) for promptable segmentation.
+      - **Swin Transformer** — hierarchical ViT with shifted windows, a strong general vision backbone for detection/segmentation.
+    tags: [detr, sam, swin]
+
+  - topic: "Generative Vision-Language"
+    front: "What are vision-language and text-to-image generative models?"
+    back: |
+      - **Captioning / VQA** — vision-language models describe images or answer questions about them.
+      - **Text-to-image** — **DALL·E**, **Stable Diffusion**, **Imagen** generate images from prompts (often diffusion models conditioned on text embeddings).
+      - **VLMs / GPT-4V-style** — combine a vision encoder with an LLM for general image understanding and dialogue.
+    tags: [text-to-image, vlm, captioning]
+
+  - topic: "Exercises"
+    front: "Why do ViTs need more data than CNNs, and what is patch embedding? (Ch.16)"
+    back: |
+      ViTs lack the CNN's built-in **locality/translation** inductive biases, so they must **learn** spatial structure from data — requiring large datasets or strong pretraining/distillation. **Patch embedding** turns an image into a sequence of tokens: cut it into fixed patches and linearly project each into an embedding vector, so a standard Transformer encoder can process the image.
+    tags: [exercise]
+
+  - topic: "Patch Embedding"
+    front: "How big is the token sequence for a ViT, and what is the [CLS] token?"
+    back: |
+      For an H×W image with P×P patches there are \\((H/P)\\times(W/P)\\) patch tokens (e.g. 224/16 → 14×14 = 196). A learnable **[CLS]** token is prepended; after the encoder, its final embedding summarizes the image and feeds the classification head. Positional embeddings are added to all tokens.
+    tags: [vit, cls-token]
+
+  - topic: "Data-Efficient ViT"
+    front: "How do DeiT and distillation make ViTs trainable on less data?"
+    back: |
+      **DeiT** trains ViTs on ImageNet alone (no giant pretraining) using strong **augmentation/regularization** and **knowledge distillation** from a CNN teacher via a special **distillation token**. This injects the CNN's inductive bias, letting ViTs reach high accuracy without hundreds of millions of pretraining images.
+    tags: [deit, distillation]
+
+  - topic: "Hierarchical ViT"
+    front: "What problem does the Swin Transformer solve and how?"
+    back: |
+      Global self-attention on high-res images is **O(n²)** and lacks multi-scale structure. **Swin** computes attention within **local windows** and **shifts** the windows between layers to connect them, while **merging patches** to build a **hierarchical** (pyramid) feature map like a CNN. This makes it efficient and a strong backbone for detection/segmentation.
+    tags: [swin, hierarchical]
+
+  - topic: "Self-Supervised Vision"
+    front: "What are MAE and DINO (self-supervised vision pretraining)?"
+    back: |
+      - **MAE (Masked Autoencoder)** — mask ~75% of patches and reconstruct them; learns rich features without labels, then fine-tune.
+      - **DINO** — self-distillation with no labels; produces features whose attention maps **segment objects** emergently.
+
+      Both pretrain ViTs on unlabeled images, mirroring BERT-style masking in vision.
+    tags: [mae, dino, self-supervised]
+
+  - topic: "Multimodal Architectures"
+    front: "How do modern multimodal LLMs combine vision and language?"
+    back: |
+      A **vision encoder** (often a ViT) turns the image into embeddings that are **projected** into the language model's token space and fed alongside text tokens (e.g. **Flamingo**, **LLaVA**, GPT-4V-style). The LLM then reasons over both, enabling captioning, VQA, and image-grounded chat. CLIP-style pretraining often initializes the vision side.
+    tags: [multimodal, vlm, llava]

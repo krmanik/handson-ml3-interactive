@@ -1,0 +1,261 @@
+chapter: "02"
+title: "End-to-End Machine Learning Project"
+part: "I. The Fundamentals of Machine Learning"
+cards:
+  - topic: "Big Picture"
+    front: "List the 8 main steps of an end-to-end ML project (Géron's checklist)."
+    back: |
+      1. **Frame the problem** & look at the big picture.
+      2. **Get the data**.
+      3. **Explore & visualize** to gain insights.
+      4. **Prepare the data** for ML algorithms.
+      5. **Select and train** a model.
+      6. **Fine-tune** the model.
+      7. **Present** your solution.
+      8. **Launch, monitor, and maintain** the system.
+    tags: [workflow, checklist]
+
+  - topic: "Frame the Problem"
+    front: "What questions frame an ML problem, using the California housing example?"
+    back: |
+      - **Business objective?** Output feeds a downstream investment system — so the goal is a usable prediction, not just an accurate number.
+      - **Current solution?** Manual estimates, ~10–20% error → baseline to beat.
+      - **Type?** Supervised (labeled prices), **regression** (predict a value), specifically **multiple regression** (many features) and **univariate** (one target), **batch** learning (data fits in memory, no continuous flow).
+    tags: [framing]
+
+  - topic: "Select a Performance Measure"
+    front: "RMSE vs MAE — formulas and when to prefer each."
+    back: |
+      **RMSE** (ℓ2 norm) — penalizes large errors more; the default for regression:
+      \\[ \\text{RMSE} = \\sqrt{\\tfrac{1}{m}\\sum_{i=1}^{m}\\big(h(x^{(i)})-y^{(i)}\\big)^2} \\]
+      **MAE** (ℓ1 norm) — more robust to **outliers**:
+      \\[ \\text{MAE} = \\tfrac{1}{m}\\sum_{i=1}^{m}\\big|h(x^{(i)})-y^{(i)}\\big| \\]
+      Higher-norm metrics focus more on large values, so RMSE is more outlier-sensitive than MAE. With bell-shaped errors, RMSE works well.
+    tags: [rmse, mae, metrics]
+
+  - topic: "Create a Test Set"
+    front: "Why create the test set *immediately*, and how do you make the split stable across runs?"
+    back: |
+      To avoid **data snooping bias** — if you look at the test set, your brain overfits to it and the generalization estimate becomes optimistic.
+      Make the split **stable** so the same instances stay in test across runs (otherwise you'll eventually see all data). Options: fix a random seed, or hash each instance's **identifier** and send it to test if the hash is below a threshold (robust to dataset updates).
+    code: |
+      from sklearn.model_selection import train_test_split
+      train_set, test_set = train_test_split(
+          housing, test_size=0.2, random_state=42)
+    tags: [test-set, snooping]
+
+  - topic: "Create a Test Set"
+    front: "What is stratified sampling and why use it for the housing test set?"
+    back: |
+      **Stratified sampling** divides the population into homogeneous **strata** and samples the right proportion from each, so the test set mirrors the whole population on an important attribute. Here median income is split into income **categories**; pure random sampling could under/over-represent a category (**sampling bias**), skewing the estimate.
+    code: |
+      from sklearn.model_selection import train_test_split
+      housing["income_cat"] = pd.cut(housing["median_income"],
+          bins=[0,1.5,3.0,4.5,6.0,np.inf], labels=[1,2,3,4,5])
+      strat_train, strat_test = train_test_split(
+          housing, test_size=0.2, stratify=housing["income_cat"], random_state=42)
+    tags: [stratified, sampling-bias]
+
+  - topic: "Explore & Visualize"
+    front: "What does the standard correlation coefficient measure, and its key limitation?"
+    back: |
+      Pearson's **r** measures **linear** correlation, in [−1, 1]: +1 strong positive, −1 strong negative, 0 no *linear* correlation.
+      **Limitation:** it captures only **linear** relationships — it can completely miss strong **nonlinear** ones (and says nothing about slope). Use `corr()` plus a `scatter_matrix` to actually see relationships.
+    code: |
+      corr = housing.corr(numeric_only=True)
+      corr["median_house_value"].sort_values(ascending=False)
+    tags: [correlation, eda]
+
+  - topic: "Prepare the Data"
+    front: "Three strategies to handle missing values, and the sklearn tool that does it cleanly."
+    back: |
+      1. Drop the **rows** with missing values (`dropna`).
+      2. Drop the whole **attribute/column** (`drop`).
+      3. **Impute** — fill with a value (median, mean, 0...). Preferred; compute the value on the *training* set and reuse it later.
+
+      Use `SimpleImputer(strategy="median")` so the learned medians are stored and applied consistently to new data.
+    code: |
+      from sklearn.impute import SimpleImputer
+      imputer = SimpleImputer(strategy="median")
+      imputer.fit(housing_num)
+      X = imputer.transform(housing_num)   # imputer.statistics_ holds the medians
+    tags: [missing-values, imputer]
+
+  - topic: "Prepare the Data"
+    front: "How do you turn categorical text attributes into numbers? OrdinalEncoder vs OneHotEncoder."
+    back: |
+      - **OrdinalEncoder** → integer per category. Fine only when categories have a meaningful **order** (bad < good < excellent); otherwise the model wrongly assumes nearby numbers are similar.
+      - **OneHotEncoder** → one binary attribute per category (a **sparse** matrix by default). Use for unordered categories like `ocean_proximity`.
+    code: |
+      from sklearn.preprocessing import OneHotEncoder
+      cat_encoder = OneHotEncoder()
+      housing_cat_1hot = cat_encoder.fit_transform(housing[["ocean_proximity"]])
+    tags: [categorical, onehot]
+
+  - topic: "Feature Scaling"
+    front: "Min-max scaling vs standardization — formulas and trade-offs. Why fit only on training data?"
+    back: |
+      ML algorithms behave badly when features have very different scales.
+      - **Min-max (normalization)** → range [0,1]: \\( x' = \\dfrac{x-\\min}{\\max-\\min} \\). Bounded, but **sensitive to outliers**.
+      - **Standardization** → zero mean, unit variance: \\( x' = \\dfrac{x-\\mu}{\\sigma} \\). Unbounded, much **less affected by outliers**.
+
+      **Fit scalers (and all transformers) on the training set only**, then `transform` train, validation, and test — otherwise you leak test information.
+    code: |
+      from sklearn.preprocessing import StandardScaler, MinMaxScaler
+      std_scaler = StandardScaler()
+      housing_scaled = std_scaler.fit_transform(housing_num)
+    tags: [scaling, standardization, leakage]
+
+  - topic: "Custom Transformers & Pipelines"
+    front: "Why use a Pipeline / ColumnTransformer, and what does it guarantee?"
+    back: |
+      A **Pipeline** chains transformers (and a final estimator) so the whole sequence runs with one `fit`/`transform`. A **ColumnTransformer** applies different pipelines to different columns (numeric vs categorical). Benefits: one object to apply identically to train/val/test/production → **no leakage, no forgotten steps**, easy to cross-validate and tune end-to-end.
+    code: |
+      from sklearn.pipeline import Pipeline, make_pipeline
+      from sklearn.compose import ColumnTransformer
+      num_pipeline = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
+      preprocessing = ColumnTransformer([
+          ("num", num_pipeline, num_attribs),
+          ("cat", OneHotEncoder(handle_unknown="ignore"), cat_attribs),
+      ])
+    tags: [pipeline, columntransformer]
+
+  - topic: "Select and Train"
+    front: "What is cross-validation and why prefer it to a single validation split?"
+    back: |
+      **k-fold cross-validation** splits training data into k folds, trains k times (each fold held out once as validation), giving k scores → a **mean and standard deviation** (a measure of precision). Better than one split: uses all data for both train and validation and reveals score variance. `cross_val_score` uses **utility** (higher=better), so use the negative RMSE.
+    code: |
+      from sklearn.model_selection import cross_val_score
+      scores = -cross_val_score(model, housing, labels,
+          scoring="neg_root_mean_squared_error", cv=10)
+      print(scores.mean(), scores.std())
+    tags: [cross-validation]
+
+  - topic: "Fine-Tune"
+    front: "GridSearchCV vs RandomizedSearchCV — when to use each?"
+    back: |
+      - **GridSearchCV** — exhaustively tries every combination in a small, discrete hyperparameter grid. Good when the search space is small.
+      - **RandomizedSearchCV** — samples a fixed number of random combinations from (possibly continuous) distributions. Scales to large spaces and gives a controllable compute budget. Both can use cross-validation and refit the best model.
+    code: |
+      from sklearn.model_selection import GridSearchCV
+      grid = GridSearchCV(pipeline, param_grid, cv=3,
+          scoring="neg_root_mean_squared_error")
+      grid.fit(housing, labels)
+      grid.best_params_
+    tags: [grid-search, tuning]
+
+  - topic: "Fine-Tune"
+    front: "How do you evaluate the FINAL model, and how do you report uncertainty?"
+    back: |
+      Run the chosen model **once** on the held-out **test set** (transform with the fitted pipeline — never refit). Report a **95% confidence interval** for the generalization error so stakeholders see the uncertainty, not just a point estimate.
+    code: |
+      from scipy import stats
+      confidence = 0.95
+      errors = (final_predictions - y_test) ** 2
+      np.sqrt(stats.t.interval(confidence, len(errors)-1,
+          loc=errors.mean(), scale=stats.sem(errors)))
+    tags: [test-set, confidence-interval]
+
+  - topic: "Launch & Maintain"
+    front: "What must you do after deployment? (launch, monitor, maintain)"
+    back: |
+      - **Save** the full pipeline+model (e.g. `joblib`), serve it (web service / cloud).
+      - **Monitor** live performance and trigger alerts on degradation — models **rot** as data drifts.
+      - Monitor **input data quality** (sensors failing, stale sources).
+      - **Retrain regularly** on fresh data (automate it).
+      - Keep backups of models/data to roll back quickly.
+    tags: [deployment, monitoring]
+
+  - topic: "Exercises"
+    front: "Would replacing GridSearchCV with a RandomizedSearchCV help, and what's a single-pipeline benefit? (Ch.2 exercises)"
+    back: |
+      Yes — **RandomizedSearchCV** explores a far larger hyperparameter space within a fixed budget and samples continuous ranges, often finding better settings faster than an exhaustive grid. Putting **all preparation + the model in one pipeline** lets you tune preprocessing hyperparameters jointly and apply the exact same transformations everywhere, eliminating leakage and train/serve skew.
+    tags: [exercise]
+
+  - topic: "Frame the Problem"
+    front: "What is a data pipeline, and why does it matter for framing?"
+    back: |
+      A **pipeline** is a sequence of data-processing **components** that run asynchronously: each pulls in data, transforms it, and outputs to a store the next component reads. Components are self-contained, so a broken one can go unnoticed (stale data) — robust **monitoring** is essential.
+    tags: [pipeline]
+
+  - topic: "Select a Performance Measure"
+    front: "What are ℓ1, ℓ2, and ℓk norms, and how do they relate to MAE/RMSE?"
+    back: |
+      A norm measures vector size. **ℓ2 (Euclidean)** → RMSE; **ℓ1 (Manhattan)** → MAE. Higher k in the **ℓk norm** focuses more on large values and ignores small ones. The higher the norm, the more **sensitive to outliers** — so RMSE > MAE in outlier sensitivity. With few outliers and bell-shaped errors, RMSE is preferred.
+    tags: [norms, rmse, mae]
+
+  - topic: "Check the Assumptions"
+    front: "Why list and verify assumptions before coding (housing example)?"
+    back: |
+      You must confirm what the downstream system actually needs. If the housing prices feed a system that only needs **categories** (cheap/medium/expensive), it's a **classification** task, not regression — building a regressor would be wasted effort. Verifying assumptions early (talk to the consuming team) avoids solving the wrong problem.
+    tags: [assumptions]
+
+  - topic: "Get the Data"
+    front: "Why is `value_counts()` and `describe()` / `hist()` the first thing to run on new data?"
+    back: |
+      Quick structure check: `head()` previews rows, `info()` shows dtypes & nulls, `value_counts()` summarizes categoricals, `describe()` gives numeric stats, and `hist()` plots distributions. These reveal **capped/clipped** attributes, **tail-heavy** distributions (may need transforming), and very different **scales** (need scaling) before any modeling.
+    code: |
+      housing.info(); housing["ocean_proximity"].value_counts()
+      housing.describe(); housing.hist(bins=50, figsize=(12,8))
+    tags: [eda]
+
+  - topic: "Create a Test Set"
+    front: "Why can a purely random train_test_split be dangerous on updated datasets?"
+    back: |
+      Re-running a random split (or `np.random.permutation`) picks **different** test instances each run, so over time the model sees the whole dataset — leaking the test set. Stable fixes: set a permanent `random_state`, or compute a **hash of each row's identifier** and assign to test if the hash is below a threshold (survives adding new rows).
+    tags: [test-set, stability]
+
+  - topic: "Explore & Visualize"
+    front: "How do you visualize geographical/correlation structure, and what is the scatter_matrix?"
+    back: |
+      Plot lat/long with `alpha` to reveal density, marker **size** = population, **color** = price → shows prices correlate with location & ocean proximity. `scatter_matrix` plots every numeric pair (and histograms on the diagonal) to spot correlations — median income shows the strongest, clearest trend with house value.
+    code: |
+      from pandas.plotting import scatter_matrix
+      scatter_matrix(housing[["median_house_value","median_income",
+          "total_rooms","housing_median_age"]], figsize=(12,8))
+    tags: [visualization, scatter-matrix]
+
+  - topic: "Experiment with Attributes"
+    front: "What is feature engineering by attribute combination? Housing example."
+    back: |
+      Combining raw attributes can yield far more predictive features. E.g. `rooms_per_house = total_rooms/households`, `bedrooms_ratio = total_bedrooms/total_rooms`, `people_per_house` — `bedrooms_ratio` correlates with price much more strongly than the raw counts. Iterate: explore → engineer → re-check correlations.
+    tags: [feature-engineering]
+
+  - topic: "Custom Transformers"
+    front: "How do you write a custom scikit-learn transformer, and which methods are required?"
+    back: |
+      Subclass `BaseEstimator` + `TransformerMixin` and implement **`fit`** (returns self, learns any state) and **`transform`**. `TransformerMixin` gives `fit_transform` free; `BaseEstimator` gives `get/set_params` for tuning. Use `FunctionTransformer` for stateless transforms. This lets custom steps drop into Pipelines/ColumnTransformers.
+    code: |
+      from sklearn.base import BaseEstimator, TransformerMixin
+      class StandardScalerClone(BaseEstimator, TransformerMixin):
+          def fit(self, X, y=None):
+              self.mean_ = X.mean(axis=0); self.scale_ = X.std(axis=0); return self
+          def transform(self, X):
+              return (X - self.mean_) / self.scale_
+    tags: [custom-transformer]
+
+  - topic: "Feature Scaling"
+    front: "How do you transform a heavy-tailed feature, and what's the point of a target transform?"
+    back: |
+      Heavy-tailed features hurt many models — apply **log** (or **square-root**) to compress the tail, or **bucketize**. For multimodal features, add **RBF similarity** features to key peaks (`rbf_kernel`). You can also transform the **target**; `TransformedTargetRegressor` fits on the transformed target and **inverse-transforms** predictions automatically.
+    tags: [scaling, transform, rbf]
+
+  - topic: "Fine-Tune"
+    front: "How do you read feature importances from a fitted random forest inside a pipeline?"
+    back: |
+      `feature_importances_` ranks how much each feature reduces impurity. Map them back to names (from the ColumnTransformer's `get_feature_names_out`) to **drop weak features** and simplify the model. It's a quick, built-in form of feature selection.
+    code: |
+      importances = final_model["random_forest"].feature_importances_
+      sorted(zip(importances, attribs), reverse=True)
+    tags: [feature-importance, tuning]
+
+  - topic: "Launch & Maintain"
+    front: "How do you save and reload the full model for production?"
+    back: |
+      Persist the **entire pipeline** (preprocessing + model) with `joblib`, so production applies identical transforms. Reload it in the serving code and call `predict`. Save the **library versions** too, since unpickling needs compatible code.
+    code: |
+      import joblib
+      joblib.dump(final_model, "my_model.pkl")
+      model = joblib.load("my_model.pkl")          # in production
+      model.predict(new_data)
+    tags: [deployment, joblib]

@@ -1,0 +1,168 @@
+chapter: "03"
+title: "Classification"
+part: "I. The Fundamentals of Machine Learning"
+cards:
+  - topic: "MNIST"
+    front: "What is the MNIST dataset and why is it the 'hello world' of ML?"
+    back: |
+      70,000 small (28×28) grayscale images of handwritten digits 0–9, each with a label. Each image flattens to **784 features** (pixel intensities 0–255). It's well-studied, easy to load, and lets you focus on classification technique. Standard split: first **60,000** train, last **10,000** test (already shuffled).
+    code: |
+      from sklearn.datasets import fetch_openml
+      mnist = fetch_openml('mnist_784', as_frame=False)
+      X, y = mnist.data, mnist.target
+      X_train, X_test, y_train, y_test = X[:60000], X[60000:], y[:60000], y[60000:]
+    tags: [mnist, dataset]
+
+  - topic: "Binary Classifier"
+    front: "How do you build a binary '5-detector' and why start with SGDClassifier?"
+    back: |
+      Make a boolean target (`y==5`), then train a classifier on it. **SGDClassifier** uses **Stochastic Gradient Descent**: trains on instances one at a time, handles **very large datasets** efficiently, and supports **online learning** — a good first classifier.
+    code: |
+      from sklearn.linear_model import SGDClassifier
+      y_train_5 = (y_train == '5')
+      sgd = SGDClassifier(random_state=42)
+      sgd.fit(X_train, y_train_5)
+      sgd.predict([some_digit])
+    tags: [binary, sgd]
+
+  - topic: "Performance Measures"
+    front: "Why is accuracy a poor metric for classifiers, especially on skewed data?"
+    back: |
+      With a **skewed** dataset (some classes far more frequent), a dumb classifier can score high accuracy by always predicting the majority class. For MNIST-5, only ~10% are 5s, so 'never-5' achieves ~90% accuracy. Prefer the **confusion matrix**, precision, recall, and F1.
+    tags: [accuracy, skew]
+
+  - topic: "Confusion Matrix"
+    front: "What does a confusion matrix show? Define TP, FP, TN, FN."
+    back: |
+      Rows = **actual** classes, columns = **predicted** classes; entry (i,j) = # of class-i instances predicted as j. For a binary problem:
+      - **TP** true positive, **FP** false positive (Type I),
+      - **TN** true negative, **FN** false negative (Type II).
+      A perfect classifier has nonzero entries only on the main diagonal.
+    code: |
+      from sklearn.metrics import confusion_matrix
+      from sklearn.model_selection import cross_val_predict
+      y_pred = cross_val_predict(sgd, X_train, y_train_5, cv=3)
+      confusion_matrix(y_train_5, y_pred)
+    tags: [confusion-matrix]
+
+  - topic: "Precision and Recall"
+    front: "Define precision, recall, and F1 score with formulas."
+    back: |
+      \\[ \\text{precision} = \\frac{TP}{TP+FP}, \\qquad \\text{recall} = \\frac{TP}{TP+FN} \\]
+      - **Precision** — of those predicted positive, how many really are.
+      - **Recall (sensitivity / TPR)** — of all real positives, how many were caught.
+      - **F1** — harmonic mean (favors balanced precision & recall):
+      \\[ F_1 = \\frac{2}{\\frac{1}{P}+\\frac{1}{R}} = \\frac{2\\,P\\,R}{P+R} \\]
+    code: |
+      from sklearn.metrics import precision_score, recall_score, f1_score
+      precision_score(y_train_5, y_pred); recall_score(y_train_5, y_pred); f1_score(y_train_5, y_pred)
+    tags: [precision, recall, f1]
+
+  - topic: "Precision/Recall Tradeoff"
+    front: "Explain the precision/recall tradeoff and the role of the decision threshold."
+    back: |
+      A classifier scores each instance; predicting positive when **score ≥ threshold**. **Raising** the threshold → higher precision, lower recall; **lowering** it → higher recall, lower precision. You can't increase both freely. Pick the threshold from the precision/recall-vs-threshold curve to hit a target (e.g. 90% precision). Use `decision_function` to get scores.
+    code: |
+      y_scores = cross_val_predict(sgd, X_train, y_train_5, cv=3,
+                                   method="decision_function")
+      from sklearn.metrics import precision_recall_curve
+      precisions, recalls, thresholds = precision_recall_curve(y_train_5, y_scores)
+    diagram: |
+      <svg viewBox="0 0 360 60" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+        <line x1="20" y1="40" x2="340" y2="40" stroke="#475569"/>
+        <text x="20" y="56" fill="#475569">low threshold → high recall</text>
+        <text x="200" y="56" fill="#475569">high threshold → high precision →</text>
+        <polygon points="340,40 332,36 332,44" fill="#475569"/>
+      </svg>
+    tags: [threshold, tradeoff]
+
+  - topic: "ROC Curve"
+    front: "What is the ROC curve and AUC? When prefer the PR curve instead?"
+    back: |
+      The **ROC** plots **true positive rate (recall)** vs **false positive rate (FPR = 1 − specificity)** across thresholds. **AUC** = area under it: 1.0 perfect, 0.5 random.
+      **Prefer the precision/recall (PR) curve** when the **positive class is rare** or you care more about false positives — ROC can look optimistic on skewed data.
+    code: |
+      from sklearn.metrics import roc_auc_score
+      roc_auc_score(y_train_5, y_scores)
+    tags: [roc, auc]
+
+  - topic: "Multiclass Classification"
+    front: "OvR vs OvO strategies for turning binary classifiers into multiclass."
+    back: |
+      - **One-vs-Rest (OvR / OvA)** — train N binary classifiers (each: this class vs all others); pick the highest score. N classifiers.
+      - **One-vs-One (OvO)** — train one classifier per **pair** of classes → N(N−1)/2; each trains on only the two classes' data. Used for algorithms that scale badly with data size (e.g. SVMs). Scikit-learn picks a sensible default automatically.
+    tags: [multiclass, ovr, ovo]
+
+  - topic: "Error Analysis"
+    front: "How do you do error analysis on a multiclass classifier?"
+    back: |
+      Look at the **confusion matrix** (normalize by row to see error *rates*, and zero the diagonal to highlight mistakes). Bright off-diagonal cells reveal systematic confusions (e.g. 3↔5, 8 attracting many). Then inspect misclassified images to find fixes — more data for confused classes, new features (e.g. closed-loop counts), or preprocessing (de-skew/center).
+    code: |
+      from sklearn.metrics import ConfusionMatrixDisplay
+      ConfusionMatrixDisplay.from_predictions(y_train, y_pred,
+          normalize="true", values_format=".0%")
+    tags: [error-analysis]
+
+  - topic: "Multilabel Classification"
+    front: "What is multilabel classification? Give an example and an evaluation metric."
+    back: |
+      A classifier outputs **multiple binary labels** per instance (e.g. a face recognizer tagging which of several known people appear). One approach: a `KNeighborsClassifier` (supports multilabel) on a target matrix. Evaluate with the **average F1 across labels** (`average="macro"` for equal weight, or `"weighted"` by support).
+    code: |
+      import numpy as np
+      y_large = (y_train >= '7'); y_odd = (y_train.astype(int) % 2 == 1)
+      y_multi = np.c_[y_large, y_odd]
+      from sklearn.neighbors import KNeighborsClassifier
+      KNeighborsClassifier().fit(X_train, y_multi)
+    tags: [multilabel]
+
+  - topic: "Multioutput Classification"
+    front: "What is multioutput–multiclass classification? Book example?"
+    back: |
+      A generalization of multilabel where each label can itself be **multiclass**. Book example: a **denoiser** — input a noisy digit image, output a clean image where every one of the 784 pixels is a label with 256 possible intensity values. Here classification and regression blur together.
+    tags: [multioutput, denoising]
+
+  - topic: "Exercises"
+    front: "What MNIST test accuracy target does Ch.3 ask you to reach, and a key trick to get there? (Ex. 1 & data augmentation)"
+    back: |
+      Build a `KNeighborsClassifier` and grid-search `weights` and `n_neighbors` to exceed **97%** test accuracy. **Data augmentation** (shifting each training image one pixel up/down/left/right to quadruple the set) pushes it past **98%** — expanding the training set with realistic variations reduces overfitting.
+    tags: [exercise, augmentation]
+
+  - topic: "Cross-Validation"
+    front: "Why use cross_val_predict, and how does it differ from cross_val_score?"
+    back: |
+      `cross_val_score` returns a **score** per fold. `cross_val_predict` returns a **clean out-of-sample prediction** for **every** instance (each predicted by a model that didn't train on it). Those predictions feed the confusion matrix, precision/recall, and ROC analysis without leakage.
+    code: |
+      from sklearn.model_selection import cross_val_predict
+      y_pred = cross_val_predict(sgd, X_train, y_train_5, cv=3)
+    tags: [cross-validation]
+
+  - topic: "Precision/Recall"
+    front: "How do you pick a decision threshold to guarantee, say, 90% precision?"
+    back: |
+      Get scores with `cross_val_predict(..., method="decision_function")`, build the precision/recall-vs-threshold curve, then choose the **lowest threshold** giving ≥ 90% precision and predict positive when `score ≥ threshold`. Raising precision lowers recall — read the recall you'd accept off the same curve.
+    code: |
+      idx = (precisions >= 0.90).argmax()
+      threshold = thresholds[idx]
+      y_pred_90 = (y_scores >= threshold)
+    tags: [threshold, precision]
+
+  - topic: "ROC vs PR"
+    front: "Rule of thumb: when to use the PR curve vs the ROC curve?"
+    back: |
+      Prefer the **PR curve** when the **positive class is rare** or you care more about **false positives** than false negatives. Prefer **ROC/AUC** when classes are roughly balanced and false positives/negatives matter similarly. ROC can look deceptively good on skewed data because the large negative class inflates the FPR denominator.
+    tags: [roc, pr-curve]
+
+  - topic: "Error Analysis"
+    front: "How does preprocessing (e.g. de-skewing) help fix confusion between digits?"
+    back: |
+      Inspecting misclassified images reveals **systematic** errors. Many 3↔5, 8↔9 confusions come from **shift/rotation**. Centering/de-skewing the digits, or augmenting training data with shifted copies, makes features more consistent and removes much of the confusion — error analysis points directly to such fixes.
+    tags: [error-analysis, preprocessing]
+
+  - topic: "Multiclass"
+    front: "How can you boost a classifier's multiclass accuracy by scaling inputs?"
+    back: |
+      Many classifiers (SVM, SGD) are sensitive to feature scale. Simply `StandardScaler`-ing the pixel inputs before training can raise cross-val accuracy by several points — a quick, leakage-free win to try before more complex changes.
+    code: |
+      from sklearn.preprocessing import StandardScaler
+      X_scaled = StandardScaler().fit_transform(X_train.astype("float64"))
+    tags: [multiclass, scaling]

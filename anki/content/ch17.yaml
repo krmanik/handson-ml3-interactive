@@ -1,0 +1,97 @@
+chapter: "17"
+title: "Speeding Up Transformers"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Attention Cost"
+    front: "Why is standard self-attention expensive, and what scales quadratically?"
+    back: |
+      Self-attention computes pairwise scores between **all token pairs**, so compute and memory grow as **O(n²)** in sequence length n (the n×n attention matrix). This makes long sequences (long documents, high-res images) very costly — the main bottleneck the chapter attacks.
+    tags: [quadratic, bottleneck]
+
+  - topic: "Efficient Attention"
+    front: "Name approaches to make attention cheaper than O(n²)."
+    back: |
+      - **Sparse attention** — attend to a subset (local windows + a few global tokens): **Longformer**, **BigBird**.
+      - **Low-rank / kernel** approximations — **Linformer**, **Performer** → ~O(n).
+      - **FlashAttention** — exact attention with an IO-aware, memory-efficient GPU kernel (huge speed/memory win without approximation).
+    tags: [sparse-attention, flashattention, linformer]
+
+  - topic: "KV Cache"
+    front: "What is the KV cache and why does it speed up autoregressive generation?"
+    back: |
+      During generation, each new token's attention needs the **keys and values** of all previous tokens. The **KV cache** stores them so they're computed **once** and reused, turning per-step cost from recomputing all of them into just the new token — a major inference speedup (at the cost of memory that grows with sequence length).
+    tags: [kv-cache, inference]
+
+  - topic: "Quantization"
+    front: "What is quantization and how does it speed up / shrink models?"
+    back: |
+      Store/compute weights (and sometimes activations) in **lower precision** — FP16/BF16, **INT8**, even **4-bit** — instead of FP32. This cuts **memory** and **bandwidth** and speeds matrix multiplies, with little accuracy loss. **Post-training quantization** is quick; **quantization-aware training** recovers more accuracy. Enables running big LLMs on modest hardware.
+    tags: [quantization, int8]
+
+  - topic: "Pruning & Distillation"
+    front: "Compare pruning and knowledge distillation for model compression."
+    back: |
+      - **Pruning** — remove unimportant weights/neurons/heads (sparsity) to shrink and speed the model.
+      - **Knowledge distillation** — train a small **student** to mimic a large **teacher**'s soft outputs, transferring its behavior into a much smaller, faster model (e.g. **DistilBERT**).
+
+      Often combined with quantization.
+    tags: [pruning, distillation]
+
+  - topic: "Mixed Precision"
+    front: "What is mixed-precision training and its benefit?"
+    back: |
+      Run most operations in **half precision** (FP16/BF16) while keeping a master copy of weights and certain reductions in FP32, with **loss scaling** to avoid underflow. Roughly **2× faster** training and ~half the memory on modern GPUs (Tensor Cores), with negligible accuracy loss. In PyTorch: `torch.cuda.amp.autocast` + `GradScaler`.
+    code: |
+      scaler = torch.cuda.amp.GradScaler()
+      with torch.cuda.amp.autocast():
+          loss = loss_fn(model(xb), yb)
+      scaler.scale(loss).backward(); scaler.step(opt); scaler.update()
+    tags: [mixed-precision, amp]
+
+  - topic: "Scaling Inference"
+    front: "Techniques to serve large Transformers efficiently at scale."
+    back: |
+      - **Batching** requests; **continuous/dynamic batching**.
+      - **KV-cache** reuse + paged attention (vLLM).
+      - **Model/tensor parallelism** to split a model across GPUs.
+      - **Quantization + distillation** for smaller footprints.
+      - **Speculative decoding** — a small draft model proposes tokens a big model verifies, cutting latency.
+    tags: [serving, parallelism, speculative-decoding]
+
+  - topic: "Exercises"
+    front: "Why does sequence length matter so much for Transformer cost, and how does quantization help deployment? (Ch.17)"
+    back: |
+      Attention is **O(n²)** in sequence length, so doubling length **quadruples** attention compute and memory — long contexts dominate cost. **Quantization** lowers numeric precision (e.g. INT8/4-bit), shrinking model size and memory bandwidth and speeding matrix multiplies, so large models fit and run faster on limited hardware with minimal accuracy loss.
+    tags: [exercise]
+
+  - topic: "Multi-Query Attention"
+    front: "What are Multi-Query and Grouped-Query Attention, and why do they speed inference?"
+    back: |
+      Standard multi-head attention stores separate K/V per head → large **KV cache**. **Multi-Query Attention (MQA)** shares **one** K/V across all heads; **Grouped-Query (GQA)** shares K/V across small groups. Both shrink the KV cache and memory bandwidth, greatly **speeding generation** with minimal quality loss (used in Llama-2/3, etc.).
+    tags: [mqa, gqa, kv-cache]
+
+  - topic: "FlashAttention"
+    front: "How does FlashAttention speed attention without approximating it?"
+    back: |
+      It computes **exact** attention but is **IO-aware**: it tiles Q/K/V into SRAM and fuses the softmax+matmul so it never materializes the full n×n attention matrix in slow GPU HBM. This cuts memory from O(n²) to O(n) and is several times faster — purely a better implementation, no accuracy change.
+    tags: [flashattention, io-aware]
+
+  - topic: "Quantization Schemes"
+    front: "Post-training quantization vs quantization-aware training vs GPTQ/bitsandbytes?"
+    back: |
+      - **PTQ** — quantize a trained model directly; fast, small accuracy drop.
+      - **QAT** — simulate quantization **during training** so the model adapts; best accuracy, costly.
+      - **GPTQ / AWQ / bitsandbytes** — LLM-specific PTQ to **4-bit** with calibration, enabling huge models on a single GPU.
+    tags: [ptq, qat, gptq]
+
+  - topic: "Distillation Detail"
+    front: "What is the temperature in knowledge distillation, and the student loss?"
+    back: |
+      The teacher's logits are softened with a **temperature T** (higher T → softer probabilities revealing class similarities — 'dark knowledge'). The student minimizes a blend of **distillation loss** (KL to the teacher's soft targets at temperature T) and the ordinary **hard-label** cross-entropy. DistilBERT keeps ~97% of BERT's accuracy at ~40% the size.
+    tags: [distillation, temperature]
+
+  - topic: "Efficient Serving"
+    front: "What is PagedAttention / vLLM and continuous batching?"
+    back: |
+      **PagedAttention** (vLLM) manages the KV cache like OS **paged virtual memory**, eliminating fragmentation so far more requests fit in GPU memory. **Continuous (in-flight) batching** swaps finished sequences out and new ones in **mid-batch**, keeping the GPU saturated. Together they multiply LLM serving throughput.
+    tags: [vllm, paged-attention, batching]

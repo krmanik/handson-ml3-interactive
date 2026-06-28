@@ -1,0 +1,173 @@
+chapter: "12"
+title: "Deep Computer Vision Using CNNs"
+part: "II. Neural Networks and Deep Learning"
+cards:
+  - topic: "Convolutional Layers"
+    front: "What is a convolutional layer, and why is it better than a dense layer for images?"
+    back: |
+      Each neuron connects only to a small **receptive field** of the previous layer and **shares weights** (a **filter/kernel**) across the whole image. Benefits: far **fewer parameters**, **translation invariance** (a learned feature is detected anywhere), and it preserves **2-D spatial structure**. Stacking conv layers builds a **hierarchy** — edges → textures → parts → objects.
+    code: |
+      import torch.nn as nn
+      nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)
+    tags: [convolution, filter]
+
+  - topic: "Convolutional Layers"
+    front: "Define stride, padding, and feature/feature-map. How do they affect output size?"
+    back: |
+      - **Filter / kernel** — small weight matrix slid over the input.
+      - **Feature map** — the output of one filter (one per filter ⇒ depth = #filters).
+      - **Stride** — step size of the slide; stride > 1 **downsamples**.
+      - **Padding** — `"same"` pads zeros to keep spatial size; `"valid"` (none) shrinks it.
+
+      Output size ≈ \\(\\lfloor (W - F + 2P)/S \\rfloor + 1\\).
+    tags: [stride, padding, feature-map]
+
+  - topic: "Pooling Layers"
+    front: "What does a pooling layer do, and max vs average pooling?"
+    back: |
+      Pooling **downsamples** each feature map to cut computation, memory, and parameters, and adds a little **translation invariance**. It has **no weights**.
+      - **Max pooling** — takes the max in each window; keeps the strongest activations (most common).
+      - **Average pooling** — takes the mean.
+      - **Global average pooling** — averages each whole feature map to one number (common before the output layer).
+    code: |
+      nn.MaxPool2d(kernel_size=2)        # halves H and W
+      nn.AdaptiveAvgPool2d(1)            # global average pooling
+    tags: [pooling, maxpool]
+
+  - topic: "CNN Architecture"
+    front: "Describe the typical CNN architecture pattern."
+    back: |
+      Stack **[Conv → ReLU → (Conv → ReLU) → Pool]** blocks, doubling the number of filters as spatial size shrinks, then **flatten / global-pool** and finish with a few **dense** layers + softmax output. Deeper into the net: smaller feature maps, more channels (more abstract features).
+    diagram: |
+      <svg viewBox="0 0 360 70" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="10">
+        <g>
+          <rect x="5"   y="20" width="50" height="34" fill="#dbeafe" stroke="#3b82f6"/><text x="30" y="41" text-anchor="middle">Conv+ReLU</text>
+          <rect x="65"  y="24" width="40" height="26" fill="#fce7f3" stroke="#db2777"/><text x="85" y="41" text-anchor="middle">Pool</text>
+          <rect x="115" y="20" width="50" height="34" fill="#dbeafe" stroke="#3b82f6"/><text x="140" y="41" text-anchor="middle">Conv+ReLU</text>
+          <rect x="175" y="24" width="40" height="26" fill="#fce7f3" stroke="#db2777"/><text x="195" y="41" text-anchor="middle">Pool</text>
+          <rect x="225" y="22" width="55" height="30" fill="#dcfce7" stroke="#22c55e"/><text x="252" y="41" text-anchor="middle">Flatten</text>
+          <rect x="290" y="22" width="60" height="30" fill="#fef9c3" stroke="#eab308"/><text x="320" y="41" text-anchor="middle">Dense→softmax</text>
+        </g>
+      </svg>
+    tags: [architecture]
+
+  - topic: "Classic Architectures"
+    front: "Summarize LeNet-5, AlexNet, GoogLeNet, VGG, and ResNet contributions."
+    back: |
+      - **LeNet-5** (1998) — first successful CNN (digits).
+      - **AlexNet** (2012) — deep CNN + ReLU + dropout; won ImageNet, sparked DL boom.
+      - **GoogLeNet/Inception** — **inception modules** (parallel multi-scale convs), very parameter-efficient.
+      - **VGG** — deep, uniform stacks of 3×3 convs.
+      - **ResNet** — **residual/skip connections** enabling very deep nets (100s of layers).
+    tags: [lenet, alexnet, resnet, vgg]
+
+  - topic: "ResNet"
+    front: "What is a residual (skip) connection and why does it enable very deep networks?"
+    back: |
+      A skip connection adds the block's **input back to its output**: \\(y = f(x) + x\\), so the layers learn the **residual** \\(f(x)=y-x\\). The identity path lets gradients flow straight through, defeating vanishing gradients, and a block can trivially learn the **identity** (output ≈ input), so adding depth never hurts. This made 100+ layer nets trainable.
+    code: |
+      class ResidualBlock(nn.Module):
+          def __init__(self, c):
+              super().__init__()
+              self.f = nn.Sequential(nn.Conv2d(c,c,3,padding=1), nn.ReLU(),
+                                     nn.Conv2d(c,c,3,padding=1))
+          def forward(self, x): return torch.relu(self.f(x) + x)
+    tags: [resnet, skip-connection]
+
+  - topic: "Using Pretrained Models"
+    front: "How do you use a pretrained CNN from torchvision for transfer learning?"
+    back: |
+      Load a model pretrained on ImageNet from **`torchvision.models`**, apply its required preprocessing (resize/normalize), then **replace the classifier head** with one sized to your classes and fine-tune. Huge accuracy with little data/compute.
+    code: |
+      from torchvision import models
+      net = models.resnet50(weights="IMAGENET1K_V2")
+      net.fc = nn.Linear(net.fc.in_features, num_classes)   # new head
+    tags: [pretrained, torchvision]
+
+  - topic: "Localization & Detection"
+    front: "Classification vs localization vs object detection vs segmentation."
+    back: |
+      - **Classification** — one label per image.
+      - **Localization** — class + one **bounding box** (a regression head predicting box coords, scored by **IoU**).
+      - **Object detection** — find & classify **multiple** objects (YOLO, SSD, Faster R-CNN); cleaned up with **non-max suppression**.
+      - **Semantic segmentation** — classify **every pixel** (e.g. FCN, U-Net with upsampling/transposed convs).
+    tags: [detection, yolo, segmentation, iou]
+
+  - topic: "Data Augmentation"
+    front: "Why use data augmentation for CNNs, and give torchvision examples."
+    back: |
+      Artificially enlarge the training set with **label-preserving** transforms (flips, crops, rotations, color jitter), reducing overfitting and improving robustness/invariance. Apply randomly **on the fly** during training only.
+    code: |
+      from torchvision import transforms
+      train_tf = transforms.Compose([
+          transforms.RandomResizedCrop(224),
+          transforms.RandomHorizontalFlip(),
+          transforms.ColorJitter(0.2,0.2,0.2),
+          transforms.ToTensor()])
+    tags: [augmentation]
+
+  - topic: "Exercises"
+    front: "Why stack small convs instead of one big conv layer, and why pool? (Ch.12)"
+    back: |
+      A CNN beats a dense net on images via **weight sharing** (far fewer params) and **translation invariance**. Stacking several **3×3** conv layers gives the same receptive field as one large filter but with **fewer parameters** and **more nonlinearity** (more expressive). **Pooling** downsamples to cut compute/memory and grants limited translation invariance, at the cost of some spatial information.
+    tags: [exercise]
+
+  - topic: "Convolution Math"
+    front: "How is a convolution computed, and what is a kernel/filter mathematically?"
+    back: |
+      Each output pixel = **dot product** of the filter weights with the input patch under it, summed over input channels, plus a bias:
+      \\[ z_{i,j} = b + \\sum_{u}\\sum_{v}\\sum_{c} x_{i+u,\\,j+v,\\,c}\; w_{u,v,c} \\]
+      One filter spans the **full input depth** and produces one **feature map**; a conv layer stacks many filters.
+    tags: [convolution, math]
+
+  - topic: "Memory & Params"
+    front: "Why are CNNs memory-hungry during training, and how many params does a conv layer have?"
+    back: |
+      A conv layer's params = \\((f_h \\times f_w \\times c_{in} + 1) \\times c_{out}\\) — far fewer than a dense layer thanks to **weight sharing**. But the **feature maps** (activations) for every layer must be kept for backprop, so memory scales with batch size × map sizes × channels — often the real bottleneck on GPUs.
+    tags: [parameters, memory]
+
+  - topic: "Padding"
+    front: "Same vs valid padding — effect on output size?"
+    back: |
+      - **valid** — no padding; output **shrinks** (loses border pixels).
+      - **same** — zero-pad so output **spatial size = input** (with stride 1).
+
+      Stride > 1 downsamples regardless. Padding lets you stack many conv layers without the maps vanishing to nothing.
+    tags: [padding, same, valid]
+
+  - topic: "Pooling Variants"
+    front: "What is global average pooling and why is it used before the output?"
+    back: |
+      **Global average pooling** averages each entire feature map to a **single number**, turning a (C×H×W) tensor into a C-vector. It drastically cuts parameters vs a flatten+dense head, adds translation invariance, and is standard before the classifier in modern CNNs (e.g. ResNet, Inception).
+    code: |
+      nn.AdaptiveAvgPool2d(1)        # -> (N, C, 1, 1), then flatten
+    tags: [global-avg-pool]
+
+  - topic: "Inception"
+    front: "What is an inception module's key idea?"
+    back: |
+      Run several conv filters of **different sizes** (1×1, 3×3, 5×5) **and** pooling **in parallel** on the same input and concatenate the outputs — capturing patterns at multiple scales. **1×1 convs** ('bottlenecks') first reduce depth to keep it cheap. Lets the net learn which scale matters per location.
+    tags: [inception, googlenet]
+
+  - topic: "ResNet Depth"
+    front: "How deep did ResNet go, and what is a bottleneck residual block?"
+    back: |
+      ResNet reached **152 layers** (and won ImageNet 2015). A **bottleneck block** uses 1×1 (reduce channels) → 3×3 → 1×1 (restore channels) convs to cut computation in very deep nets, plus the skip connection. Skip connections make training 100+ layer nets feasible.
+    tags: [resnet, bottleneck]
+
+  - topic: "1x1 Convolutions"
+    front: "What does a 1×1 convolution do?"
+    back: |
+      A 1×1 conv mixes information **across channels** at each spatial location (a per-pixel fully-connected layer over channels). Uses: **reduce/increase depth** cheaply (bottlenecks), add nonlinearity, and combine feature maps — central to Inception and ResNet bottlenecks.
+    tags: [1x1-conv]
+
+  - topic: "Transfer Learning CV"
+    front: "Steps to fine-tune a pretrained CNN on a small image dataset?"
+    back: |
+      1. Load pretrained backbone (`weights="IMAGENET1K_V2"`).
+      2. Apply its **exact preprocessing** (resize, normalize with ImageNet mean/std).
+      3. Replace the **head** for your classes.
+      4. **Freeze** backbone, train head a few epochs.
+      5. **Unfreeze** top blocks, fine-tune with a **small LR**.
+      6. Use **data augmentation** throughout.
+    tags: [transfer-learning, fine-tune]
