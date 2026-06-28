@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ch12-q1",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are the advantages of a CNN over a fully connected DNN for image classification?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q2",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Consider a CNN composed of three convolutional layers, each with 3 × 3 kernels, a stride of 2, and \"same\" padding. The lowest layer outputs 100 feature maps, the middle one outputs 200, and the top one outputs 400. The input images are RGB images of 200 × 300 pixels: a. What is the total number of parameters in the CNN? a. b. If we are using 32-bit floats, at least how much RAM will this network require b. when making a prediction for a single instance? c. What about when training on a mini-batch of 50 images? c.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q3",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "If your GPU runs out of memory while training a CNN, what are five things you could try to solve the problem?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q4",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Why would you want to add a max pooling layer rather than a convolutional layer with the same stride?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q5",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can you name the main innovations in AlexNet, as compared to LeNet-5? What about the main innovations in GoogLeNet, ResNet, SENet, Xception, EfficientNet, and ConvNeXt?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q6",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is a fully convolutional network? How can you convert a dense layer into a convolutional layer?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q7",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the main technical difficulty of semantic segmentation?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q8",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Build your own CNN from scratch and try to achieve the highest possible accuracy on MNIST. Exercises",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q9",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Use transfer learning for large image classification, going through these steps: a. Create a training set containing at least 100 images per class. For example, you a. could classify your own pictures based on the location (beach, mountain, city, etc.). Alternatively, you can use an existing dataset, such as the one used in PyTorch’s transfer learning for computer vision tutorial. b. Split it into a training set, a validation set, and a test set. b. c. Build the input pipeline, apply the appropriate preprocessing operations, and c. optionally add data augmentation. d. Fine-tune a pretrained model on this dataset. d.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch12-q10",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Go through PyTorch’s object detection fine-tuning tutorial.",
+    "sample": "See this chapter's notebook for the full solution."
+  }
+]
