@@ -82,6 +82,19 @@ test console). Each `call` is a Python expression evaluated against the user's
 defined names; a truthy result passes. `hidden` tests don't reveal their
 `expected` text — only pass/fail.
 
+## Anki flashcards
+
+Chapter-wise spaced-repetition decks (313 cards, all 19 chapters) with Python
+syntax highlighting, MathJax math, and SVG diagrams.
+
+**⬇ [Download the full deck — `HOML_All.apkg`](anki/decks/HOML_All.apkg)** — all
+chapters in one import. Or grab a single chapter from
+[`anki/decks/`](anki/decks). Import in Anki via **File → Import**.
+
+Cards are generated from editable source (`anki/content/chNN.yaml`) — edit and
+rebuild with `python3 scripts/anki/build_anki.py`. See
+[`anki/README.md`](anki/README.md) for the pipeline and card schema.
+
 ## Layout
 
 ```
