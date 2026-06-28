@@ -1,0 +1,123 @@
+[
+  {
+    "topic": "Returns",
+    "title": "Discounted Return",
+    "difficulty": "Medium",
+    "description": "The **discounted return** of a reward sequence is:\n\n$$G = \\sum_{t=0}^{T-1} \\gamma^{t} r_t$$\n\nImplement `discounted_return(rewards, gamma)`.",
+    "examples": [
+      {
+        "input": "rewards=[1,1,1], gamma=0.5",
+        "output": "1.75",
+        "explanation": "1 + 0.5 + 0.25"
+      }
+    ],
+    "constraints": [
+      "0 <= gamma <= 1."
+    ],
+    "entry": "discounted_return",
+    "starter": "def discounted_return(rewards, gamma):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(discounted_return([1,1,1],0.5) - 1.75) < 1e-9",
+        "expected": "1 + 0.5 + 0.25"
+      },
+      {
+        "call": "abs(discounted_return([1,2,3],0) - 1.0) < 1e-9",
+        "expected": "gamma 0 -> first reward",
+        "hidden": true
+      },
+      {
+        "call": "abs(discounted_return([1,1,1,1],1.0) - 4.0) < 1e-9",
+        "expected": "gamma 1 -> sum"
+      }
+    ],
+    "id": "ch19-c1"
+  },
+  {
+    "topic": "Q-Learning",
+    "title": "Q-Learning Update",
+    "difficulty": "Medium",
+    "description": "The Q-Learning update rule:\n\n$$Q \\leftarrow Q + \\alpha\\left(r + \\gamma \\max_{a'} Q' - Q\\right)$$\n\nImplement `q_update(q, reward, gamma, max_next, alpha)`.",
+    "examples": [
+      {
+        "input": "q=0, reward=1, gamma=0.9, max_next=10, alpha=0.5",
+        "output": "5.0"
+      }
+    ],
+    "constraints": [
+      "0 <= gamma, alpha <= 1."
+    ],
+    "entry": "q_update",
+    "starter": "def q_update(q, reward, gamma, max_next, alpha):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(q_update(0,1,0.9,10,0.5) - 5.0) < 1e-9",
+        "expected": "0 + 0.5*(1+9-0)"
+      },
+      {
+        "call": "abs(q_update(5,0,0.0,0,1.0) - 0.0) < 1e-9",
+        "expected": "full update to target",
+        "hidden": true
+      }
+    ],
+    "id": "ch19-c2"
+  },
+  {
+    "topic": "Policy",
+    "title": "Greedy Action",
+    "difficulty": "Easy",
+    "description": "A greedy policy picks the action with the highest Q-value. Implement `greedy_action(values)` returning the index of the max (ties -> lowest index).",
+    "examples": [
+      {
+        "input": "[0.1, 0.9, 0.3]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "values non-empty."
+    ],
+    "entry": "greedy_action",
+    "starter": "def greedy_action(values):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "greedy_action([0.1,0.9,0.3]) == 1",
+        "expected": "best action"
+      },
+      {
+        "call": "greedy_action([5,5,1]) == 0",
+        "expected": "tie -> lowest index",
+        "hidden": true
+      }
+    ],
+    "id": "ch19-c3"
+  },
+  {
+    "topic": "Temporal Difference",
+    "title": "TD Error",
+    "difficulty": "Medium",
+    "description": "The **temporal-difference error** drives value updates:\n\n$$\\delta = r + \\gamma \\max_{a'} Q' - Q$$\n\nImplement `td_error(reward, gamma, max_next, q)`.",
+    "examples": [
+      {
+        "input": "reward=1, gamma=0.9, max_next=10, q=0",
+        "output": "10.0"
+      }
+    ],
+    "constraints": [
+      "0 <= gamma <= 1."
+    ],
+    "entry": "td_error",
+    "starter": "def td_error(reward, gamma, max_next, q):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(td_error(1,0.9,10,0) - 10.0) < 1e-9",
+        "expected": "1 + 9 - 0"
+      },
+      {
+        "call": "abs(td_error(0,0.5,4,2) - 0.0) < 1e-9",
+        "expected": "on-target -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch19-c4"
+  }
+]

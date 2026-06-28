@@ -1,0 +1,92 @@
+[
+  {
+    "topic": "Attention",
+    "title": "Scaled Dot-Product Scores",
+    "difficulty": "Medium",
+    "description": "Self-attention scores a query against keys with a scaled dot product:\n\n$$\\text{score}(q, k) = \\frac{q \\cdot k}{\\sqrt{d}}$$\n\nImplement `attention_scores(q, keys)` where `d = len(q)`, returning one score per key.",
+    "examples": [
+      {
+        "input": "q=[1,0], keys=[[1,0],[0,1]]",
+        "output": "[0.707, 0.0]"
+      }
+    ],
+    "constraints": [
+      "All vectors length d >= 1."
+    ],
+    "hints": [
+      "Dot product divided by sqrt(d)."
+    ],
+    "entry": "attention_scores",
+    "starter": "import math\n\ndef attention_scores(q, keys):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(attention_scores([1,0],[[1,0],[0,1]])[0] - 1/math.sqrt(2)) < 1e-9",
+        "expected": "aligned key"
+      },
+      {
+        "call": "abs(attention_scores([1,0],[[1,0],[0,1]])[1]) < 1e-9",
+        "expected": "orthogonal key -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch15-c1"
+  },
+  {
+    "topic": "Attention",
+    "title": "Softmax",
+    "difficulty": "Easy",
+    "description": "Attention weights come from a **softmax** over the scores:\n\n$$\\text{softmax}(x)_i = \\frac{e^{x_i}}{\\sum_j e^{x_j}}$$\n\nImplement `softmax(xs)` (subtract the max for stability).",
+    "examples": [
+      {
+        "input": "[0, 0]",
+        "output": "[0.5, 0.5]"
+      }
+    ],
+    "constraints": [
+      "xs non-empty."
+    ],
+    "entry": "softmax",
+    "starter": "import math\n\ndef softmax(xs):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "softmax([0,0]) == [0.5,0.5]",
+        "expected": "equal scores"
+      },
+      {
+        "call": "abs(sum(softmax([2,1,0])) - 1.0) < 1e-9",
+        "expected": "sums to 1",
+        "hidden": true
+      }
+    ],
+    "id": "ch15-c2"
+  },
+  {
+    "topic": "Attention",
+    "title": "Attention Output",
+    "difficulty": "Medium",
+    "description": "The attention output is the weight-averaged value vectors: $\\sum_i \\alpha_i v_i$. Implement `attention_output(weights, values)` where `values` is a list of vectors.",
+    "examples": [
+      {
+        "input": "weights=[0.5,0.5], values=[[1,0],[0,1]]",
+        "output": "[0.5, 0.5]"
+      }
+    ],
+    "constraints": [
+      "len(weights) == len(values); weights sum to 1."
+    ],
+    "entry": "attention_output",
+    "starter": "def attention_output(weights, values):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "attention_output([0.5,0.5],[[1,0],[0,1]]) == [0.5,0.5]",
+        "expected": "even blend"
+      },
+      {
+        "call": "attention_output([1,0],[[3,4],[0,0]]) == [3,4]",
+        "expected": "all weight on first",
+        "hidden": true
+      }
+    ],
+    "id": "ch15-c3"
+  }
+]

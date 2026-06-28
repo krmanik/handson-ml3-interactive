@@ -1,0 +1,164 @@
+[
+  {
+    "topic": "Voting",
+    "title": "Hard Majority Vote",
+    "difficulty": "Easy",
+    "description": "A **hard voting** ensemble predicts the class that gets the most votes across classifiers. Given a list of predicted labels, implement `majority_vote(votes)` returning the most common label (on a tie, return the smallest label).",
+    "examples": [
+      {
+        "input": "[1, 0, 1, 1, 0]",
+        "output": "1"
+      }
+    ],
+    "constraints": [
+      "votes non-empty."
+    ],
+    "hints": [
+      "collections.Counter helps; break ties by label value."
+    ],
+    "entry": "majority_vote",
+    "starter": "from collections import Counter\n\ndef majority_vote(votes):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "majority_vote([1,0,1,1,0]) == 1",
+        "expected": "1 wins 3-2"
+      },
+      {
+        "call": "majority_vote([0,1]) == 0",
+        "expected": "tie -> smallest label"
+      },
+      {
+        "call": "majority_vote([2,2,3,3,3]) == 3",
+        "expected": "general",
+        "hidden": true
+      }
+    ],
+    "id": "ch6-c1"
+  },
+  {
+    "topic": "Voting",
+    "title": "Soft Voting",
+    "difficulty": "Medium",
+    "description": "A **soft voting** ensemble averages predicted class probabilities and picks the argmax. Given a list of probability vectors (one per classifier), implement `soft_vote(probas)` returning the index of the class with the highest average probability.",
+    "examples": [
+      {
+        "input": "[[0.7,0.3],[0.4,0.6],[0.6,0.4]]",
+        "output": "0",
+        "explanation": "avg = [0.566, 0.433]"
+      }
+    ],
+    "constraints": [
+      "All vectors equal length; at least one classifier."
+    ],
+    "entry": "soft_vote",
+    "starter": "def soft_vote(probas):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "soft_vote([[0.7,0.3],[0.4,0.6],[0.6,0.4]]) == 0",
+        "expected": "class 0 wins on average"
+      },
+      {
+        "call": "soft_vote([[0.1,0.9]]) == 1",
+        "expected": "single classifier",
+        "hidden": true
+      }
+    ],
+    "id": "ch6-c2"
+  },
+  {
+    "topic": "Voting",
+    "title": "Weighted Majority Vote",
+    "difficulty": "Medium",
+    "description": "Some ensembles weight each classifier's vote. Given parallel lists of `votes` (labels) and `weights`, implement `weighted_vote(votes, weights)` returning the label with the greatest total weight (ties -> smallest label).",
+    "examples": [
+      {
+        "input": "votes=[0,1,0], weights=[0.2,0.6,0.3]",
+        "output": "1",
+        "explanation": "0 -> 0.5, 1 -> 0.6"
+      }
+    ],
+    "constraints": [
+      "Lists equal length, non-empty."
+    ],
+    "entry": "weighted_vote",
+    "starter": "def weighted_vote(votes, weights):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "weighted_vote([0,1,0],[0.2,0.6,0.3]) == 1",
+        "expected": "weighted winner"
+      },
+      {
+        "call": "weighted_vote([0,1],[0.5,0.5]) == 0",
+        "expected": "tie -> smallest",
+        "hidden": true
+      }
+    ],
+    "id": "ch6-c3"
+  },
+  {
+    "topic": "AdaBoost",
+    "title": "Weighted Error Rate",
+    "difficulty": "Medium",
+    "description": "AdaBoost weights training instances; a predictor's error is the total weight of the instances it misclassifies, over the total weight. Given `weights` and a parallel `correct` list (1 if predicted right, else 0), implement `weighted_error(weights, correct)`.",
+    "examples": [
+      {
+        "input": "weights=[0.5,0.25,0.25], correct=[1,0,1]",
+        "output": "0.25"
+      }
+    ],
+    "constraints": [
+      "Weights sum > 0."
+    ],
+    "entry": "weighted_error",
+    "starter": "def weighted_error(weights, correct):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(weighted_error([0.5,0.25,0.25],[1,0,1]) - 0.25) < 1e-9",
+        "expected": "weight of the one miss"
+      },
+      {
+        "call": "weighted_error([0.5,0.5],[1,1]) == 0",
+        "expected": "all correct -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch6-c4"
+  },
+  {
+    "topic": "AdaBoost",
+    "title": "Predictor Weight",
+    "difficulty": "Medium",
+    "description": "AdaBoost gives each predictor a weight (Equation 6-2):\n\n$$\\alpha = \\eta \\,\\log\\frac{1 - r}{r}$$\n\nwhere $r$ is its weighted error rate and $\\eta$ the learning rate. Implement `predictor_weight(error, lr=1.0)`.",
+    "examples": [
+      {
+        "input": "error=0.25",
+        "output": "1.0986...",
+        "explanation": "log(3)"
+      }
+    ],
+    "constraints": [
+      "0 < error < 1."
+    ],
+    "hints": [
+      "A perfect predictor (low error) gets a large positive weight."
+    ],
+    "entry": "predictor_weight",
+    "starter": "import math\n\ndef predictor_weight(error, lr=1.0):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(predictor_weight(0.5)) < 1e-9",
+        "expected": "random guesser -> 0"
+      },
+      {
+        "call": "abs(predictor_weight(0.25) - math.log(3)) < 1e-9",
+        "expected": "log((1-.25)/.25)"
+      },
+      {
+        "call": "predictor_weight(0.1) > predictor_weight(0.4)",
+        "expected": "lower error -> higher weight",
+        "hidden": true
+      }
+    ],
+    "id": "ch6-c5"
+  }
+]

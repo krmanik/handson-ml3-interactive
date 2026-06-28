@@ -1,0 +1,122 @@
+[
+  {
+    "topic": "Text Vectorization",
+    "title": "Character Vocabulary",
+    "difficulty": "Medium",
+    "description": "Char-level models map each unique character to an integer id. Implement `char_vocab(text)` returning a dict mapping each distinct character to an index, assigned in **sorted** order starting at 0.",
+    "examples": [
+      {
+        "input": "'banana'",
+        "output": "{'a':0,'b':1,'n':2}"
+      }
+    ],
+    "constraints": [
+      "text may be empty."
+    ],
+    "entry": "char_vocab",
+    "starter": "def char_vocab(text):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "char_vocab('banana') == {'a':0,'b':1,'n':2}",
+        "expected": "sorted unique chars"
+      },
+      {
+        "call": "char_vocab('') == {}",
+        "expected": "empty text",
+        "hidden": true
+      }
+    ],
+    "id": "ch14-c1"
+  },
+  {
+    "topic": "Text Vectorization",
+    "title": "Bag of Words",
+    "difficulty": "Medium",
+    "description": "Implement `bag_of_words(tokens, vocab)` returning a count vector: for each word in `vocab` (a list), the number of times it appears in `tokens`.",
+    "examples": [
+      {
+        "input": "tokens=['a','b','a'], vocab=['a','b','c']",
+        "output": "[2,1,0]"
+      }
+    ],
+    "constraints": [],
+    "entry": "bag_of_words",
+    "starter": "def bag_of_words(tokens, vocab):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "bag_of_words(['a','b','a'],['a','b','c']) == [2,1,0]",
+        "expected": "counts per vocab word"
+      },
+      {
+        "call": "bag_of_words([],['a']) == [0]",
+        "expected": "no tokens",
+        "hidden": true
+      }
+    ],
+    "id": "ch14-c2"
+  },
+  {
+    "topic": "Encoding",
+    "title": "Encode Tokens",
+    "difficulty": "Easy",
+    "description": "Implement `encode(tokens, vocab)` mapping each token to its id via the `vocab` dict; unknown tokens map to `-1`.",
+    "examples": [
+      {
+        "input": "tokens=['a','b','z'], vocab={'a':0,'b':1}",
+        "output": "[0, 1, -1]"
+      }
+    ],
+    "constraints": [],
+    "entry": "encode",
+    "starter": "def encode(tokens, vocab):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "encode(['a','b','z'],{'a':0,'b':1}) == [0,1,-1]",
+        "expected": "unknown -> -1"
+      },
+      {
+        "call": "encode([],{'a':0}) == []",
+        "expected": "empty",
+        "hidden": true
+      }
+    ],
+    "id": "ch14-c3"
+  },
+  {
+    "topic": "Encoding",
+    "title": "Pad / Truncate Sequence",
+    "difficulty": "Medium",
+    "description": "Models need fixed-length inputs. Implement `pad_sequence(seq, length, pad=0)` truncating if too long, or padding with `pad` on the right if too short.",
+    "examples": [
+      {
+        "input": "seq=[1,2], length=4",
+        "output": "[1,2,0,0]"
+      },
+      {
+        "input": "seq=[1,2,3,4,5], length=3",
+        "output": "[1,2,3]"
+      }
+    ],
+    "constraints": [
+      "length >= 0."
+    ],
+    "entry": "pad_sequence",
+    "starter": "def pad_sequence(seq, length, pad=0):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "pad_sequence([1,2],4) == [1,2,0,0]",
+        "expected": "pads right"
+      },
+      {
+        "call": "pad_sequence([1,2,3,4,5],3) == [1,2,3]",
+        "expected": "truncates"
+      },
+      {
+        "call": "pad_sequence([1],3,9) == [1,9,9]",
+        "expected": "custom pad value",
+        "hidden": true
+      }
+    ],
+    "id": "ch14-c4"
+  }
+]

@@ -1,0 +1,186 @@
+[
+  {
+    "topic": "Normalization",
+    "title": "Standardize (Batch Norm)",
+    "difficulty": "Medium",
+    "description": "Batch Normalization standardizes activations to zero mean and unit variance:\n\n$$\\hat{x}_i = \\frac{x_i - \\mu}{\\sqrt{\\sigma^2 + \\epsilon}}$$\n\nImplement `standardize(xs, eps=1e-5)` using the population variance.",
+    "examples": [
+      {
+        "input": "[1, 2, 3]",
+        "output": "~[-1.22, 0, 1.22]"
+      }
+    ],
+    "constraints": [
+      "xs non-empty."
+    ],
+    "hints": [
+      "mean, then population variance, then normalize."
+    ],
+    "entry": "standardize",
+    "starter": "import math\n\ndef standardize(xs, eps=1e-5):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(sum(standardize([1,2,3]))) < 1e-3",
+        "expected": "mean of output ~ 0"
+      },
+      {
+        "call": "standardize([5,5]) == standardize([5,5])",
+        "expected": "deterministic / no crash on zero variance",
+        "hidden": true
+      }
+    ],
+    "id": "ch11-c1"
+  },
+  {
+    "topic": "Learning Rate",
+    "title": "Exponential LR Decay",
+    "difficulty": "Easy",
+    "description": "A common schedule decays the learning rate exponentially:\n\n$$\\eta(t) = \\eta_0 \\, e^{-k t}$$\n\nImplement `decay_lr(lr0, k, t)`.",
+    "examples": [
+      {
+        "input": "lr0=0.1, k=0, t=5",
+        "output": "0.1",
+        "explanation": "k=0 -> no decay"
+      }
+    ],
+    "constraints": [],
+    "entry": "decay_lr",
+    "starter": "import math\n\ndef decay_lr(lr0, k, t):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(decay_lr(0.1,0,5) - 0.1) < 1e-9",
+        "expected": "k=0 keeps lr"
+      },
+      {
+        "call": "decay_lr(0.1,0.5,10) < 0.1",
+        "expected": "decays over time"
+      },
+      {
+        "call": "abs(decay_lr(1.0, math.log(2), 1) - 0.5) < 1e-9",
+        "expected": "halves at t=1",
+        "hidden": true
+      }
+    ],
+    "id": "ch11-c2"
+  },
+  {
+    "topic": "Gradient Clipping",
+    "title": "Clip by Norm",
+    "difficulty": "Medium",
+    "description": "To tame exploding gradients you rescale a vector so its L2 norm never exceeds `max_norm`. Implement `clip_by_norm(vec, max_norm)` (leave it unchanged if already within the limit).",
+    "examples": [
+      {
+        "input": "vec=[3,4], max_norm=2.5",
+        "output": "[1.5, 2.0]",
+        "explanation": "norm 5 scaled to 2.5"
+      }
+    ],
+    "constraints": [
+      "max_norm > 0."
+    ],
+    "hints": [
+      "Scale by max_norm / norm only when norm > max_norm."
+    ],
+    "entry": "clip_by_norm",
+    "starter": "import math\n\ndef clip_by_norm(vec, max_norm):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "[round(v,4) for v in clip_by_norm([3,4],2.5)] == [1.5,2.0]",
+        "expected": "rescaled to limit"
+      },
+      {
+        "call": "clip_by_norm([3,4],10) == [3,4]",
+        "expected": "within limit -> unchanged",
+        "hidden": true
+      }
+    ],
+    "id": "ch11-c3"
+  },
+  {
+    "topic": "Initialization",
+    "title": "He Initialization Scale",
+    "difficulty": "Easy",
+    "description": "He initialization draws weights with standard deviation $\\sqrt{2 / n_{\\text{in}}}$. Implement `he_std(fan_in)`.",
+    "examples": [
+      {
+        "input": "2",
+        "output": "1.0"
+      }
+    ],
+    "constraints": [
+      "fan_in > 0."
+    ],
+    "entry": "he_std",
+    "starter": "import math\n\ndef he_std(fan_in):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(he_std(2) - 1.0) < 1e-9",
+        "expected": "sqrt(2/2)"
+      },
+      {
+        "call": "abs(he_std(8) - 0.5) < 1e-9",
+        "expected": "sqrt(2/8)",
+        "hidden": true
+      }
+    ],
+    "id": "ch11-c4"
+  },
+  {
+    "topic": "Initialization",
+    "title": "Glorot Initialization Scale",
+    "difficulty": "Easy",
+    "description": "Glorot (Xavier) initialization uses standard deviation $\\sqrt{2 / (n_{\\text{in}} + n_{\\text{out}})}$. Implement `glorot_std(fan_in, fan_out)`.",
+    "examples": [
+      {
+        "input": "fan_in=1, fan_out=1",
+        "output": "1.0"
+      }
+    ],
+    "constraints": [
+      "fan_in + fan_out > 0."
+    ],
+    "entry": "glorot_std",
+    "starter": "import math\n\ndef glorot_std(fan_in, fan_out):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(glorot_std(1,1) - 1.0) < 1e-9",
+        "expected": "sqrt(2/2)"
+      },
+      {
+        "call": "abs(glorot_std(3,1) - math.sqrt(0.5)) < 1e-9",
+        "expected": "sqrt(2/4)",
+        "hidden": true
+      }
+    ],
+    "id": "ch11-c5"
+  },
+  {
+    "topic": "Optimizers",
+    "title": "Momentum Update",
+    "difficulty": "Medium",
+    "description": "Momentum optimization accumulates a velocity (Equation 11-4):\n\n$$m \\leftarrow \\beta m + \\nabla$$\n\nImplement `momentum(velocity, grad, beta)` returning the new velocity.",
+    "examples": [
+      {
+        "input": "velocity=10, grad=5, beta=0.9",
+        "output": "14.0"
+      }
+    ],
+    "constraints": [
+      "0 <= beta < 1."
+    ],
+    "entry": "momentum",
+    "starter": "def momentum(velocity, grad, beta):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(momentum(10,5,0.9) - 14.0) < 1e-9",
+        "expected": "0.9*10 + 5"
+      },
+      {
+        "call": "abs(momentum(0,5,0.9) - 5.0) < 1e-9",
+        "expected": "first step",
+        "hidden": true
+      }
+    ],
+    "id": "ch11-c6"
+  }
+]

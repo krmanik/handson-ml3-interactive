@@ -1,0 +1,143 @@
+[
+  {
+    "topic": "Impurity Measures",
+    "title": "Gini Impurity",
+    "difficulty": "Medium",
+    "description": "A CART split is chosen to lower the **Gini impurity** of a node. Given class counts:\n\n$$G = 1 - \\sum_{k} p_k^2, \\quad p_k = \\frac{\\text{count}_k}{\\sum_j \\text{count}_j}$$\n\nImplement `gini(counts)`.",
+    "examples": [
+      {
+        "input": "[50, 50]",
+        "output": "0.5"
+      },
+      {
+        "input": "[10, 0]",
+        "output": "0.0",
+        "explanation": "pure node"
+      }
+    ],
+    "constraints": [
+      "counts non-negative, total > 0."
+    ],
+    "entry": "gini",
+    "starter": "def gini(counts):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(gini([50,50]) - 0.5) < 1e-9",
+        "expected": "50/50 split -> 0.5"
+      },
+      {
+        "call": "abs(gini([10,0]) - 0.0) < 1e-9",
+        "expected": "pure node -> 0"
+      },
+      {
+        "call": "abs(gini([1,1,1,1]) - 0.75) < 1e-9",
+        "expected": "4 equal classes",
+        "hidden": true
+      }
+    ],
+    "id": "ch5-c1"
+  },
+  {
+    "topic": "Impurity Measures",
+    "title": "Entropy",
+    "difficulty": "Medium",
+    "description": "The alternative impurity measure is **entropy** (in bits):\n\n$$H = -\\sum_{k} p_k \\log_2 p_k$$\n\nClasses with zero count contribute 0. Implement `entropy(counts)`.",
+    "examples": [
+      {
+        "input": "[50, 50]",
+        "output": "1.0"
+      },
+      {
+        "input": "[10, 0]",
+        "output": "0.0"
+      }
+    ],
+    "constraints": [
+      "Treat $0\\log0 = 0$."
+    ],
+    "hints": [
+      "Skip classes whose count is 0."
+    ],
+    "entry": "entropy",
+    "starter": "import math\n\ndef entropy(counts):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(entropy([50,50]) - 1.0) < 1e-9",
+        "expected": "even split -> 1 bit"
+      },
+      {
+        "call": "abs(entropy([10,0]) - 0.0) < 1e-9",
+        "expected": "pure -> 0"
+      },
+      {
+        "call": "abs(entropy([1,1,1,1]) - 2.0) < 1e-9",
+        "expected": "4 classes -> 2 bits",
+        "hidden": true
+      }
+    ],
+    "id": "ch5-c2"
+  },
+  {
+    "topic": "Choosing a Split",
+    "title": "Weighted Gini of a Split",
+    "difficulty": "Hard",
+    "description": "CART picks the split minimizing the **weighted** Gini impurity of the two child nodes:\n\n$$G = \\frac{n_L}{n}G_L + \\frac{n_R}{n}G_R$$\n\nGiven the class counts of the left and right children, implement `weighted_gini(left, right)`.",
+    "examples": [
+      {
+        "input": "left=[3,0], right=[1,1]",
+        "output": "0.2",
+        "explanation": "(3/5)*0 + (2/5)*0.5"
+      }
+    ],
+    "constraints": [
+      "Total samples > 0."
+    ],
+    "hints": [
+      "Compute each child's Gini, weight by its sample count."
+    ],
+    "entry": "weighted_gini",
+    "starter": "def weighted_gini(left, right):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(weighted_gini([3,0],[1,1]) - 0.2) < 1e-9",
+        "expected": "pure left, mixed right"
+      },
+      {
+        "call": "abs(weighted_gini([5,0],[0,5]) - 0.0) < 1e-9",
+        "expected": "perfect split -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch5-c3"
+  },
+  {
+    "topic": "Choosing a Split",
+    "title": "Information Gain",
+    "difficulty": "Hard",
+    "description": "Using entropy, the **information gain** of a split is the parent entropy minus the weighted child entropies:\n\n$$IG = H(\\text{parent}) - \\sum_c \\frac{n_c}{n} H(c)$$\n\nImplement `information_gain(parent, children)` where `children` is a list of class-count lists.",
+    "examples": [
+      {
+        "input": "parent=[2,2], children=[[2,0],[0,2]]",
+        "output": "1.0",
+        "explanation": "splits a 1-bit node into two pure nodes"
+      }
+    ],
+    "constraints": [
+      "Children counts sum to the parent counts."
+    ],
+    "entry": "information_gain",
+    "starter": "import math\n\ndef information_gain(parent, children):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(information_gain([2,2],[[2,0],[0,2]]) - 1.0) < 1e-9",
+        "expected": "pure split -> 1 bit"
+      },
+      {
+        "call": "abs(information_gain([2,2],[[1,1],[1,1]]) - 0.0) < 1e-9",
+        "expected": "useless split -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch5-c4"
+  }
+]

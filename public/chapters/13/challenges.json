@@ -1,0 +1,151 @@
+[
+  {
+    "topic": "Forecasting",
+    "title": "Naive Forecast",
+    "difficulty": "Easy",
+    "description": "The **naive forecast** predicts the next value equals the last observed value. Given a series, implement `naive_forecast(series)` returning the prediction for the next step.",
+    "examples": [
+      {
+        "input": "[3, 5, 8]",
+        "output": "8"
+      }
+    ],
+    "constraints": [
+      "series non-empty."
+    ],
+    "entry": "naive_forecast",
+    "starter": "def naive_forecast(series):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "naive_forecast([3,5,8]) == 8",
+        "expected": "returns last value"
+      },
+      {
+        "call": "naive_forecast([42]) == 42",
+        "expected": "single element",
+        "hidden": true
+      }
+    ],
+    "id": "ch13-c1"
+  },
+  {
+    "topic": "Windowing",
+    "title": "Sliding Windows",
+    "difficulty": "Medium",
+    "description": "RNN training data is built from **sliding windows**. Implement `windows(series, size)` returning all consecutive sub-lists of length `size` (step 1).",
+    "examples": [
+      {
+        "input": "series=[1,2,3,4], size=2",
+        "output": "[[1,2],[2,3],[3,4]]"
+      }
+    ],
+    "constraints": [
+      "1 <= size <= len(series)."
+    ],
+    "entry": "windows",
+    "starter": "def windows(series, size):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "windows([1,2,3,4],2) == [[1,2],[2,3],[3,4]]",
+        "expected": "size-2 windows"
+      },
+      {
+        "call": "windows([1,2,3],3) == [[1,2,3]]",
+        "expected": "whole series",
+        "hidden": true
+      }
+    ],
+    "id": "ch13-c2"
+  },
+  {
+    "topic": "Smoothing",
+    "title": "Moving Average",
+    "difficulty": "Medium",
+    "description": "A moving average smooths a series with a sliding window of width `w`. Implement `moving_average(xs, w)` returning the mean of each consecutive window.",
+    "examples": [
+      {
+        "input": "xs=[1,2,3,4], w=2",
+        "output": "[1.5, 2.5, 3.5]"
+      }
+    ],
+    "constraints": [
+      "1 <= w <= len(xs)."
+    ],
+    "entry": "moving_average",
+    "starter": "def moving_average(xs, w):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "moving_average([1,2,3,4],2) == [1.5,2.5,3.5]",
+        "expected": "pairwise means"
+      },
+      {
+        "call": "moving_average([2,4,6],3) == [4.0]",
+        "expected": "single full window",
+        "hidden": true
+      }
+    ],
+    "id": "ch13-c3"
+  },
+  {
+    "topic": "Forecasting",
+    "title": "Seasonal Naive",
+    "difficulty": "Easy",
+    "description": "Seasonal naive forecasting predicts the value from one season ago: $\\hat{y}_{t+1} = y_{t+1-p}$. Implement `seasonal_naive(series, period)` returning the next prediction.",
+    "examples": [
+      {
+        "input": "series=[10,20,30,40], period=2",
+        "output": "30"
+      }
+    ],
+    "constraints": [
+      "len(series) >= period."
+    ],
+    "entry": "seasonal_naive",
+    "starter": "def seasonal_naive(series, period):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "seasonal_naive([10,20,30,40],2) == 30",
+        "expected": "value one period back"
+      },
+      {
+        "call": "seasonal_naive([1,2,3],1) == 3",
+        "expected": "period 1 = naive",
+        "hidden": true
+      }
+    ],
+    "id": "ch13-c4"
+  },
+  {
+    "topic": "Recurrent Cell",
+    "title": "RNN Step",
+    "difficulty": "Hard",
+    "description": "A single recurrent neuron's output for one time step (Equation 13-1):\n\n$$h = \\tanh\\!\\left(W_x \\cdot x + w_h\\, h_{prev} + b\\right)$$\n\nImplement `rnn_step(wx, x, wh, h_prev, b)` where `wx`/`x` are vectors and `wh`, `h_prev`, `b` scalars.",
+    "examples": [
+      {
+        "input": "wx=[1,1], x=[1,1], wh=0, h_prev=0, b=0",
+        "output": "0.964...",
+        "explanation": "tanh(2)"
+      }
+    ],
+    "constraints": [
+      "wx and x equal length."
+    ],
+    "hints": [
+      "Dot wx·x, add wh*h_prev and b, then math.tanh."
+    ],
+    "entry": "rnn_step",
+    "starter": "import math\n\ndef rnn_step(wx, x, wh, h_prev, b):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(rnn_step([1,1],[1,1],0,0,0) - math.tanh(2)) < 1e-9",
+        "expected": "tanh of the weighted input"
+      },
+      {
+        "call": "abs(rnn_step([0,0],[1,1],0,0,0)) < 1e-9",
+        "expected": "tanh(0) = 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch13-c5"
+  }
+]

@@ -1,0 +1,121 @@
+[
+  {
+    "topic": "Activations",
+    "title": "ReLU",
+    "difficulty": "Easy",
+    "description": "The **ReLU** activation: $\\text{ReLU}(x) = \\max(0, x)$, applied element-wise. Implement `relu(xs)` returning a new list.",
+    "examples": [
+      {
+        "input": "[-2, 0, 3]",
+        "output": "[0, 0, 3]"
+      }
+    ],
+    "constraints": [],
+    "entry": "relu",
+    "starter": "def relu(xs):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "relu([-2,0,3]) == [0,0,3]",
+        "expected": "clamps negatives"
+      },
+      {
+        "call": "relu([-1.5,2.5]) == [0,2.5]",
+        "expected": "floats",
+        "hidden": true
+      }
+    ],
+    "id": "ch10-c1"
+  },
+  {
+    "topic": "Activations",
+    "title": "Softmax",
+    "difficulty": "Medium",
+    "description": "The output layer of a classifier uses **softmax**:\n\n$$\\text{softmax}(x)_i = \\frac{e^{x_i}}{\\sum_j e^{x_j}}$$\n\nImplement `softmax(xs)` returning a probability list that sums to 1. Subtract the max for numerical stability.",
+    "examples": [
+      {
+        "input": "[0, 0]",
+        "output": "[0.5, 0.5]"
+      }
+    ],
+    "constraints": [
+      "xs non-empty."
+    ],
+    "hints": [
+      "Shift by max(xs) before exponentiating."
+    ],
+    "entry": "softmax",
+    "starter": "import math\n\ndef softmax(xs):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "softmax([0,0]) == [0.5,0.5]",
+        "expected": "equal logits"
+      },
+      {
+        "call": "abs(sum(softmax([1,2,3])) - 1.0) < 1e-9",
+        "expected": "sums to 1"
+      },
+      {
+        "call": "softmax([5,5,5]).count(softmax([5,5,5])[0]) == 3",
+        "expected": "uniform",
+        "hidden": true
+      }
+    ],
+    "id": "ch10-c2"
+  },
+  {
+    "topic": "Activations",
+    "title": "Leaky ReLU",
+    "difficulty": "Easy",
+    "description": "**Leaky ReLU** lets a small gradient through for negatives: $f(x)=x$ if $x>0$ else $\\alpha x$. Implement `leaky_relu(xs, alpha=0.01)` element-wise.",
+    "examples": [
+      {
+        "input": "[-1, 2]",
+        "output": "[-0.01, 2]"
+      }
+    ],
+    "constraints": [],
+    "entry": "leaky_relu",
+    "starter": "def leaky_relu(xs, alpha=0.01):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "[round(v,4) for v in leaky_relu([-1,2])] == [-0.01,2]",
+        "expected": "leaks negatives"
+      },
+      {
+        "call": "leaky_relu([0,5]) == [0,5]",
+        "expected": "positives unchanged",
+        "hidden": true
+      }
+    ],
+    "id": "ch10-c3"
+  },
+  {
+    "topic": "Losses",
+    "title": "Binary Cross-Entropy",
+    "difficulty": "Medium",
+    "description": "Binary classifiers minimize **log loss** for one example:\n\n$$L = -\\left[y\\log p + (1-y)\\log(1-p)\\right]$$\n\nImplement `bce(y, p)` (natural log).",
+    "examples": [
+      {
+        "input": "y=1, p=0.5",
+        "output": "0.693..."
+      }
+    ],
+    "constraints": [
+      "0 < p < 1; y in {0,1}."
+    ],
+    "entry": "bce",
+    "starter": "import math\n\ndef bce(y, p):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(bce(1,0.5) - math.log(2)) < 1e-9",
+        "expected": "uncertain -> ln 2"
+      },
+      {
+        "call": "bce(1,0.999) < 0.01",
+        "expected": "confident & correct -> ~0",
+        "hidden": true
+      }
+    ],
+    "id": "ch10-c4"
+  }
+]

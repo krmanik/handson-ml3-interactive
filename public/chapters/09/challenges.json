@@ -1,0 +1,132 @@
+[
+  {
+    "topic": "Threshold Logic Unit",
+    "title": "Step Activation",
+    "difficulty": "Easy",
+    "description": "The classic perceptron uses the **Heaviside step** function: return `1` if $z \\ge 0$ else `0`. Implement `step(z)`.",
+    "examples": [
+      {
+        "input": "0.5",
+        "output": "1"
+      },
+      {
+        "input": "-0.1",
+        "output": "0"
+      }
+    ],
+    "constraints": [],
+    "entry": "step",
+    "starter": "def step(z):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "step(0.5) == 1",
+        "expected": "positive -> 1"
+      },
+      {
+        "call": "step(0) == 1",
+        "expected": "z=0 -> 1"
+      },
+      {
+        "call": "step(-3) == 0",
+        "expected": "negative -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch9-c1"
+  },
+  {
+    "topic": "Perceptron",
+    "title": "Perceptron Prediction",
+    "difficulty": "Medium",
+    "description": "A perceptron computes $\\text{step}(w \\cdot x + b)$. Implement `perceptron(weights, bias, x)` returning 0 or 1.",
+    "examples": [
+      {
+        "input": "w=[1,1], b=-1.5, x=[1,1]",
+        "output": "1",
+        "explanation": "1+1-1.5=0.5 >= 0"
+      }
+    ],
+    "constraints": [
+      "weights and x equal length."
+    ],
+    "hints": [
+      "Dot product plus bias, then step."
+    ],
+    "entry": "perceptron",
+    "starter": "def perceptron(weights, bias, x):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "perceptron([1,1],-1.5,[1,1]) == 1",
+        "expected": "AND of (1,1)"
+      },
+      {
+        "call": "perceptron([1,1],-1.5,[1,0]) == 0",
+        "expected": "AND of (1,0)"
+      },
+      {
+        "call": "perceptron([1,1],-0.5,[0,1]) == 1",
+        "expected": "OR-like",
+        "hidden": true
+      }
+    ],
+    "id": "ch9-c2"
+  },
+  {
+    "topic": "Forward Pass",
+    "title": "Dense Layer Forward",
+    "difficulty": "Medium",
+    "description": "A fully-connected layer computes, for each neuron $j$: $z_j = w_j \\cdot x + b_j$. Implement `dense(W, b, x)` where `W` is a list of weight rows (one per neuron). Return the list of pre-activations.",
+    "examples": [
+      {
+        "input": "W=[[1,0],[0,1]], b=[0,0], x=[2,3]",
+        "output": "[2, 3]"
+      }
+    ],
+    "constraints": [
+      "len(W) == len(b); each row length == len(x)."
+    ],
+    "entry": "dense",
+    "starter": "def dense(W, b, x):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "dense([[1,0],[0,1]],[0,0],[2,3]) == [2,3]",
+        "expected": "identity weights"
+      },
+      {
+        "call": "dense([[1,1]],[1],[2,3]) == [6]",
+        "expected": "2+3+1",
+        "hidden": true
+      }
+    ],
+    "id": "ch9-c3"
+  },
+  {
+    "topic": "Learning Rule",
+    "title": "Perceptron Update",
+    "difficulty": "Medium",
+    "description": "The perceptron learning rule (Equation 9-3) nudges weights toward correct predictions:\n\n$$w_i \\leftarrow w_i + \\eta\\,(y - \\hat{y})\\,x_i$$\n\nImplement `perceptron_update(weights, x, y_true, y_pred, lr)` returning the new weights.",
+    "examples": [
+      {
+        "input": "w=[0,0], x=[1,1], y_true=1, y_pred=0, lr=1",
+        "output": "[1, 1]"
+      }
+    ],
+    "constraints": [
+      "weights and x equal length."
+    ],
+    "entry": "perceptron_update",
+    "starter": "def perceptron_update(weights, x, y_true, y_pred, lr):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "perceptron_update([0,0],[1,1],1,0,1) == [1,1]",
+        "expected": "missed positive -> increase"
+      },
+      {
+        "call": "perceptron_update([2,3],[1,1],1,1,1) == [2,3]",
+        "expected": "correct -> unchanged",
+        "hidden": true
+      }
+    ],
+    "id": "ch9-c4"
+  }
+]

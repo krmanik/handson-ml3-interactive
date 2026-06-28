@@ -1,0 +1,123 @@
+[
+  {
+    "topic": "Quantization",
+    "title": "Linear Quantize",
+    "difficulty": "Medium",
+    "description": "Int8 quantization maps a float to an integer:\n\n$$q = \\text{round}\\!\\left(\\frac{x}{s}\\right) + z$$\n\nImplement `quantize(x, scale, zero_point)` clamped to the int8 range $[-128, 127]$.",
+    "examples": [
+      {
+        "input": "x=0.5, scale=0.1, zero_point=0",
+        "output": "5"
+      }
+    ],
+    "constraints": [
+      "scale > 0."
+    ],
+    "hints": [
+      "round, add zero_point, then clamp."
+    ],
+    "entry": "quantize",
+    "starter": "def quantize(x, scale, zero_point):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "quantize(0.5,0.1,0) == 5",
+        "expected": "0.5/0.1 = 5"
+      },
+      {
+        "call": "quantize(1000,0.1,0) == 127",
+        "expected": "clamps to 127"
+      },
+      {
+        "call": "quantize(-1000,0.1,0) == -128",
+        "expected": "clamps to -128",
+        "hidden": true
+      }
+    ],
+    "id": "ch17-c1"
+  },
+  {
+    "topic": "Quantization",
+    "title": "Dequantize",
+    "difficulty": "Easy",
+    "description": "The inverse mapping recovers an approximate float:\n\n$$x \\approx (q - z)\\,s$$\n\nImplement `dequantize(q, scale, zero_point)`.",
+    "examples": [
+      {
+        "input": "q=5, scale=0.1, zero_point=0",
+        "output": "0.5"
+      }
+    ],
+    "constraints": [],
+    "entry": "dequantize",
+    "starter": "def dequantize(q, scale, zero_point):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(dequantize(5,0.1,0) - 0.5) < 1e-9",
+        "expected": "5*0.1"
+      },
+      {
+        "call": "abs(dequantize(10,0.5,2) - 4.0) < 1e-9",
+        "expected": "with zero point",
+        "hidden": true
+      }
+    ],
+    "id": "ch17-c2"
+  },
+  {
+    "topic": "Compression",
+    "title": "Compression Ratio",
+    "difficulty": "Easy",
+    "description": "Quantizing from `orig_bits` to `quant_bits` shrinks the model. Implement `compression_ratio(orig_bits, quant_bits)` = orig / quant.",
+    "examples": [
+      {
+        "input": "orig_bits=32, quant_bits=8",
+        "output": "4.0"
+      }
+    ],
+    "constraints": [
+      "quant_bits > 0."
+    ],
+    "entry": "compression_ratio",
+    "starter": "def compression_ratio(orig_bits, quant_bits):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(compression_ratio(32,8) - 4.0) < 1e-9",
+        "expected": "fp32 -> int8"
+      },
+      {
+        "call": "abs(compression_ratio(16,4) - 4.0) < 1e-9",
+        "expected": "fp16 -> int4",
+        "hidden": true
+      }
+    ],
+    "id": "ch17-c3"
+  },
+  {
+    "topic": "Compression",
+    "title": "Memory Saving %",
+    "difficulty": "Easy",
+    "description": "Implement `memory_saving(orig_bits, quant_bits)` returning the percentage of memory saved: $100\\,(1 - \\frac{\\text{quant}}{\\text{orig}})$.",
+    "examples": [
+      {
+        "input": "orig_bits=32, quant_bits=8",
+        "output": "75.0"
+      }
+    ],
+    "constraints": [
+      "orig_bits > 0."
+    ],
+    "entry": "memory_saving",
+    "starter": "def memory_saving(orig_bits, quant_bits):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(memory_saving(32,8) - 75.0) < 1e-9",
+        "expected": "saves 75%"
+      },
+      {
+        "call": "abs(memory_saving(32,32) - 0.0) < 1e-9",
+        "expected": "no quantization -> 0%",
+        "hidden": true
+      }
+    ],
+    "id": "ch17-c4"
+  }
+]

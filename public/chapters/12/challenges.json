@@ -1,0 +1,158 @@
+[
+  {
+    "topic": "Convolution",
+    "title": "1D Valid Convolution",
+    "difficulty": "Medium",
+    "description": "A 1D **cross-correlation** (what CNNs call convolution) with `valid` padding slides the kernel over the signal:\n\n$$y_i = \\sum_{j} x_{i+j}\\,k_j$$\n\nImplement `conv1d(signal, kernel)`. Output length is `len(signal) - len(kernel) + 1`.",
+    "examples": [
+      {
+        "input": "signal=[1,2,3,4], kernel=[1,0]",
+        "output": "[1,2,3]"
+      }
+    ],
+    "constraints": [
+      "len(kernel) <= len(signal)."
+    ],
+    "entry": "conv1d",
+    "starter": "def conv1d(signal, kernel):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "conv1d([1,2,3,4],[1,0]) == [1,2,3]",
+        "expected": "identity-ish kernel"
+      },
+      {
+        "call": "conv1d([1,2,3],[1,1]) == [3,5]",
+        "expected": "sum of pairs"
+      },
+      {
+        "call": "conv1d([1,2,3,4,5],[1,1,1]) == [6,9,12]",
+        "expected": "windowed sums",
+        "hidden": true
+      }
+    ],
+    "id": "ch12-c1"
+  },
+  {
+    "topic": "Pooling",
+    "title": "Output Size Formula",
+    "difficulty": "Easy",
+    "description": "The spatial size of a conv/pool output is:\n\n$$\\left\\lfloor \\frac{n - k + 2p}{s} \\right\\rfloor + 1$$\n\nImplement `out_size(n, k, s, p)` (n=input, k=kernel, s=stride, p=padding).",
+    "examples": [
+      {
+        "input": "n=28, k=3, s=1, p=0",
+        "output": "26"
+      },
+      {
+        "input": "n=28, k=2, s=2, p=0",
+        "output": "14"
+      }
+    ],
+    "constraints": [
+      "s >= 1."
+    ],
+    "entry": "out_size",
+    "starter": "def out_size(n, k, s, p):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "out_size(28,3,1,0) == 26",
+        "expected": "valid conv"
+      },
+      {
+        "call": "out_size(28,2,2,0) == 14",
+        "expected": "2x pooling"
+      },
+      {
+        "call": "out_size(32,5,1,2) == 32",
+        "expected": "same padding",
+        "hidden": true
+      }
+    ],
+    "id": "ch12-c2"
+  },
+  {
+    "topic": "Pooling",
+    "title": "1D Max Pooling",
+    "difficulty": "Medium",
+    "description": "Max pooling downsamples by taking the max of each non-overlapping window. Implement `max_pool1d(xs, size)` (assume `len(xs)` divisible by `size`).",
+    "examples": [
+      {
+        "input": "xs=[1,3,2,5], size=2",
+        "output": "[3, 5]"
+      }
+    ],
+    "constraints": [
+      "len(xs) % size == 0."
+    ],
+    "entry": "max_pool1d",
+    "starter": "def max_pool1d(xs, size):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "max_pool1d([1,3,2,5],2) == [3,5]",
+        "expected": "max per window"
+      },
+      {
+        "call": "max_pool1d([4,1,2,8,5,0],3) == [4,8]",
+        "expected": "window size 3",
+        "hidden": true
+      }
+    ],
+    "id": "ch12-c3"
+  },
+  {
+    "topic": "Architecture",
+    "title": "Conv Layer Parameters",
+    "difficulty": "Easy",
+    "description": "A conv layer has $\\text{filters}\\times(k\\cdot c + 1)$ parameters (weights + one bias each). Implement `conv_params(filters, k, channels)`.",
+    "examples": [
+      {
+        "input": "filters=32, k=3, channels=3",
+        "output": "320",
+        "explanation": "32*(9+1)"
+      }
+    ],
+    "constraints": [],
+    "entry": "conv_params",
+    "starter": "def conv_params(filters, k, channels):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "conv_params(32,3,3) == 320",
+        "expected": "32*(3*3+1)"
+      },
+      {
+        "call": "conv_params(1,1,1) == 2",
+        "expected": "one weight + one bias",
+        "hidden": true
+      }
+    ],
+    "id": "ch12-c4"
+  },
+  {
+    "topic": "Pooling",
+    "title": "1D Average Pooling",
+    "difficulty": "Easy",
+    "description": "Average pooling takes the mean of each non-overlapping window. Implement `avg_pool1d(xs, size)` (assume `len(xs)` divisible by `size`).",
+    "examples": [
+      {
+        "input": "xs=[1,3,2,4], size=2",
+        "output": "[2.0, 3.0]"
+      }
+    ],
+    "constraints": [
+      "len(xs) % size == 0."
+    ],
+    "entry": "avg_pool1d",
+    "starter": "def avg_pool1d(xs, size):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "avg_pool1d([1,3,2,4],2) == [2.0,3.0]",
+        "expected": "mean per window"
+      },
+      {
+        "call": "avg_pool1d([2,2,2],3) == [2.0]",
+        "expected": "single window",
+        "hidden": true
+      }
+    ],
+    "id": "ch12-c5"
+  }
+]

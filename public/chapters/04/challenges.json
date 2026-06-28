@@ -1,0 +1,230 @@
+[
+  {
+    "topic": "Cost Functions",
+    "title": "Mean Squared Error",
+    "difficulty": "Easy",
+    "description": "Chapter 4 trains models by minimizing the **MSE** cost:\n\n$$\\text{MSE} = \\frac{1}{n}\\sum_{i=1}^{n}\\left(\\hat{y}_i - y_i\\right)^2$$\n\nImplement `mse(y_true, y_pred)`.",
+    "examples": [
+      {
+        "input": "[1,2,3], [1,2,3]",
+        "output": "0.0"
+      },
+      {
+        "input": "[0,0], [3,4]",
+        "output": "12.5"
+      }
+    ],
+    "constraints": [
+      "Lists equal length, non-empty."
+    ],
+    "entry": "mse",
+    "starter": "def mse(y_true, y_pred):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(mse([1,2,3],[1,2,3])) < 1e-9",
+        "expected": "0 for exact predictions"
+      },
+      {
+        "call": "abs(mse([0,0],[3,4]) - 12.5) < 1e-9",
+        "expected": "(9+16)/2"
+      },
+      {
+        "call": "abs(mse([1,2],[2,4]) - 2.5) < 1e-9",
+        "expected": "general case",
+        "hidden": true
+      }
+    ],
+    "id": "ch4-c1"
+  },
+  {
+    "topic": "Logistic Regression",
+    "title": "Sigmoid",
+    "difficulty": "Easy",
+    "description": "Logistic regression squashes its output through the **logistic (sigmoid)** function:\n\n$$\\sigma(z) = \\frac{1}{1 + e^{-z}}$$\n\nImplement `sigmoid(z)` returning a float.",
+    "examples": [
+      {
+        "input": "0",
+        "output": "0.5"
+      }
+    ],
+    "constraints": [
+      "Use math.exp."
+    ],
+    "entry": "sigmoid",
+    "starter": "import math\n\ndef sigmoid(z):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(sigmoid(0) - 0.5) < 1e-9",
+        "expected": "sigmoid(0) == 0.5"
+      },
+      {
+        "call": "sigmoid(100) > 0.99",
+        "expected": "saturates near 1"
+      },
+      {
+        "call": "sigmoid(-100) < 0.01",
+        "expected": "saturates near 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch4-c2"
+  },
+  {
+    "topic": "Gradient Descent",
+    "title": "Gradient Descent Step",
+    "difficulty": "Medium",
+    "description": "One gradient descent update over a parameter vector:\n\n$$\\theta \\leftarrow \\theta - \\eta \\,\\nabla_\\theta$$\n\nImplement `gd_step(theta, grad, lr)` returning the new list of parameters.",
+    "examples": [
+      {
+        "input": "theta=[1,1], grad=[2,4], lr=0.1",
+        "output": "[0.8, 0.6]"
+      }
+    ],
+    "constraints": [
+      "theta and grad equal length."
+    ],
+    "hints": [
+      "Subtract lr*grad component-wise."
+    ],
+    "entry": "gd_step",
+    "starter": "def gd_step(theta, grad, lr):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "[round(x,4) for x in gd_step([1,1],[2,4],0.1)] == [0.8,0.6]",
+        "expected": "one step"
+      },
+      {
+        "call": "gd_step([0,0],[0,0],0.5) == [0,0]",
+        "expected": "zero gradient -> unchanged",
+        "hidden": true
+      }
+    ],
+    "id": "ch4-c3"
+  },
+  {
+    "topic": "Evaluation",
+    "title": "R² Score",
+    "difficulty": "Medium",
+    "description": "The **coefficient of determination** measures how much variance the model explains:\n\n$$R^2 = 1 - \\frac{\\sum_i (y_i - \\hat{y}_i)^2}{\\sum_i (y_i - \\bar{y})^2}$$\n\nImplement `r2_score(y_true, y_pred)`.",
+    "examples": [
+      {
+        "input": "[1,2,3], [1,2,3]",
+        "output": "1.0"
+      },
+      {
+        "input": "[1,2,3], [2,2,2]",
+        "output": "0.0",
+        "explanation": "predicting the mean -> 0"
+      }
+    ],
+    "constraints": [
+      "Variance of y_true > 0."
+    ],
+    "entry": "r2_score",
+    "starter": "def r2_score(y_true, y_pred):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(r2_score([1,2,3],[1,2,3]) - 1.0) < 1e-9",
+        "expected": "perfect fit -> 1"
+      },
+      {
+        "call": "abs(r2_score([1,2,3],[2,2,2]) - 0.0) < 1e-9",
+        "expected": "mean predictor -> 0"
+      },
+      {
+        "call": "r2_score([1,2,3],[3,2,1]) < 0",
+        "expected": "worse than mean -> negative",
+        "hidden": true
+      }
+    ],
+    "id": "ch4-c4"
+  },
+  {
+    "topic": "Regularization",
+    "title": "Ridge Penalty",
+    "difficulty": "Easy",
+    "description": "Ridge (L2) regression adds a penalty on the weights:\n\n$$\\alpha \\sum_{i} w_i^2$$\n\nImplement `ridge_penalty(weights, alpha)`.",
+    "examples": [
+      {
+        "input": "weights=[3,4], alpha=0.5",
+        "output": "12.5"
+      }
+    ],
+    "constraints": [
+      "alpha >= 0."
+    ],
+    "entry": "ridge_penalty",
+    "starter": "def ridge_penalty(weights, alpha):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(ridge_penalty([3,4],0.5) - 12.5) < 1e-9",
+        "expected": "0.5*(9+16)"
+      },
+      {
+        "call": "ridge_penalty([1,2,3],0) == 0",
+        "expected": "alpha 0 -> no penalty",
+        "hidden": true
+      }
+    ],
+    "id": "ch4-c5"
+  },
+  {
+    "topic": "Linear Regression",
+    "title": "Linear Model Prediction",
+    "difficulty": "Easy",
+    "description": "The linear regression prediction (Equation 4-2) is:\n\n$$\\hat{y} = \\theta_0 + \\theta_1 x_1 + \\dots + \\theta_n x_n$$\n\nImplement `predict(theta, x)` where `theta[0]` is the bias and `theta[1:]` the feature weights.",
+    "examples": [
+      {
+        "input": "theta=[1,2,3], x=[10,20]",
+        "output": "81",
+        "explanation": "1 + 2*10 + 3*20"
+      }
+    ],
+    "constraints": [
+      "len(theta) == len(x) + 1."
+    ],
+    "entry": "predict",
+    "starter": "def predict(theta, x):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "predict([1,2,3],[10,20]) == 81",
+        "expected": "bias + weighted features"
+      },
+      {
+        "call": "predict([5],[]) == 5",
+        "expected": "bias only",
+        "hidden": true
+      }
+    ],
+    "id": "ch4-c6"
+  },
+  {
+    "topic": "Regularization",
+    "title": "Lasso Penalty",
+    "difficulty": "Easy",
+    "description": "Lasso (L1) regression penalizes the **absolute** weights (Equation 4-10):\n\n$$\\alpha \\sum_i |w_i|$$\n\nImplement `lasso_penalty(weights, alpha)`.",
+    "examples": [
+      {
+        "input": "weights=[3,-4], alpha=0.5",
+        "output": "3.5"
+      }
+    ],
+    "constraints": [
+      "alpha >= 0."
+    ],
+    "entry": "lasso_penalty",
+    "starter": "def lasso_penalty(weights, alpha):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(lasso_penalty([3,-4],0.5) - 3.5) < 1e-9",
+        "expected": "0.5*(3+4)"
+      },
+      {
+        "call": "lasso_penalty([1,2],0) == 0",
+        "expected": "alpha 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch4-c7"
+  }
+]

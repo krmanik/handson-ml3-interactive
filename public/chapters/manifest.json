@@ -32,7 +32,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "04_training_linear_models.ipynb"
+    "notebookFile": "04_training_linear_models.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "05",
@@ -40,7 +41,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "06_decision_trees.ipynb"
+    "notebookFile": "06_decision_trees.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "06",
@@ -48,7 +50,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "07_ensemble_learning_and_random_forests.ipynb"
+    "notebookFile": "07_ensemble_learning_and_random_forests.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "07",
@@ -56,7 +59,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "08_dimensionality_reduction.ipynb"
+    "notebookFile": "08_dimensionality_reduction.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "08",
@@ -64,7 +68,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "09_unsupervised_learning.ipynb"
+    "notebookFile": "09_unsupervised_learning.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "09",
@@ -72,13 +77,15 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "10_neural_nets_with_keras.ipynb"
+    "notebookFile": "10_neural_nets_with_keras.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "10",
     "title": "Building Neural Networks with PyTorch",
     "pdf": "chapter.pdf",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "challenges": "challenges.json"
   },
   {
     "id": "11",
@@ -86,7 +93,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "11_training_deep_neural_networks.ipynb"
+    "notebookFile": "11_training_deep_neural_networks.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "12",
@@ -94,7 +102,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "14_deep_computer_vision_with_cnns.ipynb"
+    "notebookFile": "14_deep_computer_vision_with_cnns.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "13",
@@ -102,7 +111,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "15_processing_sequences_using_rnns_and_cnns.ipynb"
+    "notebookFile": "15_processing_sequences_using_rnns_and_cnns.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "14",
@@ -110,24 +120,28 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "16_nlp_with_rnns_and_attention.ipynb"
+    "notebookFile": "16_nlp_with_rnns_and_attention.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "15",
     "title": "Transformers for NLP and Chatbots",
     "pdf": "chapter.pdf",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "challenges": "challenges.json"
   },
   {
     "id": "16",
     "title": "Vision and Multimodal Transformers",
     "pdf": "chapter.pdf",
-    "exercises": "exercises.json"
+    "exercises": "exercises.json",
+    "challenges": "challenges.json"
   },
   {
     "id": "17",
     "title": "Speeding Up Transformers",
-    "pdf": "chapter.pdf"
+    "pdf": "chapter.pdf",
+    "challenges": "challenges.json"
   },
   {
     "id": "18",
@@ -135,7 +149,8 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "17_autoencoders_gans_and_diffusion_models.ipynb"
+    "notebookFile": "17_autoencoders_gans_and_diffusion_models.ipynb",
+    "challenges": "challenges.json"
   },
   {
     "id": "19",
@@ -143,6 +158,7 @@
     "pdf": "chapter.pdf",
     "notebook": "notebook.ipynb",
     "exercises": "exercises.json",
-    "notebookFile": "18_reinforcement_learning.ipynb"
+    "notebookFile": "18_reinforcement_learning.ipynb",
+    "challenges": "challenges.json"
   }
 ]

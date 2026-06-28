@@ -1,0 +1,117 @@
+[
+  {
+    "topic": "Patch Embedding",
+    "title": "Patch Count",
+    "difficulty": "Easy",
+    "description": "A Vision Transformer splits an image into non-overlapping patches. For a square image of side `img` and patch side `patch`, implement `num_patches(img, patch)` returning the total number of patches $\\left(\\frac{img}{patch}\\right)^2$.",
+    "examples": [
+      {
+        "input": "img=224, patch=16",
+        "output": "196"
+      }
+    ],
+    "constraints": [
+      "patch divides img."
+    ],
+    "entry": "num_patches",
+    "starter": "def num_patches(img, patch):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "num_patches(224,16) == 196",
+        "expected": "14x14 patches"
+      },
+      {
+        "call": "num_patches(32,8) == 16",
+        "expected": "4x4 patches",
+        "hidden": true
+      }
+    ],
+    "id": "ch16-c1"
+  },
+  {
+    "topic": "Patch Embedding",
+    "title": "Patchify a Sequence",
+    "difficulty": "Medium",
+    "description": "Implement `patchify(seq, patch)` splitting a 1D sequence into consecutive non-overlapping patches of length `patch`. Assume `len(seq)` is divisible by `patch`.",
+    "examples": [
+      {
+        "input": "seq=[1,2,3,4], patch=2",
+        "output": "[[1,2],[3,4]]"
+      }
+    ],
+    "constraints": [
+      "len(seq) % patch == 0."
+    ],
+    "entry": "patchify",
+    "starter": "def patchify(seq, patch):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "patchify([1,2,3,4],2) == [[1,2],[3,4]]",
+        "expected": "two patches"
+      },
+      {
+        "call": "patchify([1,2,3,4,5,6],3) == [[1,2,3],[4,5,6]]",
+        "expected": "patch size 3",
+        "hidden": true
+      }
+    ],
+    "id": "ch16-c2"
+  },
+  {
+    "topic": "Patch Embedding",
+    "title": "Sequence Length with [CLS]",
+    "difficulty": "Easy",
+    "description": "A ViT prepends a learnable `[CLS]` token, so the transformer sees `num_patches + 1` tokens. Implement `seq_len(img, patch)`.",
+    "examples": [
+      {
+        "input": "img=224, patch=16",
+        "output": "197",
+        "explanation": "196 patches + 1"
+      }
+    ],
+    "constraints": [
+      "patch divides img."
+    ],
+    "entry": "seq_len",
+    "starter": "def seq_len(img, patch):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "seq_len(224,16) == 197",
+        "expected": "196 + CLS"
+      },
+      {
+        "call": "seq_len(32,8) == 17",
+        "expected": "16 + CLS",
+        "hidden": true
+      }
+    ],
+    "id": "ch16-c3"
+  },
+  {
+    "topic": "Patch Embedding",
+    "title": "Flatten Patches",
+    "difficulty": "Easy",
+    "description": "Each patch is flattened before the linear projection. Implement `flatten_patches(patches)` concatenating a list of patch vectors into one flat list.",
+    "examples": [
+      {
+        "input": "[[1,2],[3,4]]",
+        "output": "[1,2,3,4]"
+      }
+    ],
+    "constraints": [],
+    "entry": "flatten_patches",
+    "starter": "def flatten_patches(patches):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "flatten_patches([[1,2],[3,4]]) == [1,2,3,4]",
+        "expected": "concatenated"
+      },
+      {
+        "call": "flatten_patches([[5]]) == [5]",
+        "expected": "single patch",
+        "hidden": true
+      }
+    ],
+    "id": "ch16-c4"
+  }
+]

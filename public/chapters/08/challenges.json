@@ -1,0 +1,159 @@
+[
+  {
+    "topic": "Distances",
+    "title": "Euclidean Distance",
+    "difficulty": "Easy",
+    "description": "K-Means assigns points to the nearest centroid by **Euclidean distance**:\n\n$$d(a, b) = \\sqrt{\\sum_i (a_i - b_i)^2}$$\n\nImplement `euclidean(a, b)`.",
+    "examples": [
+      {
+        "input": "[0,0], [3,4]",
+        "output": "5.0"
+      }
+    ],
+    "constraints": [
+      "a and b equal length."
+    ],
+    "entry": "euclidean",
+    "starter": "import math\n\ndef euclidean(a, b):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(euclidean([0,0],[3,4]) - 5.0) < 1e-9",
+        "expected": "3-4-5 triangle"
+      },
+      {
+        "call": "abs(euclidean([1,1,1],[1,1,1])) < 1e-9",
+        "expected": "same point -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch8-c1"
+  },
+  {
+    "topic": "K-Means",
+    "title": "Nearest Centroid",
+    "difficulty": "Medium",
+    "description": "Implement `nearest_centroid(point, centroids)` returning the **index** of the closest centroid (Euclidean). On a tie, return the lowest index.",
+    "examples": [
+      {
+        "input": "point=[1,1], centroids=[[0,0],[2,2]]",
+        "output": "0",
+        "explanation": "equidistant -> lowest index"
+      }
+    ],
+    "constraints": [
+      "At least one centroid; matching dimensions."
+    ],
+    "hints": [
+      "Reuse the Euclidean distance; track the argmin."
+    ],
+    "entry": "nearest_centroid",
+    "starter": "import math\n\ndef nearest_centroid(point, centroids):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "nearest_centroid([1,1],[[0,0],[2,2]]) == 0",
+        "expected": "tie -> index 0"
+      },
+      {
+        "call": "nearest_centroid([9,9],[[0,0],[10,10]]) == 1",
+        "expected": "closest is index 1"
+      },
+      {
+        "call": "nearest_centroid([0,5],[[0,0],[0,4],[0,10]]) == 1",
+        "expected": "general",
+        "hidden": true
+      }
+    ],
+    "id": "ch8-c2"
+  },
+  {
+    "topic": "K-Means",
+    "title": "Assign Clusters",
+    "difficulty": "Medium",
+    "description": "The assignment step labels every point with its nearest centroid. Implement `assign_clusters(points, centroids)` returning a list of centroid indices (Euclidean, ties -> lowest index).",
+    "examples": [
+      {
+        "input": "points=[[0,0],[9,9]], centroids=[[0,0],[10,10]]",
+        "output": "[0, 1]"
+      }
+    ],
+    "constraints": [
+      "At least one centroid."
+    ],
+    "entry": "assign_clusters",
+    "starter": "import math\n\ndef assign_clusters(points, centroids):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "assign_clusters([[0,0],[9,9]],[[0,0],[10,10]]) == [0,1]",
+        "expected": "each point to nearest"
+      },
+      {
+        "call": "assign_clusters([[5,5]],[[0,0],[10,10]]) == [0]",
+        "expected": "tie -> index 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch8-c3"
+  },
+  {
+    "topic": "K-Means",
+    "title": "Update Centroid",
+    "difficulty": "Easy",
+    "description": "The update step moves each centroid to the **mean** of its assigned points. Implement `centroid(points)` returning the component-wise mean vector.",
+    "examples": [
+      {
+        "input": "[[0,0],[2,2],[4,4]]",
+        "output": "[2.0, 2.0]"
+      }
+    ],
+    "constraints": [
+      "points non-empty; equal dimensions."
+    ],
+    "entry": "centroid",
+    "starter": "def centroid(points):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "centroid([[0,0],[2,2],[4,4]]) == [2.0,2.0]",
+        "expected": "mean point"
+      },
+      {
+        "call": "centroid([[1,2,3]]) == [1,2,3]",
+        "expected": "single point",
+        "hidden": true
+      }
+    ],
+    "id": "ch8-c4"
+  },
+  {
+    "topic": "K-Means",
+    "title": "Inertia",
+    "difficulty": "Medium",
+    "description": "K-Means quality is measured by **inertia** (Equation 8-1): the sum of squared distances from each point to its nearest centroid. Implement `inertia(points, centroids)`.",
+    "examples": [
+      {
+        "input": "points=[[1,0],[0,0]], centroids=[[0,0]]",
+        "output": "1.0",
+        "explanation": "1^2 + 0"
+      }
+    ],
+    "constraints": [
+      "At least one centroid."
+    ],
+    "hints": [
+      "For each point add the squared distance to its closest centroid."
+    ],
+    "entry": "inertia",
+    "starter": "def inertia(points, centroids):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(inertia([[1,0],[0,0]],[[0,0]]) - 1.0) < 1e-9",
+        "expected": "one point at distance 1"
+      },
+      {
+        "call": "abs(inertia([[0,0],[10,0]],[[0,0],[10,0]])) < 1e-9",
+        "expected": "centroids on points -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch8-c5"
+  }
+]

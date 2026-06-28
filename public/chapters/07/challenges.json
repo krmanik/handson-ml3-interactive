@@ -1,0 +1,152 @@
+[
+  {
+    "topic": "Preprocessing",
+    "title": "Mean Centering",
+    "difficulty": "Easy",
+    "description": "PCA requires the data to be **centered** (zero mean). Implement `mean_center(xs)` subtracting the mean of the list from every element.",
+    "examples": [
+      {
+        "input": "[1, 2, 3]",
+        "output": "[-1.0, 0.0, 1.0]"
+      }
+    ],
+    "constraints": [
+      "xs non-empty."
+    ],
+    "entry": "mean_center",
+    "starter": "def mean_center(xs):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "mean_center([1,2,3]) == [-1.0,0.0,1.0]",
+        "expected": "centered around mean"
+      },
+      {
+        "call": "mean_center([5,5]) == [0.0,0.0]",
+        "expected": "constant -> zeros",
+        "hidden": true
+      }
+    ],
+    "id": "ch7-c1"
+  },
+  {
+    "topic": "Explained Variance",
+    "title": "Explained Variance Ratio",
+    "difficulty": "Medium",
+    "description": "After PCA, each component explains a fraction of the total variance. Given a list of component variances, implement `explained_variance_ratio(variances)` returning each variance divided by the total.",
+    "examples": [
+      {
+        "input": "[3, 1]",
+        "output": "[0.75, 0.25]"
+      }
+    ],
+    "constraints": [
+      "Total variance > 0."
+    ],
+    "entry": "explained_variance_ratio",
+    "starter": "def explained_variance_ratio(variances):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "explained_variance_ratio([3,1]) == [0.75,0.25]",
+        "expected": "ratios sum to 1"
+      },
+      {
+        "call": "abs(sum(explained_variance_ratio([5,3,2])) - 1.0) < 1e-9",
+        "expected": "always sums to 1",
+        "hidden": true
+      }
+    ],
+    "id": "ch7-c2"
+  },
+  {
+    "topic": "Variance",
+    "title": "Population Variance",
+    "difficulty": "Easy",
+    "description": "PCA ranks directions by variance. Implement `variance(xs)` using the **population** variance:\n\n$$\\sigma^2 = \\frac{1}{n}\\sum_i (x_i - \\bar{x})^2$$",
+    "examples": [
+      {
+        "input": "[1,2,3]",
+        "output": "0.666..."
+      }
+    ],
+    "constraints": [
+      "xs non-empty."
+    ],
+    "entry": "variance",
+    "starter": "def variance(xs):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "abs(variance([1,2,3]) - 2/3) < 1e-9",
+        "expected": "spread of 1,2,3"
+      },
+      {
+        "call": "variance([5,5,5]) == 0",
+        "expected": "constant -> 0",
+        "hidden": true
+      }
+    ],
+    "id": "ch7-c3"
+  },
+  {
+    "topic": "Choosing Dimensions",
+    "title": "Components for Variance",
+    "difficulty": "Medium",
+    "description": "You often keep enough components to preserve a target fraction of variance. Given the per-component `ratios` (descending) and a `threshold`, implement `n_components(ratios, threshold)` returning the smallest number of components whose cumulative ratio is `>= threshold`.",
+    "examples": [
+      {
+        "input": "ratios=[0.5,0.3,0.2], threshold=0.7",
+        "output": "2",
+        "explanation": "0.5 then 0.8"
+      }
+    ],
+    "constraints": [
+      "Ratios sum to ~1; 0 < threshold <= 1."
+    ],
+    "entry": "n_components",
+    "starter": "def n_components(ratios, threshold):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "n_components([0.5,0.3,0.2],0.7) == 2",
+        "expected": "need 2 components"
+      },
+      {
+        "call": "n_components([0.5,0.3,0.2],0.5) == 1",
+        "expected": "1 is enough"
+      },
+      {
+        "call": "n_components([0.5,0.3,0.2],1.0) == 3",
+        "expected": "need all",
+        "hidden": true
+      }
+    ],
+    "id": "ch7-c4"
+  },
+  {
+    "topic": "Projection",
+    "title": "Project onto Components",
+    "difficulty": "Medium",
+    "description": "PCA projects a point onto the principal components (Equation 7-2): each coordinate is the dot product of the point with a component. Implement `project(point, components)` returning the list of projections.",
+    "examples": [
+      {
+        "input": "point=[3,4], components=[[1,0],[0,1]]",
+        "output": "[3, 4]"
+      }
+    ],
+    "constraints": [
+      "Component length == point length."
+    ],
+    "entry": "project",
+    "starter": "def project(point, components):\n    # your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "project([3,4],[[1,0],[0,1]]) == [3,4]",
+        "expected": "identity basis"
+      },
+      {
+        "call": "project([3,4],[[1,0]]) == [3]",
+        "expected": "reduce to 1D",
+        "hidden": true
+      }
+    ],
+    "id": "ch7-c5"
+  }
+]
