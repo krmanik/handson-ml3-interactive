@@ -9,7 +9,7 @@
   }
   let { url, chapterId }: Props = $props();
 
-  let scroller: HTMLDivElement;
+  let scroller = $state<HTMLDivElement>();
   let doc = $state<PDFDocumentProxy | null>(null);
   let numPages = $state(0);
   let current = $state(1);
@@ -93,7 +93,7 @@
             }
           }
         },
-        { root: scroller, rootMargin: "200px 0px", threshold: [0, 0.5, 1] },
+        { root: scroller ?? null, rootMargin: "200px 0px", threshold: [0, 0.5, 1] },
       );
     }
     return observer;
@@ -119,11 +119,12 @@
     scale = Math.min(3, Math.max(0.5, +(scale + delta).toFixed(2)));
     renderEpoch++; // invalidate cached renders
     renderedAt.fill(0);
+    if (!scroller) return;
+    const host = scroller.getBoundingClientRect();
     // Re-render whatever is currently on screen at the new scale.
     pageEls.forEach((el, i) => {
       if (!el) return;
       const r = el.getBoundingClientRect();
-      const host = scroller.getBoundingClientRect();
       if (r.bottom > host.top - 400 && r.top < host.bottom + 400) renderPage(i);
     });
   }
