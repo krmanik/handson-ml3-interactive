@@ -1,0 +1,100 @@
+[
+  {
+    "id": "ch16-q1",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can you describe the original ViT’s architecture? Why does it matter?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q2",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What tasks are regular ViTs (meaning nonhierarchical) best used for? What are their limitations?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q3",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the main innovation in DeiT? Is this idea generalizable to other architectures?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q4",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What are some examples of hierarchical ViTs? What kind of tasks are they good for?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q5",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "How do PVTs and Swin Transformers reduce the computational cost of processing high-resolution images?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q6",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "How does DINO work? What changed in DINOv2? When would you want to use DINOv2?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q7",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is the objective of the JEPA architecture? How does it work? Exercises",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q8",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "What is a multimodal model? Can you give five examples of multimodal tasks?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q9",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Explain what the fusion and alignment problems are in multimodal learning. Why are transformers well suited to tackle them?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q10",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Can you write a one-line summary of the main ideas in VideoBERT, ViLBERT, CLIP, DALL·E, Perceiver IO, Flamingo, and BLIP-2?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q11",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "If you are using a Perceiver IO model and you double the length of the inputs and the outputs, approximately how much more computation will be required?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q12",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Try fine-tuning a pretrained ViT model on the Food 101 dataset (torchvi sion.datasets.Food101). What accuracy can you reach? How about using a CLIP model, zero-shot?",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q13",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Create a simple search engine for your own photos: first, write a function that uses a CLIP model to embed all of your photos and saves the resulting vectors. Next, write a function that takes a search query (text or image), embeds it using CLIP, then finds the most similar photo embeddings and displays the corresponding photos. You can manually implement the similarity search algorithm, or a dedicated library such as the FAISS library or even a full-blown vector database.",
+    "sample": "See this chapter's notebook for the full solution."
+  },
+  {
+    "id": "ch16-q14",
+    "topic": "Review Questions",
+    "kind": "short",
+    "prompt": "Use BLIP-2 to automatically caption all of your photos.",
+    "sample": "See this chapter's notebook for the full solution."
+  }
+]
