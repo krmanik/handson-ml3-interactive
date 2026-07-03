@@ -1,22 +1,13 @@
 # ML Course — Interactive
 
-A fully client-side, offline-capable course reader for *Hands-On Machine
-Learning*. Read chapter PDFs (with selectable text), open the accompanying
-Jupyter notebook in Colab/GitHub/nbviewer, complete exercises, solve
-LeetCode-style coding challenges that run in the browser with **Pyodide**, and
-keep Markdown notes (with KaTeX math). All progress is saved to **IndexedDB** —
-no backend, no accounts.
+A fully client-side, local-first course reader for *Hands-On Machine Learning*.
+Read chapter PDFs, run coding challenges in the browser, work through exercises,
+and keep Markdown notes — no backend, no accounts. All progress lives in your
+browser.
 
-> The deep-learning notebooks need PyTorch/TensorFlow, which can't run in the
-> browser, so the Notebook tab links out to environments that can (Colab et al.).
-> Only the small, self-contained coding challenges execute locally via Pyodide.
+**▶ Live demo: https://krmanik.github.io/handson-ml3-interactive/**
 
-## Stack
-
-Vite · Svelte 5 (runes) · TypeScript · Tailwind v4 · PDF.js · Monaco Editor ·
-Pyodide (CDN) · IndexedDB (`idb`).
-
-## Develop
+## Quick start
 
 ```bash
 npm install
@@ -25,8 +16,25 @@ npm run build      # type-check + production bundle into dist/
 npm run preview
 ```
 
-Python (Pyodide ~10 MB) downloads from the jsDelivr CDN on first use of the
-Challenges tab. Everything else runs offline.
+## Features
+
+- **Reader** — chapter PDFs with selectable, searchable text.
+- **Notebook** — one-click open in Colab, GitHub, or nbviewer.
+- **Exercises** — multiple-choice, fill-in-the-blank, and short-answer review.
+- **Challenges** — LeetCode-style problems that execute locally via Pyodide.
+- **Notes** — Markdown notes with KaTeX math support.
+- **Flashcards** — chapter-wise Anki decks (313 cards across all 19 chapters).
+- **Persistence** — progress saved to IndexedDB in the browser; no server.
+
+> Deep-learning notebooks require PyTorch/TensorFlow, which cannot run in the
+> browser. The Notebook tab links out to environments that can (Colab et al.);
+> only the small, self-contained coding challenges execute locally. Pyodide
+> loads from a CDN on first use of the Challenges tab, so that tab needs a
+> network connection.
+
+## Tech stack
+
+Vite · Svelte · TypeScript · Tailwind · PDF.js · Monaco Editor · Pyodide · IndexedDB.
 
 ## Adding a chapter
 
@@ -50,7 +58,7 @@ files into `public/chapters/04/`; no code changes needed.
 
 ### Exercise schema (`exercises.json`)
 
-Array of objects discriminated by `kind`:
+An array of objects discriminated by `kind`:
 
 - `mcq` — `options: string[]`, `answer: number` (index), optional `explanation`.
 - `fill` — `answers: string[]` (any match, case-insensitive), optional `explanation`.
@@ -79,8 +87,8 @@ Array of objects discriminated by `kind`:
 `difficulty`, `examples`, `constraints`, and `hints` are optional and drive the
 LeetCode-style problem pane (problem list ▸ description + examples ▸ editor +
 test console). Each `call` is a Python expression evaluated against the user's
-defined names; a truthy result passes. `hidden` tests don't reveal their
-`expected` text — only pass/fail.
+defined names; a truthy result passes. `hidden` tests reveal only pass/fail, not
+their `expected` text.
 
 ## Anki flashcards
 
@@ -95,7 +103,7 @@ Cards are generated from editable source (`anki/content/chNN.yaml`) — edit and
 rebuild with `python3 scripts/anki/build_anki.py`. See
 [`anki/README.md`](anki/README.md) for the pipeline and card schema.
 
-## Layout
+## Project layout
 
 ```
 src/
@@ -105,8 +113,13 @@ src/
 public/chapters/  # all course content (git-friendly, no build step)
 ```
 
-## How persistence works
+Persistence lives in [`src/lib/db.ts`](src/lib/db.ts): a single IndexedDB
+database with object stores for notebooks, exercises, challenges, notes, and
+progress, each keyed by chapter id. Edits are debounced before writing, and
+"Reset all progress" in the sidebar clears every store.
 
-`src/lib/db.ts` wraps one IndexedDB database with object stores for notebooks,
-exercises, challenges, notes, and progress — each keyed by chapter id. Edits are
-debounced before writing. "Reset all progress" in the sidebar clears every store.
+## Sources & license
+
+Course text, notebooks, and figures are from *Hands-On Machine Learning with
+Scikit-Learn and PyTorch* by Aurélien Géron. All rights to the course materials
+remain with their authors. This repository provides only the interactive reader.
