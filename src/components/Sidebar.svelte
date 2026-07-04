@@ -29,7 +29,6 @@
     {#if !collapsed}
       <div class="min-w-0 flex-1">
         <h1 class="truncate text-lg font-bold text-slate-800">ML Course</h1>
-        <p class="text-xs text-slate-500">Interactive · offline</p>
       </div>
     {/if}
     <button
